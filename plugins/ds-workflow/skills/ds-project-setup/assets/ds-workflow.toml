@@ -1,0 +1,21 @@
+# ds-workflow: presence of this file switches on the data guard for this repository.
+
+[team]
+language = "en"              # language for plans, notebooks and MR descriptions
+
+[guard]
+# extra file types / folders that hold data in this project
+extra_data_extensions = []
+extra_blocked_dirs = []
+# extra terminal commands agents may run (Python regex on the full command)
+extra_allowed_commands = []
+
+[results]
+min_group_size = 10           # smallest group an agent may see
+max_rows = 200                # rows per RESULTS table
+max_str_len = 80
+working_dir = "notebook"      # notebook runs with cwd = its folder ("repo" = repository root)
+runs_dir = "runs"             # validated results per run (commit this)
+private_logs_dir = ".private_logs"   # executed notebooks with outputs (never commit)
+# add project-specific identifier column patterns (regex, case-insensitive) to the defaults:
+# blocked_column_patterns = ["(^|_)id$", "member_?nr", ...]   # replaces the default list
