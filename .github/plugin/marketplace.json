@@ -1,0 +1,16 @@
+{
+  "name": "ds-team-marketplace",
+  "owner": { "name": "Data science team" },
+  "metadata": {
+    "description": "Agents and skills for planning, building, reviewing and presenting analysis and training notebooks",
+    "version": "0.1.1"
+  },
+  "plugins": [
+    {
+      "name": "ds-workflow",
+      "description": "Interview-driven planners, a notebook implementer, reviewer, GitLab MR creator and checker, and a notebook-to-PowerPoint deck builder. Raw data never reaches the LLM.",
+      "version": "0.1.1",
+      "source": "./plugins/ds-workflow"
+    }
+  ]
+}
