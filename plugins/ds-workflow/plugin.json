@@ -1,10 +1,17 @@
 {
   "name": "ds-workflow",
-  "description": "Interview-driven planners, a notebook implementer, reviewer, GitLab MR creator and checker, and a notebook-to-PowerPoint deck builder. Raw data never reaches the LLM.",
-  "version": "0.1.1",
-  "author": { "name": "Data science team" },
-  "keywords": ["data-science", "notebooks", "gitlab", "review", "powerpoint"],
+  "description": "Interview-driven planners, a notebook implementer that writes story-driven notebooks with presentation-ready figures, a reviewer, GitLab MR creator and checker, and a deck builder. Everything the assistant creates stays in a gitignored .ai/ folder.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Data science team"
+  },
+  "keywords": [
+    "data-science",
+    "notebooks",
+    "gitlab",
+    "review",
+    "powerpoint"
+  ],
   "agents": "agents/",
-  "skills": "skills/",
-  "hooks": "hooks.json"
+  "skills": "skills/"
 }

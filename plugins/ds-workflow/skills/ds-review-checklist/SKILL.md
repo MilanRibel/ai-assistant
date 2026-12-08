@@ -1,57 +1,61 @@
 ---
 name: ds-review-checklist
-description: Checklist and report format for reviewing data science notebooks and merge requests - story vs. business questions, notebook structure, sanity asserts, leakage, splits, metrics, privacy and code quality. Use when reviewing your own notebook before an MR or someone else's MR.
+description: "Checklist and report format for reviewing data science notebooks and merge requests - story, readability, figures, sanity checks, correctness and leakage, and data privacy. Use when reviewing your own notebook before an MR or someone else's MR."
 ---
 
 # Data science review
 
-Review **code, plan and recorded results** (`runs/*/results.md`). Never ask for or look at data.
-Every finding: severity, location (`file:line` or section), what is wrong, a concrete failure
-scenario, and the fix.
+Review the plan, the notebook's code and markdown (read with **ds-data-rules**), the key numbers
+in `.ai/results/<nb>.json` and the figure files. Never look at data or at `.ai/private-runs/`.
+Every finding has a severity, a location (section or cell), what's wrong, why it matters, and the fix.
 
-Severity: **blocker** (wrong answer, leakage, privacy) · **should-fix** (fragile, misleading,
-missing check) · **nit** (style).
+Severity: **blocker** (wrong conclusion, leakage, privacy) · **should-fix** (unclear, fragile,
+misleading, missing check) · **nit** (style).
 
-## 1. Story (blocker if broken)
-- Every business question in the plan has a `### 4.k Qk:` subsection, in order, and a
-  `**Answer Qk:**` line that is backed by an entry in RESULTS.
-- The answer actually answers the question asked (not a neighbouring one), with the key number.
-- No analysis that serves no question. The answers table at the end matches the answer lines.
-- Numbers in answer lines match `runs/<latest>/results.json`.
+## 1. Story
+- The introduction explains why the notebook exists and states the key findings with numbers.
+- Section 4 reads as one storyline with descriptive headings, not "Q1 → answer" blocks.
+- Every plan question is covered: find its `<!-- plan: Qk -->` marker and check the answer is there.
+- Each step has an intro (why and how), a figure and an interpretation (what we see, what it means).
+- Every number in the text matches the key numbers. No invented or rounded-away numbers.
+- The conclusions follow from the results, and the caveats are honest.
 
-## 2. Structure
-- Exactly the four sections, in order: Imports & Config · Helper functions · Data loading and
-  Preprocessing · Analysis.
-- Standalone: no imports of project modules, no separate test files; config constants in
-  section 1, helpers only in section 2.
-- Markdown only where needed; no narrated code.
+## 2. Readability (could a colleague without AI maintain this?)
+- A comment above every logical block, explaining the intent.
+- Clear names in full words; short cells and functions with docstrings; no long method chains.
+- Constants in section 1 with comments; no magic numbers further down.
+- Markdown in plain language, short paragraphs, terms explained the first time.
+- Not overly long: nothing that doesn't serve the story.
 
-## 3. Sanity checks
-- Asserts after loading and after every filter/join: grain, keys, ranges, date window, row counts.
-- Asserts have messages. No assert removed or weakened to make the notebook pass.
+## 3. Figures (check against ds-figures)
+- Title states the message; labels and units; footnote with source, period and n.
+- One message, one highlight colour, values labelled, sorted, honest axes.
+- At least one figure per business question, saved to `figures/<nb>/` in story order.
 
-## 4. Correctness and leakage
-- Population filters match the plan; definitions match the plan.
-- Joins can't duplicate rows silently; time filters use `<= snapshot` (no future data).
-- Features that are consequences of the target (end dates, closing reasons, final events).
-- Training: time-based split with gap ≥ horizon, censored periods removed, tuning only on
-  validation, baselines present, metrics per period at the actionable list size, variant
-  differences larger than period-to-period noise.
-- Statistics: rates with their `n`; small groups not over-interpreted; correlation not
-  presented as causation.
+## 4. Sanity checks
+- Asserts after every load, filter and join: grain, keys, ranges, date window, row counts.
+- Assert messages state the expectation in words and show no data values.
+- No assert removed or weakened to make the notebook pass.
 
-## 5. Privacy (blocker)
-- No row-level output in cells (`head()`, `print(df)`, `display`), no identifiers or
-  personal fields in RESULTS, no data written into the repo, notebook committed without
-  outputs, no credentials or personal data in code.
+## 5. Correctness and leakage
+- Population, definitions and reused logic match the plan.
+- Joins can't duplicate rows silently; time filters never use future data.
+- No features that are consequences of the target.
+- Training: time-based split with a gap, censored periods removed, tuning only on validation,
+  baselines present, metrics per period at the list size, differences bigger than the noise.
+- Rates shown with their n; small groups not over-interpreted; no causal claims from correlations.
 
-## 6. Code quality
-- Seeds, deterministic ordering; no hidden state from cell execution order (runs top to bottom).
-- Heavy aggregation in SQL/DuckDB where data is large; readable names; no dead code.
+## 6. Efficiency
+- Heavy aggregation in DuckDB/SQL or vectorised pandas; only needed columns loaded; no loops over rows.
 
-## Report format
+## 7. Privacy (blocker)
+- Only aggregates displayed, saved or plotted; every group at least the minimum group size.
+- No identifiers or personal fields in key numbers, figures or text.
+- No data written into the repo outside `.ai/`; nothing AI-related outside `.ai/` except the notebook's last cell.
 
-Write `reviews/<plan-slug>.review.md` (own work) or the comments file (MR review):
+## Report
+
+Write `.ai/reviews/<plan-slug>.review.md` (own work) or `.ai/mr/mr-<id>/comments.md` (MR review):
 
 ```markdown
 ---
@@ -60,12 +64,13 @@ status: draft            # the user sets approved
 verdict: ready | ready-with-fixes | not-ready
 ---
 ## Summary
-<2-3 lines: does the notebook answer the business questions? main risks>
+<2-3 lines: does the notebook tell the story and answer the questions? main risks>
 
 ## Findings
-- [ ] **blocker** notebooks/x.py §4.2 — <what> — <failure scenario> — <fix>
+- [ ] **blocker** §4.2 — <what> — <why it matters> — <fix>
 - [ ] **should-fix** ...
 - [ ] **nit** ...
 ```
 
-The implementer ticks findings off (`[x]`) as it fixes them.
+The implementer ticks findings off (`[x]`) with a short note. The user may mark a finding
+`→ won't fix: <reason>`; respect that.

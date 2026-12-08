@@ -1,82 +1,56 @@
 ---
 name: ds-notebook-to-pptx
-description: Turn an analysis or training notebook into a PowerPoint deck on the team's .pptx template - asks for the template first, writes an answer-first outline per business question, builds native editable charts and tables from validated results. Use when the user wants slides or a presentation from a notebook.
+description: "Turn an analysis or training notebook into a PowerPoint deck on the team's .pptx template - asks for the template first, writes a story outline with message titles, and places the notebook's own figures on the slides. Use when the user wants slides or a presentation from a notebook."
 ---
 
 # Notebook → PowerPoint
 
-Scripts next to this file (use absolute paths): `scripts/inspect_template.py`,
-`scripts/build_deck.py`. Needs `uv add --dev python-pptx`.
+The deck tells the same story as the notebook, shorter. Its visuals are the notebook's own
+figures from `figures/<nb>/`: they're already presentation-ready (**ds-figures**) and reviewed.
+Don't redraw charts. If a slide needs a figure that doesn't exist, add it to the notebook
+first, then run the notebook again (**ds-data-rules**).
 
-## 0. Ask for the template — always first
+## 0. Template first, always
 
-Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx (or .potx saved as
-.pptx) in this repo."* Do not continue without one, and do not fall back to a blank deck.
-If it's outside the repo, ask the user to copy it to `templates/`.
-
-Then run `inspect_template.py <template>` and note the layout names (title slide, title +
-content, title only, section header, two content …) and any example slides.
+Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx."* (or take it from
+`.ai/config.md`). Don't continue without one and don't fall back to a blank deck.
 
 ## 1. Brief (short interview, ds-interview rules)
 
-Audience · the one key message · length (number of slides or minutes) · language ·
-level of technical detail · anything that must or must not appear (e.g. no model internals,
-no feature names that reveal sensitive data).
+Audience · the one key message · length (slides or minutes) · language · level of technical
+detail · what must or must not appear.
 
-## 2. Source material — results only
+## 2. Outline: `.ai/decks/<slug>.outline.md`
 
-- The plan (business case, Q list), the notebook's `**Answer Qk:**` lines and section 4 headings.
-- The latest validated results: `runs/<latest run of this notebook>/results.json`.
-- Never cell outputs or the private executed notebook. If a number you need isn't in RESULTS,
-  add it to the notebook and re-run it via **ds-safe-execution**.
+1. Title slide.
+2. The answer up front: the key message and 2–4 key findings with numbers.
+3. One slide per story step: **the title is the message as a sentence**, one figure, at most
+   3 short bullets, and speaker notes with the context from the notebook's markdown.
+4. Caveats: what this does not show.
+5. Recommendations or the decision asked.
+6. Appendix if needed: method, definitions, data window.
 
-## 3. Outline (`decks/<slug>.outline.md`), then user review
+For each slide: layout name, title, figure file, bullets, notes. Numbers only from
+`.ai/results/<nb>.json`. Let the user review the outline (**ds-plannotator**) before building.
 
-Story = the business questions:
-1. Title slide
-2. The answer up front: one slide with the key message and the 2–4 answers
-3. One slide per Q (two if really needed): **title = the answer as a sentence**
-   ("Members under 30 churn three times more often"), one chart or table, ≤ 3 short bullets
-4. Caveats / what this does not show
-5. Recommended next steps / decision asked
-6. Appendix (method, definitions, data window) if the audience needs it
+## 3. Build with python-pptx
 
-For each slide: layout, title, visual (chart type + RESULTS key + columns), bullets, speaker
-notes. Get it approved with **ds-plannotator** before building.
+Write a short, commented build file `.ai/decks/build_<slug>.py` that:
+- opens the template and lists its layouts the first time (print `layout.name` and placeholder names)
+- removes the template's example slides
+- adds each slide from the outline with the template's own layouts: title in the title
+  placeholder, figure as a picture scaled to fit the content area keeping its aspect ratio,
+  bullets in the body placeholder, speaker notes in the notes
+- removes empty placeholders
+- saves `.ai/decks/<slug>.pptx`
 
-## 4. Deck spec and build
+Run it with: `uv run --with python-pptx python .ai/decks/build_<slug>.py`
 
-Write `decks/<slug>.deck.json` and run `build_deck.py decks/<slug>.deck.json`.
+## 4. Check
 
-```json
-{
-  "template": "templates/<team>.pptx",
-  "results": "runs/<run>/results.json",
-  "output": "decks/<slug>.pptx",
-  "slides": [
-    {"layout": "Title Slide", "title": "...", "subtitle": "...", "notes": "..."},
-    {"layout": "Title and Content", "title": "...", "bullets": ["...", ["sub-point"]]},
-    {"layout": "Title Only", "title": "<answer as sentence>",
-     "chart": {"type": "column|bar|line|pie|stacked_column", "data": "<RESULTS key>",
-               "x": "<category column>", "y": ["<value column>"], "number_format": "0.0%"},
-     "notes": "..."},
-    {"layout": "Title Only", "title": "...",
-     "table": {"data": "<RESULTS key>", "columns": ["..."], "headers": {"col": "Label"},
-               "formats": {"col": "{:.1%}"}, "max_rows": 12}}
-  ]
-}
-```
+- Every slide: message title (≤ ~10 words), one figure, numbers match the key numbers.
+- No overflowing text: shorten titles and bullets instead of shrinking fonts.
+- Ask the user to open the .pptx and flip through it. Apply feedback and rebuild.
 
-- `data` is a RESULTS key (dots for nested keys) or inline `{"categories": [...], "series": {"name": [...]}}`.
-- Charts are native PowerPoint charts: they take the template's theme colors and stay editable.
-- Template example slides are removed unless `"keep_template_slides": true`.
-
-## 5. Check
-
-- Fix every `WARNING` the build prints (overflowing titles, missing placeholders).
-- If LibreOffice is available: `soffice --headless --convert-to pdf decks/<slug>.pptx --outdir decks`
-  and ask the user to flip through the PDF; otherwise ask them to open the .pptx.
-- Titles ≤ ~10 words, one message per slide, every number matches results.json, no identifiers,
-  no row-level data, sensitive features only if the brief allows them.
-
-Finally set the plan's `status: presented` and tell the user where the deck is.
+Set the plan's `status: presented` and tell the user where the deck is. The deck stays in
+`.ai/decks/` (gitignored). The user decides where to share it.

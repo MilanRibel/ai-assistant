@@ -1,51 +1,74 @@
 ---
 name: ds-training-notebook
-description: Structure, story and evaluation conventions for model training notebooks - same four sections as analysis notebooks, with time-based splits, baselines, per-period metrics at the actionable list size, variant comparison and model explanations. Use when creating, editing or reviewing a training notebook from an approved plan.
+description: "How to write a model training notebook that tells a story - same structure and writing rules as analysis notebooks, plus time-based splits, baselines, per-period metrics at the actionable list size, variant comparison and explanations. Use when creating, editing or reviewing a training notebook from an approved plan."
 ---
 
-# Training notebook
+# Training notebook: the story of a model
 
-Start from `assets/training_template.py` (jupytext percent format, next to this file).
-All rules of **ds-analysis-notebook** apply (standalone, four sections, Q-driven section 4,
-minimal markdown, asserts, RESULTS). Below is what is specific to training.
+Everything in **ds-analysis-notebook** applies: the introduction with key findings, the four
+sections, descriptive story headings in section 4, intro → code → figure → interpretation per
+step, the markdown and code rules, `key_numbers`, and the drafting and running commands from
+**ds-data-rules**. This skill adds what is specific to models.
 
-## Section 4 layout
+## The storyline in section 4
 
-- `### 4.1 Model training` — the only subsection that is not a business question: fit each
-  variant from the plan. Record settings in `RESULTS["model_config"]` (algorithm, key params,
-  feature count per variant, seed, train/valid periods, best iteration).
-- `### 4.k Qk: ...` — one per plan question, typically:
-  performance vs. baselines → variant choice → drivers / who is flagged.
-- `### 4.n Answers to the business questions`.
+A typical arc (adapt the headings to the case):
+
+1. **How the model will be used**: who acts on the predictions, how often, on how large a list.
+   This explains the metric.
+2. **What we predict and how we test it**: target, population, the time-based split, and why.
+3. **The bar to beat**: random and simple rules the business already uses (baselines).
+4. **Does the model beat it, every month?** Metrics per period at the actionable list size.
+5. **Which variant to use**: e.g. all features vs. without consent-dependent ones.
+6. **Who the model flags, and why**: drivers and profiles of the top of the list, as aggregates.
+7. **Conclusions and next steps**: is it good enough to use, the risks, what to do next.
+
+Each step gets at least one figure per **ds-figures**, for example lift per month vs. the best
+baseline, or the share of churners caught at the list size per variant.
 
 ## Evaluation rules
 
-- **Split by time** with a gap ≥ label horizon; assert that train ends before validation starts
-  and that no entity-period appears in both. Drop censored periods (label not yet observable).
+- **Split by time** with a gap of at least the label horizon. Never a random split on
+  time-ordered data. Drop periods where the label can't be known yet (censoring).
 - **Score like production**: one row per entity per evaluation period.
-- **Metric = the decision**: precision / recall / lift at the plan's list size, **per period**,
-  plus PR-AUC; report the minimum over periods next to the mean.
-- **Always compare** against random, the plan's simple baselines, and the previous model.
-  A model that doesn't beat the best simple baseline in most periods is "not ready" — say so.
-- **Variants change one thing.** Same split, periods and list size for all variants.
-  Differences smaller than period-to-period variation are not differences.
-- **Imbalance**: class weights or ranking metrics; if negatives are downsampled for speed,
-  evaluate on the original distribution. Reweighted probabilities aren't calibrated.
-- **Early stopping / tuning** only on the validation periods, never on the holdout.
-- **Explanations** as aggregates: mean |SHAP| per feature (global), and for the top list a
-  per-segment profile (n, mean of key features vs. overall). Describe associations, not causes.
+- **The metric matches the decision**: precision, recall and lift at the plan's list size, **per
+  period**, plus PR-AUC. Show the worst period next to the average.
+- **Always compare** with random, the plan's simple baselines and the previous model. If the model
+  doesn't clearly beat the best simple baseline in most periods, say so plainly.
+- **Variants change one thing**, on the same split, periods and list size. Differences smaller
+  than the month-to-month variation are not differences.
+- **Imbalance**: class weights or ranking metrics; evaluate on the real distribution.
+- **Tuning only on validation periods**, never on the holdout.
+- **Explanations as aggregates**: mean |SHAP| per feature; profiles of the top list vs. everyone
+  else with n per group. Describe associations, not causes.
 
-## Asserts specific to training
+## Sanity asserts specific to training
 
 ```python
-assert train[PERIOD].max() < valid[PERIOD].min(), "time leakage between splits"
-assert not set(map(tuple, train[[ENTITY, PERIOD]].values)) & set(map(tuple, valid[[ENTITY, PERIOD]].values))
-assert valid[TARGET].sum() >= 50, "too few positives in validation for stable metrics"
-assert set(FEATURES).isdisjoint({TARGET, ENTITY, PERIOD}), "id/target leaked into features"
+# Training data must end before the evaluation period starts, or results are too optimistic
+assert train["snapshot_date"].max() < valid["snapshot_date"].min(), "training and evaluation periods overlap"
+
+# The target and identifiers must never be used as features
+assert set(FEATURES).isdisjoint({TARGET, MEMBER_KEY, SNAPSHOT_DATE}), "target or identifier among the features"
+
+# Too few positives make the metrics unstable
+assert valid[TARGET].sum() >= 50, "fewer than 50 positives in the evaluation period"
 ```
 
-## RESULTS to produce
+## Readable model code
 
-`split`, `model_config`, `q*_metrics_per_period` (variant × period with `n`), `q*_summary`
-(per variant: mean/min lift, recall, periods won), `q*_importance` (feature + mean_abs_shap),
-`q*_segments` (segment, n, drivers). These feed the review and the deck builder.
+```python
+# Precision, recall and lift when the team contacts the top LIST_SIZE_PCT % of members
+def metrics_at_list_size(actual, score, list_size_pct):
+    """Share of real churners in the top of the list, share of all churners caught, and lift."""
+    list_length = max(1, round(len(actual) * list_size_pct / 100))
+    top_of_list = score.sort_values(ascending=False).index[:list_length]
+    churners_on_list = actual.loc[top_of_list].sum()
+    precision = churners_on_list / list_length
+    recall = churners_on_list / max(1, actual.sum())
+    lift = precision / actual.mean() if actual.mean() > 0 else float("nan")
+    return {"precision": precision, "recall": recall, "lift": lift}
+```
+
+Model settings (algorithm, key parameters, seed, feature count per variant, train and
+validation periods) go into `key_numbers["model_settings"]` so the review and the deck can cite them.

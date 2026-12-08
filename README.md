@@ -1,137 +1,135 @@
-# DS team marketplace — `ds-workflow` plugin for GitHub Copilot in VS Code
+# ds-workflow: AI agents for data science notebooks (GitHub Copilot in VS Code)
 
-Agents and skills for our data science workflow: interview-driven planning, standalone
-notebooks that tell the story of the business questions, review, GitLab merge requests and
-PowerPoint decks. **Raw data never reaches the LLM**: agents only see validated aggregates.
+Agents and skills that help you plan, build, review and present analysis and model notebooks.
+Notebooks tell a **story**: context, findings and what they mean, with commented, readable
+code and presentation-ready figures.
+
+- **Your colleagues don't need AI.** Everything the assistant creates lives in one gitignored
+  folder, `.ai/`. A push only contains normal notebooks (`.ipynb`) and figures.
+- **Raw data stays out of the AI.** Agents read notebook code, never data or cell outputs, and
+  only learn aggregated key numbers. This is a working rule the agents follow (see
+  [Data rules](#data-rules)), not a technical block.
 
 ```mermaid
 flowchart TD
-    AP[ds-analysis-planner<br/>interviews you] --> PLAN[plans/*.plan.md<br/>you annotate + approve]
-    TP[ds-training-planner<br/>interviews you] --> PLAN
-    PLAN --> IMP[ds-notebook-implementer<br/>builds + runs notebook]
-    IMP --> REV[ds-reviewer<br/>reviews/*.review.md]
+    AP[Analysis planner<br/>interviews you] --> PLAN[.ai/plans/…plan.md<br/>you approve]
+    TP[Training planner<br/>interviews you] --> PLAN
+    PLAN --> IMP[Notebook implementer<br/>writes + runs the notebook]
+    IMP --> REV[Reviewer<br/>.ai/reviews/…review.md]
     REV -- findings --> IMP
-    REV --> MR[ds-mr-creator<br/>draft MR via glab]
-    REV --> DECK[ds-deck-builder<br/>asks for template .pptx]
-    CHK[ds-mr-checker<br/>interviews you] --> FETCH[fetch MR, outputs stripped] --> CMT[comments.md<br/>you approve] --> POST[posted on MR]
+    REV --> MR[MR creator<br/>draft MR via glab]
+    REV --> DECK[Deck builder<br/>slides with the notebook's figures]
+    CHK[MR checker<br/>interviews you] --> CMT[comments, you approve] --> POST[posted on the MR]
 ```
 
-## What's inside
+## 1. Install (once per computer)
 
-| Agent | Does |
-|---|---|
-| `ds-analysis-planner` | Interviews you, writes an analysis plan with business questions Q1..Qn |
-| `ds-training-planner` | Same for models: target, time split, metric tied to the decision, baselines, variants |
-| `ds-notebook-implementer` | One implementer for both plan types: builds the notebook, runs it results-only, fixes findings |
-| `ds-reviewer` | Reviews your notebook against the plan and the team checklist |
-| `ds-mr-creator` | Branch, commit, MR description from plan + review + results, opens a **draft** MR with glab |
-| `ds-mr-checker` | Reviews a colleague's MR: interviews you first, posts comments only after your approval |
-| `ds-deck-builder` | Notebook → PowerPoint on the team template (asks for the template first) |
+You need **VS Code with GitHub Copilot**, **git** and **uv**. The rest is optional.
 
-| Skill | Holds |
-|---|---|
-| `ds-interview` | How to interview: one question at a time, summarize back, stop when the template is full |
-| `ds-analysis-plan`, `ds-training-plan` | Question banks and plan templates |
-| `ds-analysis-notebook`, `ds-training-notebook` | Notebook story and structure, templates in `assets/` |
-| `ds-safe-execution` | `run_notebook.py`: executes a notebook, returns only validated `RESULTS` |
-| `ds-review-checklist` | Shared by reviewer and MR checker |
-| `ds-mr-writing` | `glab_mr.py`: create MR, fetch MR (notebook outputs stripped), post approved comments |
-| `ds-notebook-to-pptx` | `inspect_template.py`, `build_deck.py` (native, editable charts in the template's theme) |
-| `ds-plannotator` | Plan/comment review in Plannotator, with a chat fallback |
-| `ds-project-setup` | Prepares a repo: guard config, .gitignore, VS Code settings, dev deps, nbstripout |
-
-Agents are thin (role, tools, handoffs); the know-how lives in skills so the reviewer and MR
-checker share one checklist, and skills also work in Copilot CLI.
-
-## The notebook contract
-
-Every notebook is a standalone jupytext `.py` (paired with `.ipynb`) with exactly:
-
-1. Imports & Config 2. Helper functions 3. Data loading and Preprocessing 4. Analysis
-
-Section 4 has one `### 4.k Qk: <question>` per business question from the plan, each ending in
-`**Answer Qk:** …`, plus a final answers table. Minimal markdown, asserts as sanity checks, no
-modules or test files outside the notebook. Each answer's numbers go into a plain `RESULTS = {}`
-dict, the only thing agents can see.
-
-The plan file is the hand-off contract between agents (`status: draft → approved → implemented →
-reviewed → mr-open → presented`). Handoff buttons are a shortcut; if they're missing, pick the
-next agent and point it at the plan file.
-
-## How "results only" is enforced
-
-- `run_notebook.py` runs the notebook headless, keeps the executed notebook in `.private_logs/`
-  (yours only), and returns section timings, validated `RESULTS` and redacted errors.
-  Tables need a count column `n` with every group ≥ 10, or a single label column (feature/bin
-  names). Identifier-like columns, free text and row dumps are blocked.
-- A `preToolUse` hook (`scripts/data_guard.py`), active only in repos with a `ds-workflow.toml`,
-  denies reading data files, notebooks with outputs and `.private_logs/`, running notebook cells
-  in the editor, and terminal commands outside an allowlist (git basics, uv, jupytext, ruff,
-  plannotator, this plugin's own scripts).
-- It's a strong guardrail, not a proof: keep data outside the repo where possible and keep the
-  rule "no rows in RESULTS, no row dumps to files" in the team's review culture.
-
-## Install
-
-1. Put this folder in a Git repository on our GitLab (as-is, `.github/plugin/marketplace.json` is
-   the catalog).
-2. VS Code: enable `chat.plugins.enabled` (may be managed by your organization) and
-   `chat.useHooks`.
-3. Add the marketplace: Chat view → cog → **Agent Customizations** → **Plugins** → add
-   marketplace → paste the Git repository URL. Or in `settings.json`:
-   `"chat.plugins.marketplaces": ["https://<gitlab-host>/<group>/ds-agent-marketplace.git"]`.
-   To try it before pushing: Command Palette → **Chat: Install Plugin from Source** → this folder's
-   `plugins/ds-workflow`.
-4. Install `ds-workflow`. In a project repo, ask any agent to "set up this repo for ds-workflow"
-   (skill `ds-project-setup`).
-5. For MRs: install and log in to `glab` (`glab auth login --hostname <gitlab-host>`).
-   For visual plan review: install Plannotator (`ds-plannotator` skill).
-
-Copilot CLI: `copilot plugin marketplace add <git-url-or-local-path>` then
-`copilot plugin install ds-workflow@ds-team-marketplace`.
-
-## Things to verify on first use (formats are still moving)
-
-- **Handoff buttons** work in VS Code's Local agent harness only, which VS Code plans to remove
-  in February 2027. The plan files keep the flow working without them.
-- **Agent names in handoffs**: if VS Code prefixes plugin agents (e.g. `ds-workflow:...`) and a
-  handoff button doesn't appear, adjust the `agent:` values in `agents/*.agent.md`.
-- **Hook payloads**: run `python3 dev/tests/test_data_guard.py`, then try a denied action in
-  VS Code (e.g. ask an agent to open a `.csv`) to confirm the hook fires in your setup.
-- **Plannotator from VS Code**: `plannotator annotate <file>` from the agent's terminal. If it
-  doesn't hand feedback back in your setup, the skill falls back to chat comments.
-- **glab flags** used by `glab_mr.py` (`mr create --draft --push --yes`, `mr note --message`,
-  `api projects/:id/...`): check against your glab version with `glab mr create --help`.
-
-## Troubleshooting the data guard
-
-Since 0.1.1 the guard always explains itself. If agents report a refusal starting with
-`[ds-workflow data guard]`, the text says why:
-
-| Message | Cause | Fix |
+| Tool | Windows (PowerShell) | macOS |
 |---|---|---|
-| `cannot find the plugin folder` | VS Code passed no plugin path and the plugin wasn't found in VS Code's plugin folders either | Reinstall the plugin; send the maintainer the output of the `find` command below |
-| `no working Python 3.9+ found` | No usable Python in the environment VS Code runs hooks in | macOS: `brew install python` (or the Xcode Command Line Tools); Windows: install Python 3 so `py -3` works |
-| `internal error in data_guard.py` | A bug in the guard | Send the full message to the plugin maintainer |
-| anything else | The guard did its job | Read the reason; allow extra commands under `[guard]` in `ds-workflow.toml` if needed |
+| uv (required) | `winget install --id=astral-sh.uv -e` | `brew install uv` |
+| glab (only for the MR agents) | `winget install --id=GLab.GLab -e`, then `glab auth login` | `brew install glab`, then `glab auth login` |
+| Plannotator (optional, nicer plan review) | `irm https://plannotator.ai/install.ps1 \| iex` | `curl -fsSL https://plannotator.ai/install.sh \| bash` |
 
-How the hook finds itself: it uses `${PLUGIN_ROOT}` (or `COPILOT_PLUGIN_ROOT` / `CLAUDE_PLUGIN_ROOT`)
-when VS Code provides it, and otherwise searches VS Code's plugin install folders (there is an open
-VS Code issue where Copilot-format plugins don't get `${PLUGIN_ROOT}` in `hooks.json`).
-It then uses Homebrew `python3`, `python3` or `python` on macOS/Linux, and `py -3` / `python` on Windows.
-The Windows (PowerShell) variant hasn't been run yet; test it before rolling out to Windows users.
+On a managed laptop, installs may need IT. After installing, open a **new** terminal and check
+`uv --version` (and `glab --version`, `plannotator --help`). If a command isn't found, its folder
+isn't on your PATH yet. Restart VS Code completely afterwards.
 
-**Check the guard by hand:** `python3 "<plugin folder>/scripts/data_guard.py" --self-test`
+Then in VS Code:
+1. Enable `chat.plugins.enabled` in Settings (your organization may manage this).
+2. Chat view → cog → **Agent Customizations** → **Plugins** → add marketplace →
+   `https://github.com/MilanRibel/ai-assistant.git`, and install **ds-workflow**.
+3. To update later: the refresh icon on the Plugins page, or **Chat: Update Plugins**.
 
-**Find the installed plugin folder (macOS):**
-`find ~/Library/Application\ Support/Code* -path "*ds-workflow/scripts/data_guard.py" 2>/dev/null`
+## 2. Set up a project (once per repository)
 
-**Unblock temporarily:** turning off `chat.useHooks` stops all hooks, including the data guard.
-Only do this in a repo without real data.
+Open the project in VS Code and ask any ds-workflow agent: **"set up this repo for ds-workflow"**.
+It:
+- creates the `.ai/` folder (below) and adds `.ai/` to `.gitignore`, the only change in git
+- asks a few questions for `.ai/config.md`: language, where the data lives, identifier
+  columns that must never be shown, the smallest group size, an optional deck template
+- asks whether notebook outputs should be stripped from commits (recommended, since outputs can contain member data)
 
-## Maintaining
+```
+.ai/
+  config.md        project defaults for the agents
+  plans/           plans from the planners
+  reviews/         review files
+  mr/              MR descriptions and review comments
+  decks/           outlines, build files and finished .pptx
+  results/         key numbers (aggregates) written by notebooks
+  scratch/         temporary drafts, deleted after use
+  private-runs/    executed notebook copies WITH outputs, never read by agents
+```
 
-- Bump `version` in `plugins/ds-workflow/plugin.json` and `.github/plugin/marketplace.json` on change.
-- Tests: `python3 dev/tests/test_data_guard.py`, `bash dev/tests/test_hook_launcher.sh`, and the smoke test in `dev/tests/smoke_test.py`
-  (synthetic data only).
-- Add a new plugin under `plugins/` and list it in `marketplace.json`.
+The project's own `pyproject.toml` is not touched. Agents load their tools (jupytext,
+nbconvert, python-pptx) on the fly with `uv run --with ...`. The project should use uv; for
+conda or pip projects the agents ask which environment to use.
+
+## 3. Use it
+
+Pick an agent in the Copilot chat's agent picker.
+
+1. **Plan:** `ds-analysis-planner` or `ds-training-planner` interviews you, one question at a
+   time: the business case, the questions, the storyline and the figures. You review the plan
+   (in Plannotator or in chat) and approve it.
+2. **Build:** `ds-notebook-implementer` writes `notebooks/<name>.ipynb` and `figures/<name>/`,
+   runs the notebook privately and writes the story text from the key numbers.
+   **Check the result yourself**: open the notebook and run it. You're the only one who sees the real outputs.
+3. **Review:** `ds-reviewer` (best in a **new chat**) writes `.ai/reviews/<name>.review.md`.
+   Findings go back to the implementer ("Fix the findings"), then back to the reviewer
+   ("re-check"). Mark findings you disagree with as `→ won't fix: <reason>`.
+4. **Share:** `ds-mr-creator` opens a draft MR with only the notebook and figures;
+   `ds-deck-builder` asks for your `.pptx` template and builds a deck with the notebook's figures.
+5. **Review a colleague's MR:** `ds-mr-checker` asks you for context first and only posts
+   comments you've approved.
+
+Handoff buttons at the end of a reply are shortcuts. You can always pick the next agent yourself
+and say, for example, "continue with .ai/plans/2026-12-08-churn.plan.md". The plan's `status`
+shows where things stand: `draft → approved → implemented → reviewed → mr-open → presented`.
+
+## What the notebooks look like
+
+- An **introduction**: why the notebook exists, the storyline, and the key findings with numbers.
+- Four sections: **1. Imports & Config · 2. Helper functions · 3. Data loading and Preprocessing · 4. Analysis**.
+- Section 4 tells the story in steps with descriptive headings. Each step has an intro, the code,
+  a figure and an interpretation, and it ends with conclusions, caveats and next steps.
+- Code with a comment above every block, clear names, short functions, constants in section 1,
+  and sanity asserts after every load, filter and join.
+- Figures that work standalone on a slide: the title states the message, labelled axes, one
+  highlight colour, and a footnote with source and n.
+- The last cell saves the headline numbers to `.ai/results/` (only when `.ai/` exists). That's
+  the only AI-related line in a notebook.
+
+## Data rules
+
+The agents are instructed to:
+- never open data files, `.ipynb` files directly, or `.ai/private-runs/`
+- read notebooks only as code, without outputs (via jupytext)
+- run notebooks only into `.ai/private-runs/`, and learn results only from the aggregated key
+  numbers (every group at least the minimum size)
+- never put row-level values or identifiers in text, figures, key numbers, MRs or slides
+
+These are instructions, not technical blocks. What you can do yourself:
+- keep raw data outside the repo, or in a gitignored folder
+- strip notebook outputs from commits (offered during setup)
+- don't attach data files, screenshots of data, or notebooks that contain outputs to a chat (an attached notebook is sent with its outputs)
+- if an agent asks to see data or outputs, say no: it should work around it with aggregates
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `uv` not found by the agent | Install uv, open a new terminal, restart VS Code completely |
+| The notebook fails on an import when run privately | The project's environment lacks that package: `uv add <package>` |
+| `plannotator` not found | Not on your PATH: see the installer's message, then restart VS Code. The agents fall back to chat review. |
+| No handoff buttons | Pick the next agent manually and point it at the plan file |
+| The plugin doesn't update | Plugins page → refresh icon, or Configure Marketplaces → Refresh Marketplace |
+
+## Maintaining this repo
+
+- The plugin lives in `plugins/ds-workflow/` (agents in `agents/`, skills in `skills/`); the
+  catalog is `.github/plugin/marketplace.json`.
+- There are no scripts: everything is markdown instructions. Bump `version` in `plugin.json`
+  and `marketplace.json` on every change, so VS Code offers the update.

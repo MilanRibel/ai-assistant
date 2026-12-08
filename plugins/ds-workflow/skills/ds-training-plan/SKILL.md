@@ -1,91 +1,86 @@
 ---
 name: ds-training-plan
-description: Question bank and plan template for a model training notebook (classification or regression, including imbalanced and time-based problems). Use when planning a model, retraining, or a model comparison, writing a plans/*.plan.md with type training.
+description: "Question bank and plan template for a model training notebook - use and decision, target, time-based split, metric at the list size, baselines, variants, storyline and figures. Use when planning a model, a retrain or a model comparison, writing an .ai/plans/*.plan.md with type training."
 ---
 
 # Training plan
 
-Interview with the **ds-interview** rules, then write `plans/<YYYY-MM-DD>-<slug>.plan.md`
-using the template below. Then ask the user to review it (**ds-plannotator**).
+Interview with the **ds-interview** rules, then write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
+with the template below, and let the user review it (**ds-plannotator**).
 
 ## Question bank
 
 Use and decision
 - Who uses the predictions, how often, and what do they do with them (e.g. call the top 5%)?
-  This decides the metric.
-- How will the model be run in production (batch per month/quarter, on which population)?
+  This decides the metric and the list size.
+- How will the model run in production (monthly or quarterly batch, which population)?
 
 Target
-- Exact target definition and horizon; how are the labels built?
-- Censoring: for which recent periods is the label not yet known?
-- Exclusions (e.g. involuntary exits, deceased, minors)?
-- Expected positive rate (imbalance)?
+- Exact definition and horizon; how labels are built; which recent periods can't be labelled yet.
+- Exclusions (e.g. involuntary exits); expected positive rate.
 
 Data and split
-- Unit and grain (one row per entity per snapshot?), time range.
-- Split: train / validation (model and threshold choices) / holdout periods, with a gap of at
-  least the label horizon. Never a random split on time-ordered data.
-- Feature sets to compare (e.g. all features vs. without consent-restricted ones)?
+- Grain and time window. Train / validation / holdout periods, with a gap of at least the horizon.
+- Feature sets to compare (e.g. with and without consent-dependent features).
 
-Evaluation
-- Primary metric tied to the use (precision/recall/lift at the actionable list size, MAE, …),
-  reported per period. Secondary metrics.
-- Baselines: random, 1–2 simple rules the business already uses, previous model if any.
-- What result would make this "good enough to use"?
+Evaluation and story
+- Primary metric at the list size, per period; secondary metrics.
+- Baselines: random, 1–2 simple rules the business already uses, the previous model if any.
+- What result is "good enough to use"?
+- Which explanations does the business need (drivers, profiles of flagged members)?
+- Language of the notebook and figures.
 
-Model
-- Preferred algorithm(s) or constraints (explainability, runtime, library)?
-- Explanations needed (global drivers, segments of flagged entities)?
-- Retraining cadence and what must be recorded per run.
-
-## Plan template
+## Template
 
 ```markdown
 ---
 type: training
 status: draft          # draft -> approved -> implemented -> reviewed -> mr-open -> presented
 title: <short title>
+language: nl | en
 owner: <name>
 created: <YYYY-MM-DD>
-notebook: notebooks/<slug>.py
+notebook: notebooks/<name>.ipynb
 ---
 # <Title>
 
 ## Business case
-<who uses the predictions, how, and how often>
+<who uses the predictions, how, how often, and on how large a list>
 
 ## Business questions
-- Q1: Does the model beat the baselines on <metric> at <list size>, in every evaluation period?
-- Q2: Which variant (<feature set A> vs <B>) should be used?
-- Q3: What drives the predictions, and who is flagged?
-- ...
+- Q1: Does the model beat the baselines at <list size>, in every evaluation period?
+- Q2: Which variant should be used?
+- Q3: Who does the model flag, and why?
+
+## Storyline
+1. How the model will be used — figure: <...>
+2. What we predict and how we test it — figure: <timeline of the split, optional>
+3. The bar to beat — answers Q1 — figure: <...>
+4. ...
+n. Conclusions and next steps
 
 ## Target and population
-- Target: <definition, horizon>; censoring: <excluded periods>
-- Population: <inclusion / exclusion>; expected positive rate: <~x%>
+- Target: <definition, horizon>; periods without a known label: <...>
+- Population: <in / out>; expected positive rate: <~x%>
 
 ## Data and split
-- Sources / grain / time range
-- Train: <periods>  | gap: <length> | Validation: <periods> | Holdout: <periods>
+- Sources / grain / time window
+- Train: <periods> | gap: <length> | Validation: <periods> | Holdout: <periods>
 
-## Features and variants
+## Variants and baselines
 - Variant A: <...>; Variant B: <...>
+- Baselines: random, <rule>, <previous model>
 
 ## Evaluation
-- Primary: <metric @ list size, per period>; secondary: <...>
-- Baselines: random, <rule 1>, <rule 2>, <previous model>
+- Primary: <metric at list size, per period>; secondary: <...>
 - Good enough when: <criterion>
 
-## Model
-- Algorithm(s), key settings, class imbalance handling, seed
-- Explanations: <global importance, segments>
-
 ## Sanity checks (become asserts in section 3)
-- no entity/time leakage between splits, label only 0/1, censored periods removed, ...
+- no overlap between training and evaluation periods, target is 0/1, no identifiers among features, ...
 
 ## Done when
-- Every Q answered in section 4 with results in RESULTS (metrics per period and variant)
+- Every business question is answered in the storyline, with at least one figure
 
 ## Out of scope
-- deployment, monitoring, ... (unless stated)
+- deployment and monitoring, unless stated
 ```
