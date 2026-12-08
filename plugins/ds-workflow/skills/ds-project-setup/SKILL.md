@@ -27,7 +27,7 @@ need (jupytext, nbconvert, python-pptx) are loaded on the fly with `uv run --wit
 ```
 
 2. Add one line to `.gitignore` (create the file if needed): `.ai/`
-   Commit only that `.gitignore` change. Tell the user it's the only AI-related change in git.
+   Do not commit that `.gitignore` change. Tell the user it's the only AI-related change in git.
 
 3. Write `.ai/config.md` by asking the user (ds-interview rules, keep it short):
 
@@ -37,7 +37,6 @@ need (jupytext, nbconvert, python-pptx) are loaded on the fly with `uv run --wit
 - Language for notebooks, figures and decks (default): nl | en
 - Where the data lives (folders, buckets, tables): ...
 - Identifier and personal columns that must never be shown: ...  (e.g. member_id, insz, name, address)
-- Smallest group that may be shown in any result: 10
 - Notebooks folder: notebooks/
 - Figures folder: figures/<notebook name>/
 - Deck template (.pptx path, optional): ...
