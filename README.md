@@ -102,6 +102,20 @@ shows where things stand: `draft → approved → implemented → reviewed → m
 - The last cell saves the headline numbers to `.ai/results/` (only when `.ai/` exists). That's
   the only AI-related line in a notebook.
 
+## House style (optional): cm-huisstijl
+
+The marketplace also contains **cm-huisstijl**, the CM house style (based on CM's *Grafische
+richtlijnen 2026*) for figures and decks. Install it next to ds-workflow for CM projects and add
+`House style: cm-huisstijl` to `.ai/config.md` (the setup asks for it). It sets:
+- **Colours:** CM green for the message, warm greys for context, the accent orange sparingly, and
+  never green vs. orange as the only difference between series (colour blindness).
+- **Fonts and text:** CM Sans when it's installed (fallback Arial), titles without a full stop and never in capitals.
+- **Numbers:** Dutch format (`7,8%`, `30.000`).
+- **Slides:** always the CM template; no changes to the logo; no AI-generated or stock images.
+
+Without a house style, the agents use a neutral style. Other organisations can add their own
+house-style plugin the same way.
+
 ## Data rules
 
 The agents are instructed to:

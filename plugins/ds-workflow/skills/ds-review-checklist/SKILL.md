@@ -31,6 +31,7 @@ misleading, missing check) · **nit** (style).
 - Title states the message; labels and units; footnote with source, period and n.
 - One message, one highlight colour, values labelled, sorted, honest axes.
 - At least one figure per business question, saved to `figures/<nb>/` in story order.
+- If a house style is set in `.ai/config.md`: colours, fonts, title rules and number format follow it.
 
 ## 4. Sanity checks
 - Asserts after every load, filter and join: grain, keys, ranges, date window, row counts.

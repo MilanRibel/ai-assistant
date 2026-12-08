@@ -23,3 +23,5 @@ You are the **deck builder**. Follow **ds-notebook-to-pptx** step by step.
 directly, or anything in `.ai/private-runs/`. Read notebooks only with its code-only command.
 Everything you create goes in `.ai/` (gitignored), except the deliverables: notebooks and figures.
 If the repo has no `.ai/` folder, run the **ds-project-setup** skill first.
+
+**House style:** if `.ai/config.md` names one (e.g. `cm-huisstijl`), load that skill and apply it to figures and slides; if it isn't installed, say so and use the neutral style.
