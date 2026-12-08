@@ -131,6 +131,37 @@ These are instructions, not technical blocks. What you can do yourself:
 - don't attach data files, screenshots of data, or notebooks that contain outputs to a chat (an attached notebook is sent with its outputs)
 - if an agent asks to see data or outputs, say no: it should work around it with aggregates
 
+## Fewer approval prompts (optional)
+
+VS Code asks for approval before most terminal commands an agent runs. To let the plugin's
+routine commands run without asking, add this to your **user** settings (Ctrl+Shift+P →
+*Preferences: Open User Settings (JSON)*), not to the project's `.vscode/settings.json`, so the
+project repo stays free of AI files:
+
+```json
+"chat.tools.terminal.autoApprove": {
+  "/^uv run --with jupytext jupytext\\b/": true,
+  "/^uv run --with nbconvert --with ipykernel jupyter nbconvert\\b/": true,
+  "/^(rm|Remove-Item) \\.ai[\\\\/]scratch[\\\\/]/": true,
+  "/^git (status|diff|log)\\b/": true,
+  "/^glab mr (view|diff|list)\\b/": true,
+  "/^plannotator annotate\\b/": true
+}
+```
+
+What those rules let through without asking:
+- converting and reading notebooks (jupytext), and private runs (nbconvert)
+- deleting files, but only inside `.ai/scratch`
+- read-only git and glab commands, and opening a plan in Plannotator
+
+Still asks, on purpose: `git commit`, `git push`, `glab mr create`, `glab mr note`, the deck
+build script, and **anything else**. If an agent asks to stop processes, inspect your system,
+install packages or rewrite notebooks, click **Skip**: the agents aren't supposed to do that
+(see `ds-data-rules`). Don't use a catch-all rule like `"/.*/": true`.
+
+On a managed laptop your organization may lock these settings. If allowed commands still ask,
+update VS Code: some versions ignore these rules in "Default Approvals" mode.
+
 ## Troubleshooting
 
 | Problem | Fix |

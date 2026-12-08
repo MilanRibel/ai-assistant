@@ -1,7 +1,7 @@
 {
   "name": "ds-workflow",
   "description": "Interview-driven planners, a notebook implementer that writes story-driven notebooks with presentation-ready figures, a reviewer, GitLab MR creator and checker, and a deck builder. Everything the assistant creates stays in a gitignored .ai/ folder.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Data science team"
   },

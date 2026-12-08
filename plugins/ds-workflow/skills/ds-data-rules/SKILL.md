@@ -20,6 +20,22 @@ If a task can't be done within them, stop and ask the user. Never work around th
   messages or assert messages, in plans, reviews, MR texts or slides.
 - Copy values that appear in an error message into chat, code or files.
 
+## Stay within the commands
+
+- **Only run the terminal commands listed in this skill** (plus the git and glab commands in
+  **ds-mr-writing** and the deck build command in **ds-notebook-to-pptx**). Don't improvise
+  other commands, and don't chain extra steps onto them.
+- **Never stop, kill or restart processes**, and never inspect processes, their command lines,
+  environment variables or system settings. Command lines and environment variables can contain
+  passwords, tokens and keys.
+- **Never run nbstripout** (or any other tool that rewrites notebooks) on the notebooks.
+  Outputs are stripped at commit time by the git filter from the setup, not in the user's working copy.
+- **Never install or add packages** to the project (`uv add`, `pip install`). Tools the agent needs
+  are loaded with `uv run --with ...`. If the notebook itself needs a missing package, ask the user.
+- **If a run hangs, fails more than twice in the same way, or leaves files behind** (e.g. a
+  notebook copy next to the original): stop, tell the user what you see, and let them decide.
+  Don't clean up on your own, and don't open those files.
+
 ## Allowed
 
 - Code, markdown, plans, reviews, `.ai/config.md`, `.ai/results/*.json`, figure files.
