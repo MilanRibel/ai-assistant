@@ -10,6 +10,11 @@ figures from `figures/<nb>/`: they're already presentation-ready (**ds-figures**
 Don't redraw charts. If a slide needs a figure that doesn't exist, add it to the notebook
 first, then run the notebook again (**ds-data-rules**).
 
+## House style
+
+If `.ai/config.md` names a house style (e.g. `cm-huisstijl`), load that skill and follow its
+slide rules (logo, images, shapes, titles, number format) on top of the steps below.
+
 ## 0. Template first, always
 
 Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx."* (or take it from

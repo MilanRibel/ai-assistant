@@ -9,6 +9,14 @@ Every figure must work **on its own**: someone who only sees the slide understan
 shows and what the point is, without the notebook. Figures are built **from aggregates**
 (group first, then plot). Never plot individual members or records (no scatter of people).
 
+## House style
+
+If `.ai/config.md` names a house style (e.g. `House style: cm-huisstijl`), load that skill. It
+replaces the colours, fonts and number format below with the organisation's own; the 10 rules
+still apply. Without a house style, use the neutral style block below.
+
+Numbers follow the notebook's language: in Dutch a decimal comma and thousands dot (`7,8%`, `30.000`).
+
 ## The rules
 
 1. **Title = the message**, as a short sentence: "Members under 30 leave three times as often",

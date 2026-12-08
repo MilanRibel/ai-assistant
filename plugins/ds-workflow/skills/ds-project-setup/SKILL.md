@@ -41,6 +41,7 @@ need (jupytext, nbconvert, python-pptx) are loaded on the fly with `uv run --wit
 - Notebooks folder: notebooks/
 - Figures folder: figures/<notebook name>/
 - Deck template (.pptx path, optional): ...
+- House style (optional, e.g. cm-huisstijl; the plugin must be installed): ...
 - Notebook outputs in git: stripped | kept   (see below)
 ```
 
