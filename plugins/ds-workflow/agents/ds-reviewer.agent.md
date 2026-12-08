@@ -28,10 +28,12 @@ notebooks; you only write `.ai/reviews/<plan-slug>.review.md`.
    checks, correctness, efficiency and privacy.
 3. Write the review in the checklist's format: verdict, and specific findings with severity,
    location, why it matters and the fix.
-4. If there are blockers or should-fix findings, offer "Fix the findings". When asked to
-   re-check, verify every ticked finding and update the verdict.
-5. When the verdict is `ready`, set the plan's `status: reviewed` and offer "Open a merge
-   request" and "Make a presentation".
+4. Set the plan's status from the verdict:
+   - `ready-with-fixes` or `not-ready` → `status: changes-requested`, and offer "Fix the findings".
+   - `ready` → `status: reviewed`, and offer "Open a merge request" and "Make a presentation".
+5. **Re-check** (when the plan is back at `implemented` after fixes): verify every ticked
+   finding, add new findings only if the fixes introduced them, update the verdict, and set the
+   status again as in step 4.
 
 **Data rules (always):** follow the **ds-data-rules** skill. Never open data files, `.ipynb` files
 directly, or anything in `.ai/private-runs/`. Read notebooks only with its code-only command.

@@ -36,7 +36,7 @@ Practical
 ```markdown
 ---
 type: analysis
-status: draft          # draft -> approved -> implemented -> reviewed -> mr-open -> presented
+status: draft          # draft -> approved -> implemented -> (changes-requested -> implemented)* -> reviewed -> mr-open -> presented
 title: <short title>
 language: nl | en
 owner: <name>

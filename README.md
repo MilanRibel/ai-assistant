@@ -78,8 +78,8 @@ Pick an agent in the Copilot chat's agent picker.
    runs the notebook privately and writes the story text from the key numbers.
    **Check the result yourself**: open the notebook and run it. You're the only one who sees the real outputs.
 3. **Review:** `ds-reviewer` (best in a **new chat**) writes `.ai/reviews/<name>.review.md`.
-   Findings go back to the implementer ("Fix the findings"), then back to the reviewer
-   ("re-check"). Mark findings you disagree with as `→ won't fix: <reason>`.
+   With findings, the plan goes to `changes-requested`: the implementer fixes them ("Fix the
+   findings") and sets it back to `implemented`, then the reviewer re-checks ("Re-check the review"). Mark findings you disagree with as `→ won't fix: <reason>`.
 4. **Share:** `ds-mr-creator` opens a draft MR with only the notebook and figures;
    `ds-deck-builder` asks for your `.pptx` template and builds a deck with the notebook's figures.
 5. **Review a colleague's MR:** `ds-mr-checker` asks you for context first and only posts
@@ -87,7 +87,17 @@ Pick an agent in the Copilot chat's agent picker.
 
 Handoff buttons at the end of a reply are shortcuts. You can always pick the next agent yourself
 and say, for example, "continue with .ai/plans/2026-12-08-churn.plan.md". The plan's `status`
-shows where things stand: `draft → approved → implemented → reviewed → mr-open → presented`.
+shows where things stand and whose turn it is:
+
+| Status | Next step |
+|---|---|
+| `draft` | You review and approve the plan |
+| `approved` | Implementer builds the notebook |
+| `implemented` | Reviewer reviews (or re-checks after fixes) |
+| `changes-requested` | Implementer fixes the review findings |
+| `reviewed` | MR creator and/or deck builder |
+| `mr-open` | Colleagues review the MR |
+| `presented` | Done |
 
 ## What the notebooks look like
 

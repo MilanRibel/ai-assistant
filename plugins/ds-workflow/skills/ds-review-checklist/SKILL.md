@@ -73,5 +73,7 @@ verdict: ready | ready-with-fixes | not-ready
 - [ ] **nit** ...
 ```
 
-The implementer ticks findings off (`[x]`) with a short note. The user may mark a finding
+The reviewer sets the plan to `status: changes-requested` when there are findings, and to
+`status: reviewed` when the verdict is `ready`. The implementer ticks findings off (`[x]`) with
+a short note and sets the plan back to `implemented` for a re-check. The user may mark a finding
 `→ won't fix: <reason>`; respect that.
