@@ -1,45 +1,47 @@
 ---
 name: ds-analysis-plan
-description: Question bank and plan template for an analysis notebook (exploration, descriptive or diagnostic analysis answering business questions). Use when planning an analysis, writing or updating a plans/*.plan.md with type analysis.
+description: "Question bank and plan template for an analysis notebook - business case, business questions, storyline, planned figures, data and sanity checks. Use when planning an analysis or writing an .ai/plans/*.plan.md with type analysis."
 ---
 
 # Analysis plan
 
-Interview with the **ds-interview** rules, then write `plans/<YYYY-MM-DD>-<slug>.plan.md`
-using the template below. Then ask the user to review it (**ds-plannotator**).
+Interview with the **ds-interview** rules, then write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
+with the template below, and let the user review it (**ds-plannotator**).
 
-## Question bank (ask only what the repo doesn't already answer)
+## Question bank (ask only what the repo and .ai/config.md don't already answer)
 
 Business case
 - Who asked for this, and what decision or action will the answer feed?
 - What would change if the answer is A vs. B? (If nothing changes, challenge the scope.)
-- Deadline and audience of the result (team, management, a deck?).
+- Who reads the result: the team, management, a presentation?
 
-Questions
-- What exactly do they want to know? Rephrase into Q1..Qn, each with the expected form of the
-  answer (a rate per group, a trend over time, a ranking, a yes/no with evidence).
+Questions and story
+- What do they want to know? Rephrase into business questions Q1..Qn, each answerable with a
+  number, a comparison or a trend.
+- In what order does the story make sense for the reader? Usually: the situation → where it
+  differs → why → what it means.
+- Which figure would convince the reader at each step?
 
 Data
-- Which tables / sources, at what grain (one row per …)? Time range?
-- Population: who is in, who is out (age limits, active only, exclusions)?
-- Definitions of key measures (what counts as churn / active / a claim …)?
-- Known data issues (late data, changed definitions, duplicates)?
-- Size order (thousands / millions / hundreds of millions of rows)?
+- Sources, grain (one row per ...), time window, population (who's in and out, and why).
+- Definitions of key measures; known data issues; rough size.
+- Existing notebooks whose logic must be reused or matched (read their code with **ds-data-rules**).
 
-Constraints
-- Sensitive or consent-restricted fields that may not be used?
-- Out of scope?
+Practical
+- Language of the notebook and figures (default from `.ai/config.md`).
+- Sensitive or consent-dependent fields that may not be used; what's out of scope.
 
-## Plan template
+## Template
 
 ```markdown
 ---
 type: analysis
 status: draft          # draft -> approved -> implemented -> reviewed -> mr-open -> presented
 title: <short title>
+language: nl | en
 owner: <name>
 created: <YYYY-MM-DD>
-notebook: notebooks/<slug>.py
+notebook: notebooks/<name>.ipynb
 ---
 # <Title>
 
@@ -47,28 +49,32 @@ notebook: notebooks/<slug>.py
 <2-4 sentences: who needs what, and what they will do with the answer>
 
 ## Business questions
-- Q1: <question>  → answer form: <e.g. churn rate per age band, with n>
+- Q1: <question>
 - Q2: ...
+
+## Storyline
+The order in which the notebook tells the story. Each step names the questions it answers and
+the figure that carries its message.
+1. <Step heading in plain words> — answers Q1 — figure: <what it shows and its expected message>
+2. ...
+n. Conclusions and next steps
 
 ## Data
-- Sources: <table / path, grain, time range>
-- Population: <inclusion / exclusion>
+- Sources: <table / path, grain, time window>
+- Population: <who's in, who's out, and why>
 - Definitions: <measure: definition>
+- Logic to reuse or match: <notebook and what exactly>
 - Known issues: <...>
 
-## Approach per question
-- Q1: <steps, grouping, comparisons; what result goes in RESULTS["q1_..."]>
-- Q2: ...
-
 ## Sanity checks (become asserts in section 3)
-- <grain unique on (...)>, <no nulls in ...>, <row count after join unchanged>, ...
+- <one row per member per month>, <no missing keys>, <row count unchanged after join>, ...
 
 ## Done when
-- Every Q has an answer line in section 4 backed by a result in RESULTS
-- <any extra acceptance criterion>
+- Every business question is answered in the storyline, with at least one figure
+- <extra acceptance criteria>
 
 ## Out of scope
 - <...>
 ```
 
-Keep it to one page. No code in the plan.
+One page. No code in the plan.

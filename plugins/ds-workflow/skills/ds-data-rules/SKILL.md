@@ -1,0 +1,70 @@
+---
+name: ds-data-rules
+description: "The rules and exact commands for working with notebooks on real data without the LLM seeing raw data - how to read a notebook's code, draft and update notebooks, run them privately and learn only aggregated results. Use whenever an agent reads, writes, runs or debugs a notebook."
+---
+
+# Data rules: the LLM never sees raw data
+
+These rules are not enforced by any tool. They depend on you following them exactly.
+If a task can't be done within them, stop and ask the user. Never work around them.
+
+## Never
+
+- Open data files (`.parquet`, `.csv`, `.xlsx`, `.duckdb`, `.pkl`, ...) or folders that hold data.
+- Open a `.ipynb` file directly: it may contain outputs with data. Read notebooks only with the
+  code-only command below.
+- Open anything in `.ai/private-runs/`: those are executed copies with all outputs.
+- Run notebook cells in the editor, or read cell outputs.
+- Run ad-hoc code on data (`python -c`, `duckdb`, `head`, `cat`, `Get-Content` on data).
+- Put row-level values, identifiers or free text in `.ai/results/`, in figures, in error
+  messages or assert messages, in plans, reviews, MR texts or slides.
+- Copy values that appear in an error message into chat, code or files.
+
+## Allowed
+
+- Code, markdown, plans, reviews, `.ai/config.md`, `.ai/results/*.json`, figure files.
+- Schema information the user gives you (table and column names, types, definitions, sizes).
+- Aggregates: counts, rates, means, quantiles, model metrics, feature importance, where every
+  group has at least the minimum group size from `.ai/config.md` (default 10).
+
+## Commands (work on Windows PowerShell, macOS and Linux)
+
+All commands run from the repository root. `<nb>` is the notebook name without extension.
+They assume the project uses uv. If it doesn't (conda, plain pip), ask the user which
+environment to use, run the same tools as `python -m jupytext ...` and
+`python -m jupyter nbconvert ...` from that environment, and ask before installing anything into it.
+
+Read the code of a notebook, without outputs:
+```
+uv run --with jupytext jupytext --to py:percent --output - notebooks/<nb>.ipynb
+```
+
+Draft a NEW notebook: write `.ai/scratch/<nb>.py` (jupytext percent format), then
+```
+uv run --with jupytext jupytext --to ipynb --output notebooks/<nb>.ipynb .ai/scratch/<nb>.py
+```
+
+Change an EXISTING notebook (keeps the user's outputs):
+```
+uv run --with jupytext jupytext --to py:percent --output .ai/scratch/<nb>.py notebooks/<nb>.ipynb
+# edit .ai/scratch/<nb>.py
+uv run --with jupytext jupytext --to ipynb --update --output notebooks/<nb>.ipynb .ai/scratch/<nb>.py
+```
+
+Run a notebook privately (outputs go to `.ai/private-runs/`, never into the deliverable):
+```
+uv run --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute --output-dir .ai/private-runs notebooks/<nb>.ipynb
+```
+It runs in the project's own environment, with the notebook's folder as working directory.
+Afterwards read only `.ai/results/<nb>.json` (the notebook's key numbers) and the terminal
+message. On failure the terminal shows the failing code line and the error type and message:
+use those to fix the code. If the message contains data values, don't repeat them anywhere.
+
+Delete the scratch file when done: `rm .ai/scratch/<nb>.py` (macOS/Linux) or
+`Remove-Item .ai/scratch/<nb>.py` (PowerShell). The repo must end with only `.ipynb` notebooks.
+
+## Debugging without seeing data
+
+Make the notebook describe the problem in aggregates and save that to the key numbers, then
+remove it once fixed. Example: the number and share of values that fail to parse, their
+minimum and maximum length, how many contain a comma. Never print the failing values.
