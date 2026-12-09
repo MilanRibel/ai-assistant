@@ -10,18 +10,7 @@ code and presentation-ready figures.
   only learn aggregated key numbers. This is a working rule the agents follow (see
   [Data rules](#data-rules)), not a technical block.
 
-```mermaid
-flowchart TD
-    AP[Analysis planner<br/>interviews you in rounds] --> BRIEF[.ai/context/…md<br/>use-case brief, you confirm]
-    TP[Training planner<br/>interviews you in rounds] --> BRIEF
-    BRIEF --> PLAN[.ai/plans/…plan.md<br/>you approve]
-    PLAN --> IMP[Notebook implementer<br/>writes + runs the notebook]
-    IMP --> REV[Reviewer<br/>.ai/reviews/…review.md]
-    REV -- findings --> IMP
-    REV --> MR[MR creator<br/>draft MR via glab]
-    REV --> DECK[Deck builder<br/>slides with the notebook's figures]
-    CHK[MR checker<br/>interviews you] --> CMT[comments, you approve] --> POST[posted on the MR]
-```
+![How the ds-workflow agents work together](docs/workflow.svg)
 
 ## 1. Install (once per computer)
 
