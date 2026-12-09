@@ -1,13 +1,13 @@
 ---
 name: ds-training-plan
-description: "Question bank and plan template for a model training notebook - use and decision, target, time-based split, metric at the list size, baselines, variants, storyline and figures. Use when planning a model, a retrain or a model comparison, writing an .ai/plans/*.plan.md with type training."
+description: "Question bank and plan template for a model training notebook - use and decision, target, time-based split, metric at the list size, baselines, variants, storyline and figures. Use when planning a model, a retrain or a model comparison, writing an tickets/<KEY>/plan.md with type training."
 ---
 
 # Training plan
 
-Build the use-case brief `.ai/context/<slug>.md` (**ds-use-case-brief**) with the iterative
+Build the use-case brief `tickets/<KEY>/brief.md` (**ds-use-case-brief**) with the iterative
 interview (**ds-interview**), using the question bank below to prepare the rounds. Only when the
-brief's understanding is **confirmed** by the user, write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
+brief's understanding is **confirmed** by the user, write `tickets/<KEY>/plan.md`
 with the template below, and let the user review it (**ds-plannotator**). The plan turns the
 brief into an approach; it never contradicts it.
 
@@ -41,7 +41,7 @@ type: training
 status: draft          # draft -> approved -> implemented -> (changes-requested -> implemented)* -> reviewed -> mr-open -> presented
 title: <short title>
 language: nl | en
-context: .ai/context/<slug>.md       # the use-case brief this plan builds on
+context: tickets/<KEY>/brief.md       # the use-case brief this plan builds on
 owner: <name>
 created: <YYYY-MM-DD>
 notebook: notebooks/<name>.ipynb

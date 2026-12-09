@@ -1,6 +1,6 @@
 ---
 name: cm-huisstijl
-description: "CM house style (Grafische richtlijnen 2026) for charts and PowerPoint decks: CM colours, accessible colour pairs, CM Sans with fallback, Dutch number format, title rules and slide rules. Use when .ai/config.md names cm-huisstijl as house style, or when making figures or slides for CM."
+description: "CM house style (Grafische richtlijnen 2026) for charts and PowerPoint decks: CM colours, accessible colour pairs, CM Sans with fallback, Dutch number format, title rules and slide rules. Use when config.md names cm-huisstijl as house style, or when making figures or slides for CM."
 ---
 
 # CM house style for figures and slides

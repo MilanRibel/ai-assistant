@@ -5,19 +5,19 @@
   },
   "metadata": {
     "description": "Agents and skills for planning, building, reviewing and presenting analysis and training notebooks",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "ds-workflow",
-      "description": "Interview-driven planners, a notebook implementer that writes story-driven notebooks with presentation-ready figures, a reviewer, GitLab MR creator and checker, and a deck builder. Everything the assistant creates stays in a gitignored .ai/ folder.",
-      "version": "0.4.0",
+      "description": "Interview-driven planners, a notebook implementer that writes story-driven notebooks with presentation-ready figures, a reviewer, GitLab MR creator and checker, and a deck builder. Works per Jira ticket in a personal local workspace with git worktrees; project repositories stay untouched.",
+      "version": "0.5.0",
       "source": "./plugins/ds-workflow"
     },
     {
       "name": "cm-huisstijl",
       "description": "CM house style for ds-workflow figures and decks. Install only for CM projects.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "source": "./plugins/cm-huisstijl"
     }
   ]

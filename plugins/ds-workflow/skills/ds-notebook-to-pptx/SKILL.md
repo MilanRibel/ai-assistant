@@ -6,19 +6,19 @@ description: "Turn an analysis or training notebook into a PowerPoint deck on th
 # Notebook → PowerPoint
 
 The deck tells the same story as the notebook, shorter. Its visuals are the notebook's own
-figures from `figures/<nb>/`: they're already presentation-ready (**ds-figures**) and reviewed.
+figures from `figures/<nb>/` in the ticket's worktree (`wt/<KEY>-<slug>/figures/<nb>/`): they're already presentation-ready (**ds-figures**) and reviewed.
 Don't redraw charts. If a slide needs a figure that doesn't exist, add it to the notebook
 first, then run the notebook again (**ds-data-rules**).
 
 ## House style
 
-If `.ai/config.md` names a house style (e.g. `cm-huisstijl`), load that skill and follow its
+If the workspace's `config.md` names a house style (e.g. `cm-huisstijl`), load that skill and follow its
 slide rules (logo, images, shapes, titles, number format) on top of the steps below.
 
 ## 0. Template first, always
 
 Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx."* (or take it from
-`.ai/config.md`). Don't continue without one and don't fall back to a blank deck.
+the workspace's `config.md`). Don't continue without one and don't fall back to a blank deck.
 
 ## 1. Brief
 
@@ -29,7 +29,7 @@ with one recommended answer), and add the answers to the brief:
 Audience · the one key message · length (slides or minutes) · language · level of technical
 detail · what must or must not appear.
 
-## 2. Outline: `.ai/decks/<slug>.outline.md`
+## 2. Outline: `tickets/<KEY>/deck/<slug>.outline.md`
 
 1. Title slide.
 2. The answer up front: the key message and 2–4 key findings with numbers.
@@ -40,20 +40,20 @@ detail · what must or must not appear.
 6. Appendix if needed: method, definitions, data window.
 
 For each slide: layout name, title, figure file, bullets, notes. Numbers only from
-`.ai/results/<nb>.json`. Let the user review the outline (**ds-plannotator**) before building.
+`tickets/<KEY>/results/<nb>.json`. Let the user review the outline (**ds-plannotator**) before building.
 
 ## 3. Build with python-pptx
 
-Write a short, commented build file `.ai/decks/build_<slug>.py` that:
+Write a short, commented build file `tickets/<KEY>/deck/build_deck.py` that:
 - opens the template and lists its layouts the first time (print `layout.name` and placeholder names)
 - removes the template's example slides
 - adds each slide from the outline with the template's own layouts: title in the title
   placeholder, figure as a picture scaled to fit the content area keeping its aspect ratio,
   bullets in the body placeholder, speaker notes in the notes
 - removes empty placeholders
-- saves `.ai/decks/<slug>.pptx`
+- saves `tickets/<KEY>/deck/<slug>.pptx`
 
-Run it with: `uv run --with python-pptx python .ai/decks/build_<slug>.py`
+Run it from the workspace root with: `uv run --no-project --with python-pptx python tickets/<KEY>/deck/build_deck.py`
 
 ## 4. Check
 
@@ -62,4 +62,4 @@ Run it with: `uv run --with python-pptx python .ai/decks/build_<slug>.py`
 - Ask the user to open the .pptx and flip through it. Apply feedback and rebuild.
 
 Set the plan's `status: presented` and tell the user where the deck is. The deck stays in
-`.ai/decks/` (gitignored). The user decides where to share it.
+`tickets/<KEY>/deck/` in the workspace, not in the project repository. The user decides where to share it.

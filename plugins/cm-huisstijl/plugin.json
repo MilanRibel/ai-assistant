@@ -1,7 +1,7 @@
 {
   "name": "cm-huisstijl",
   "description": "CM house style (Grafische richtlijnen 2026) for figures and PowerPoint decks made with ds-workflow: colours, accessible colour pairs, CM Sans, Dutch number format and slide rules.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "Data science team"
   },

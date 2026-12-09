@@ -11,17 +11,17 @@
   <rect x="0.5" y="0.5" width="919" height="719" rx="16" fill="#FFFFFF" stroke="#D3D1C7"/>
 
   <!-- lane labels -->
-  <text x="60" y="36" font-size="13" fill="#888780" letter-spacing="0.5">YOUR OWN WORK</text>
+  <text x="60" y="36" font-size="13" fill="#888780" letter-spacing="0.5">YOUR OWN WORK · ONE JIRA TICKET</text>
   <text x="640" y="36" font-size="13" fill="#888780" letter-spacing="0.5">A COLLEAGUE'S MR</text>
 
   <!-- ===== left lane ===== -->
   <!-- planners -->
   <rect x="60" y="50" width="240" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="180" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">Analysis planner</text>
-  <text x="180" y="95" text-anchor="middle" font-size="12.5" fill="#534AB7">interviews you in rounds</text>
+  <text x="180" y="95" text-anchor="middle" font-size="12.5" fill="#534AB7">starts the ticket · interviews you</text>
   <rect x="320" y="50" width="240" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="440" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">Training planner</text>
-  <text x="440" y="95" text-anchor="middle" font-size="12.5" fill="#534AB7">interviews you in rounds</text>
+  <text x="440" y="95" text-anchor="middle" font-size="12.5" fill="#534AB7">starts the ticket · interviews you</text>
 
   <line x1="180" y1="110" x2="180" y2="142" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
   <line x1="440" y1="110" x2="440" y2="142" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -43,7 +43,7 @@
   <!-- implementer -->
   <rect x="60" y="335" width="500" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="310" y="359" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">Notebook implementer</text>
-  <text x="310" y="380" text-anchor="middle" font-size="12.5" fill="#534AB7">writes and runs the notebook and its figures</text>
+  <text x="310" y="380" text-anchor="middle" font-size="12.5" fill="#534AB7">writes the notebook in the ticket's worktree</text>
 
   <line x1="310" y1="395" x2="310" y2="427" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
 
@@ -62,7 +62,7 @@
   <!-- outputs -->
   <rect x="60" y="525" width="240" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="180" y="549" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">MR creator</text>
-  <text x="180" y="570" text-anchor="middle" font-size="12.5" fill="#534AB7">draft MR via glab</text>
+  <text x="180" y="570" text-anchor="middle" font-size="12.5" fill="#534AB7">draft MR from the ticket branch</text>
   <rect x="320" y="525" width="240" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="440" y="549" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">Deck builder</text>
   <text x="440" y="570" text-anchor="middle" font-size="12.5" fill="#534AB7">slides with the notebook's figures</text>
@@ -99,13 +99,13 @@
   <!-- ===== shared layer ===== -->
   <rect x="60" y="610" width="820" height="56" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.8" stroke-dasharray="5 4"/>
   <text x="470" y="633" text-anchor="middle" font-size="14" font-weight="600" fill="#444441">Shared by every agent</text>
-  <text x="470" y="653" text-anchor="middle" font-size="12.5" fill="#5F5E5A">data rules · chart guide · house style · everything AI lives in the gitignored .ai/ folder</text>
+  <text x="470" y="653" text-anchor="middle" font-size="12.5" fill="#5F5E5A">data rules · chart guide · house style · documents in tickets/&lt;KEY&gt;/ · code in wt/&lt;KEY&gt;-&lt;slug&gt;/</text>
 
   <!-- legend -->
   <rect x="60" y="684" width="14" height="14" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="82" y="695" font-size="12.5" fill="#5F5E5A">agent</text>
   <rect x="140" y="684" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
-  <text x="162" y="695" font-size="12.5" fill="#5F5E5A">brief in .ai/context/</text>
+  <text x="162" y="695" font-size="12.5" fill="#5F5E5A">brief.md (from you)</text>
   <rect x="300" y="684" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
   <text x="322" y="695" font-size="12.5" fill="#5F5E5A">you decide</text>
   <line x1="410" y1="691" x2="440" y2="691" stroke="#993C1D" stroke-width="1.2" stroke-dasharray="4 3"/>

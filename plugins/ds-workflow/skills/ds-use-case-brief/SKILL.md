@@ -5,7 +5,8 @@ description: "The use-case brief: one file per use case with its full context an
 
 # The use-case brief
 
-Every use case has one brief: `.ai/context/<slug>.md`. It's the single source of truth for
+Every ticket has one brief: `tickets/<KEY>/brief.md` (**ds-ticket**). Its content comes only from
+the user, through the interview (**ds-interview**); the Jira ticket's description is never a source. It's the single source of truth for
 *what we're trying to achieve and why*. Plans, notebooks, reviews, MRs and decks all build on it.
 
 ## Every agent, at every step
@@ -26,12 +27,12 @@ Every use case has one brief: `.ai/context/<slug>.md`. It's the single source of
 
 ```markdown
 ---
-use_case: <slug>
+ticket: <KEY>                         # Jira key, e.g. DS-123
 title: <short title>
 language: nl | en
 understanding: draft | confirmed      # confirmed only after the user's explicit OK (ds-interview)
 confirmed_on: <YYYY-MM-DD>
-plans: [.ai/plans/<file>.plan.md]
+plan: tickets/<KEY>/plan.md
 ---
 # <Title>
 
