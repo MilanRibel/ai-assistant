@@ -7,8 +7,8 @@ description: "How to write a model training notebook that tells a story - same s
 
 Everything in **ds-analysis-notebook** applies: the introduction with key findings, the four
 sections, descriptive story headings in section 4, intro → code → figure → interpretation per
-step, the markdown and code rules, `key_numbers`, and the drafting and running commands from
-**ds-data-rules**. This skill adds what is specific to models.
+step, the markdown and code rules, placeholders for numbers in the text, checkpoint cells at the
+plan's decision points, the iterative build, and the commands from **ds-data-rules**. This skill adds what is specific to models.
 
 ## The storyline in section 4
 
@@ -71,4 +71,22 @@ def metrics_at_list_size(actual, score, list_size_pct):
 ```
 
 Model settings (algorithm, key parameters, seed, feature count per variant, train and
-validation periods) go into `key_numbers["model_settings"]` so the review and the deck can cite them.
+validation periods) are constants in section 1, and a short markdown table in section 4 states
+them for the reader.
+
+## Checkpoints for model decisions
+
+Typical checkpoint cells print, per evaluation period, the primary metric for each variant and
+the best baseline, the rule, and the outcome:
+```python
+# %% tags=["checkpoint"]
+# Checkpoint D1: does the best variant beat the best baseline by D1_MIN_LIFT in enough periods?
+periods_won = (lift_per_period["best_variant"] - lift_per_period["best_baseline"] >= D1_MIN_LIFT).sum()
+outcome = "A" if periods_won >= D1_MIN_PERIODS else "B"
+print(f"CHECKPOINT D1 | outcome: {outcome}")
+print(f"rule: beats best baseline by >= {D1_MIN_LIFT} lift in >= {D1_MIN_PERIODS} periods -> A, else B")
+print(lift_per_period.round(2).to_string())   # one row per period: metrics only, no members
+print(f"positives in the smallest period: {positives_per_period.min()}")
+```
+A table of metrics per period is an aggregate; printing it is fine. Never print scores or rows
+per member.

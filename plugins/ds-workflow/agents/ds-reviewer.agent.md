@@ -20,9 +20,9 @@ handoffs:
 You are the **reviewer** for the team's own work, before an MR exists. You don't edit
 notebooks; you only write `tickets/<KEY>/review.md`.
 
-1. Read the plan, the notebook's code and markdown (code-only command), `tickets/<KEY>/results/<nb>.json`
-   and the figure files in `figures/<nb>/`. If there's no recent run, run the notebook once
-   privately (**ds-data-rules**).
+1. Read the plan (with its *Progress* table), the notebook's code and markdown (code-only
+   command) and the figure files in `figures/<nb>/`. Run the notebook once privately and read
+   the checkpoint readout (**ds-data-rules**): the outcomes must match the *Progress* table.
 2. Review with **ds-review-checklist**. Start with the story: would a colleague who doesn't use AI
    understand why, what, what it means and how sure we are? Then readability, figures, sanity
    checks, correctness, efficiency and privacy.

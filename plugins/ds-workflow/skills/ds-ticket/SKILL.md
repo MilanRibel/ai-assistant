@@ -20,11 +20,9 @@ ds-workspace/
       review.md              review findings
       mr.md                  merge request description
       deck/                  outline, build file and the finished .pptx
-      results/               key numbers written by notebooks (aggregates only)
-      private/               never in git, never read by agents except scratch/ and run.env
+      private/               never in git; agents only use scratch/ and the checkpoint readout
         scratch/             temporary drafts, deleted after use
         runs/                executed notebook copies WITH outputs: agents never open these
-        run.env              KEY_NUMBERS_PATH for private runs
   mr-reviews/
     <repo>-mr-<id>/          brief and comments for reviewing a colleague's MR
   repos/
@@ -66,7 +64,7 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
    ```
    Find the default branch with `git -C repos/<repo> symbolic-ref --short refs/remotes/origin/HEAD`.
    If the project uses uv, run `uv sync` once in the worktree.
-6. **Ticket folder:** create `tickets/<KEY>/` with `results/`, `private/scratch/`,
+6. **Ticket folder:** create `tickets/<KEY>/` with `private/scratch/`,
    `private/runs/`, and `ticket.md`:
    ```markdown
    ---
@@ -80,9 +78,6 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
    started: <YYYY-MM-DD>
    ---
    ```
-   And `private/run.env` with one line, using the **absolute** path of the results folder:
-   `KEY_NUMBERS_PATH=<absolute path to tickets/<KEY>/results>/<nb>.json` (one line per notebook
-   run; the implementer sets the notebook name).
 7. **Next step:** the context always comes from the user, so hand over to the analysis or
    training planner for the interview.
 

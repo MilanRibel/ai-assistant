@@ -5,8 +5,8 @@ description: "Checklist and report format for reviewing data science notebooks a
 
 # Data science review
 
-Review the plan, the notebook's code and markdown (read with **ds-data-rules**), the key numbers
-in `tickets/<KEY>/results/<nb>.json` and the figure files. Never look at data or at `tickets/<KEY>/private/runs/`.
+Review the plan, the notebook's code and markdown (read with **ds-data-rules**), the checkpoint
+readout and the figure files. Never look at data or at other output in `tickets/<KEY>/private/runs/`.
 Every finding has a severity, a location (section or cell), what's wrong, why it matters, and the fix.
 
 Severity: **blocker** (wrong conclusion, leakage, privacy) · **should-fix** (unclear, fragile,
@@ -21,10 +21,15 @@ misleading, missing check) · **nit** (style).
 
 ## 1. Story
 - The introduction explains why the notebook exists and states the key findings with numbers.
+- **No `{{placeholder}}` is left** (blocker): the user fills them in before the review. Numbers in
+  the text are consistent with each other and with the checkpoint readout.
 - Section 4 reads as one storyline with descriptive headings, not "Q1 → answer" blocks.
 - Every plan question is covered: find its `<!-- plan: Qk -->` marker and check the answer is there.
 - Each step has an intro (why and how), a figure and an interpretation (what we see, what it means).
-- Every number in the text matches the key numbers. No invented or rounded-away numbers.
+- **The decision tree was followed:** every checkpoint applies the plan's rule with the plan's
+  constants, its outcome matches the plan's *Progress* table, the steps built are the ones of that
+  branch, and the interpretation fits the outcome. A deviation is only fine if the brief's
+  decision log records the user's choice.
 - The conclusions follow from the results, and the caveats are honest.
 
 ## 2. Readability (could a colleague without AI maintain this?)
@@ -60,7 +65,8 @@ misleading, missing check) · **nit** (style).
 
 ## 7. Privacy (blocker)
 - Only aggregates displayed, saved or plotted; every group at least the minimum group size.
-- No identifiers or personal fields in key numbers, figures or text.
+- No identifiers or personal fields in checkpoint output, figures or text; checkpoints print only
+  aggregates over groups of at least the minimum size.
 - No data written into the project repository; nothing AI-related in the project repository (only
   the notebooks and figures change there).
 

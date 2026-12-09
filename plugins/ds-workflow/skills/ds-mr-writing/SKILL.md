@@ -19,8 +19,8 @@ Run git and glab commands from the ticket's worktree `wt/<KEY>-<slug>/` (**ds-ti
    the ticket key and says what and why (`DS-123: add CLV scenario analysis`). Wait for the
    user's OK before pushing.
 4. **Description:** write `tickets/<KEY>/mr.md` from the template below. The *Why* and the scope come
-   from the use-case brief, written so a reviewer without AI understands them. Numbers only from
-   `tickets/<KEY>/results/<nb>.json`. It must make sense to a reviewer who doesn't use AI: don't refer to
+   from the use-case brief, written so a reviewer without AI understands them. Numbers only from the
+   notebook's text, after the user has filled in its placeholders. It must make sense to a reviewer who doesn't use AI: don't refer to
    plans or files in the workspace.
 5. **Open as draft:** `glab mr create --draft --push --title "<KEY>: <title>" --description "<text>"`.
    The ticket key in the title and branch lets GitLab and Jira link them; don't update Jira yourself.
@@ -36,7 +36,7 @@ Run git and glab commands from the ticket's worktree `wt/<KEY>-<slug>/` (**ds-ti
 <business case in 2-3 sentences>
 
 ## What we found
-<the storyline in 3-5 bullets with the key numbers>
+<the storyline in 3-5 bullets, with the numbers from the notebook's text>
 
 ## What's in this MR
 - `notebooks/<nb>.ipynb`: <one line>

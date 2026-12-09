@@ -39,8 +39,8 @@ detail · what must or must not appear.
 5. Recommendations or the decision asked.
 6. Appendix if needed: method, definitions, data window.
 
-For each slide: layout name, title, figure file, bullets, notes. Numbers only from
-`tickets/<KEY>/results/<nb>.json`. Let the user review the outline (**ds-plannotator**) before building.
+For each slide: layout name, title, figure file, bullets, notes. Numbers only from the notebook's
+text, after the user has filled in its placeholders. Let the user review the outline (**ds-plannotator**) before building.
 
 ## 3. Build with python-pptx
 
@@ -57,7 +57,7 @@ Run it from the workspace root with: `uv run --no-project --with python-pptx pyt
 
 ## 4. Check
 
-- Every slide: message title (≤ ~10 words), one figure, numbers match the key numbers.
+- Every slide: message title (≤ ~10 words), one figure, numbers match the notebook's text.
 - No overflowing text: shorten titles and bullets instead of shrinking fonts.
 - Ask the user to open the .pptx and flip through it. Apply feedback and rebuild.
 

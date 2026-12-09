@@ -123,7 +123,7 @@ every example in the ds-figures chart guide work in CM colours. For parts with a
 
 ## Own shapes: KPI cards, text boxes, callouts
 
-Drawing your own elements is fine, e.g. KPI cards for the key numbers, a highlighted text box,
+Drawing your own elements is fine, e.g. KPI cards for the headline numbers, a highlighted text box,
 or a callout next to a figure. Keep them in CM style:
 
 - **Shape:** rounded rectangles, a nod to CM's rounded containers. Subtle rounding, no outline,
@@ -132,7 +132,7 @@ or a callout next to a figure. Keep them in CM style:
   text, or donkergroen card with white text. Lichtoranje with black text at most once per slide,
   for the one number that matters most.
 - **Text:** a big number (bold) plus a short label of a few words, in CM Sans with Dutch number
-  format. Numbers come from the notebook's key numbers.
+  format. Numbers come from the notebook's text.
 - **Layout:** align cards to the template's margins and grid, same size and spacing, at most
   about four per slide. Leave room around them.
 - The official CM container shape (with its rounded ink traps) is a design asset: use it only if
