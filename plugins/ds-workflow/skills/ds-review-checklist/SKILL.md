@@ -12,6 +12,13 @@ Every finding has a severity, a location (section or cell), what's wrong, why it
 Severity: **blocker** (wrong conclusion, leakage, privacy) · **should-fix** (unclear, fragile,
 misleading, missing check) · **nit** (style).
 
+## 0. Fits the use-case brief
+- The notebook answers the business questions in the brief (`.ai/context/<slug>.md`), for the
+  population and period in scope, with the definitions written there.
+- Nothing out of scope is presented as a finding; deviations from the brief are in its decision
+  log, decided by the user.
+- The conclusions speak to the decision and the users named in the brief.
+
 ## 1. Story
 - The introduction explains why the notebook exists and states the key findings with numbers.
 - Section 4 reads as one storyline with descriptive headings, not "Q1 → answer" blocks.

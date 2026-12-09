@@ -15,7 +15,8 @@ All working files go in `.ai/mr/`, which is gitignored.
    anything from `.ai/`. Check with `git status` and show the user the file list.
 3. **Branch and commit:** if on the default branch, `git switch -c analysis/<slug>` (or `model/...`).
    Commit with a message that says what and why. Wait for the user's OK before pushing.
-4. **Description:** write `.ai/mr/<slug>.md` from the template below. Numbers only from
+4. **Description:** write `.ai/mr/<slug>.md` from the template below. The *Why* and the scope come
+   from the use-case brief, written so a reviewer without AI understands them. Numbers only from
    `.ai/results/<nb>.json`. It must make sense to a reviewer who doesn't use AI: don't refer to
    plans or files in `.ai/`.
 5. **Open as draft:** `glab mr create --draft --push --title "<title>" --description "<text>"`.

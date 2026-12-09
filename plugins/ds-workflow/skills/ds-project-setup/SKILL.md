@@ -17,6 +17,7 @@ need (jupytext, nbconvert, python-pptx) are loaded on the fly with `uv run --wit
 ```
 .ai/
   config.md          project defaults (below)
+  context/           one use-case brief per use case: full context, scope, decisions
   plans/             plans from the planners
   reviews/           review files
   mr/                merge request descriptions and review comments

@@ -10,17 +10,7 @@ code and presentation-ready figures.
   only learn aggregated key numbers. This is a working rule the agents follow (see
   [Data rules](#data-rules)), not a technical block.
 
-```mermaid
-flowchart TD
-    AP[Analysis planner<br/>interviews you] --> PLAN[.ai/plans/…plan.md<br/>you approve]
-    TP[Training planner<br/>interviews you] --> PLAN
-    PLAN --> IMP[Notebook implementer<br/>writes + runs the notebook]
-    IMP --> REV[Reviewer<br/>.ai/reviews/…review.md]
-    REV -- findings --> IMP
-    REV --> MR[MR creator<br/>draft MR via glab]
-    REV --> DECK[Deck builder<br/>slides with the notebook's figures]
-    CHK[MR checker<br/>interviews you] --> CMT[comments, you approve] --> POST[posted on the MR]
-```
+![How the ds-workflow agents work together](docs/workflow.svg)
 
 ## 1. Install (once per computer)
 
@@ -54,6 +44,7 @@ It:
 ```
 .ai/
   config.md        project defaults for the agents
+  context/         one use-case brief per use case: full context, scope, decisions
   plans/           plans from the planners
   reviews/         review files
   mr/              MR descriptions and review comments
@@ -71,9 +62,21 @@ conda or pip projects the agents ask which environment to use.
 
 Pick an agent in the Copilot chat's agent picker.
 
-1. **Plan:** `ds-analysis-planner` or `ds-training-planner` interviews you, one question at a
-   time: the business case, the questions, the storyline and the figures. You review the plan
-   (in Plannotator or in chat) and approve it.
+1. **Plan:** `ds-analysis-planner` or `ds-training-planner` interviews you **in rounds**:
+   - It first reads what's already there and tells you which themes it will cover (context and
+     decision, business questions, scope, definitions and data, storyline, constraints).
+   - Each round has 3–5 questions. Every question has answer options with **one recommended
+     answer** and the reason; reply briefly, e.g. "2.1 B, 2.2 A", or in your own words.
+   - After each round it updates the **use-case brief** (`.ai/context/<name>.md`) and adapts the
+     next round to your answers.
+   - When nothing blocking is open, it summarises the use case and asks whether this is your
+     **common understanding**. It only writes the plan after you confirm.
+
+   You then review the plan (in Plannotator or in chat) and approve it.
+
+   **Every later agent reads the brief first** and reasons from it. If something doesn't match
+   the brief or isn't covered by it, the agent stops and asks you, again with options and a
+   recommendation, and records your decision in the brief.
 2. **Build:** `ds-notebook-implementer` writes `notebooks/<name>.ipynb` and `figures/<name>/`,
    runs the notebook privately and writes the story text from the key numbers.
    **Check the result yourself**: open the notebook and run it. You're the only one who sees the real outputs.

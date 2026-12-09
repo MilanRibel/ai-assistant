@@ -20,7 +20,11 @@ slide rules (logo, images, shapes, titles, number format) on top of the steps be
 Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx."* (or take it from
 `.ai/config.md`). Don't continue without one and don't fall back to a blank deck.
 
-## 1. Brief (short interview, ds-interview rules)
+## 1. Brief
+
+Start from the use-case brief (**ds-use-case-brief**): business context, decision and questions
+are already there. Ask only what it doesn't cover, in one or two rounds (**ds-interview**, options
+with one recommended answer), and add the answers to the brief:
 
 Audience · the one key message · length (slides or minutes) · language · level of technical
 detail · what must or must not appear.
