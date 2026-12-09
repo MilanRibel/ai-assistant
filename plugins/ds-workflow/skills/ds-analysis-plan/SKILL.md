@@ -20,7 +20,8 @@ Questions and story
   number, a comparison or a trend.
 - In what order does the story make sense for the reader? Usually: the situation → where it
   differs → why → what it means.
-- Which figure would convince the reader at each step?
+- Which figure would convince the reader at each step? Pick the chart type with the chooser in
+  **ds-figures** (trend → line, change between two moments → slope chart, ranking → sorted bars, ...).
 
 Data
 - Sources, grain (one row per ...), time window, population (who's in and out, and why).
@@ -55,7 +56,7 @@ notebook: notebooks/<name>.ipynb
 ## Storyline
 The order in which the notebook tells the story. Each step names the questions it answers and
 the figure that carries its message.
-1. <Step heading in plain words> — answers Q1 — figure: <what it shows and its expected message>
+1. <Step heading in plain words> — answers Q1 — figure: <chart type from the ds-figures chooser> showing <what>, expected message: <...>
 2. ...
 n. Conclusions and next steps
 

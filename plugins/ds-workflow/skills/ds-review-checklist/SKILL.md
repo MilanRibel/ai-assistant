@@ -30,6 +30,8 @@ misleading, missing check) · **nit** (style).
 ## 3. Figures (check against ds-figures)
 - Title states the message; labels and units; footnote with source, period and n.
 - One message, one highlight colour, values labelled, sorted, honest axes.
+- The chart type fits the message per the ds-figures chooser (trends as lines, changes as slope
+  charts, distributions as histograms or box plots, ...), not bar charts by default.
 - At least one figure per business question, saved to `figures/<nb>/` in story order.
 - If a house style is set in `.ai/config.md`: colours, fonts, title rules and number format follow it.
 

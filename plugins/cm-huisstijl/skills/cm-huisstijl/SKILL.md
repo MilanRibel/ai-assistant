@@ -59,6 +59,7 @@ axis ticks, footnotes and slide text.
 ```python
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import FuncFormatter
 
 # CM house style (Grafische richtlijnen 2026)
@@ -68,6 +69,12 @@ WARM_GREY_DARK, WARM_GREY_MID, WARM_GREY_LIGHT = "#A3A49B", "#D7D6D0", "#F0EFED"
 FOOTNOTE_GREY, TEXT_BLACK = "#69695E", "#191414"
 HIGHLIGHT, MUTED = CM_GREEN, WARM_GREY_DARK   # the message vs. context
 GREEN_SCALE = [EXTRA_DARK_GREEN, DARK_GREEN, CM_GREEN, LIGHT_GREEN]   # ordered: most → least
+
+# Names used by the chart guide in ds-figures, in CM colours
+SERIES_COLOURS = [DARK_GREEN, "#01828A", "#835893", "#C88F2C", WARM_GREY_DARK]   # blauw, paars, donkergeel
+SEQUENTIAL_CMAP = LinearSegmentedColormap.from_list("cm_greens", ["#FFFFFF", LIGHT_GREEN, CM_GREEN, EXTRA_DARK_GREEN])
+POSITIVE, NEGATIVE = DARK_GREEN, WARM_GREY_DARK   # above / below a reference: green vs grey, not green vs orange
+FOOTNOTE_COLOUR = FOOTNOTE_GREY
 
 # CM Sans when installed on this computer, otherwise a plain fallback
 installed_fonts = {font.name for font in font_manager.fontManager.ttflist}
@@ -100,7 +107,9 @@ THOUSANDS_NL = FuncFormatter(lambda value, _: format_nl(value, 0))
 ```
 
 Bar labels in Dutch format: `ax.bar_label(bars, labels=[format_nl(v, 1, "%") for v in values], padding=3)`.
-Footnote colour: `FOOTNOTE_GREY` in `save_figure`.
+The names `SERIES_COLOURS`, `SEQUENTIAL_CMAP`, `POSITIVE`, `NEGATIVE` and `FOOTNOTE_COLOUR` make
+every example in the ds-figures chart guide work in CM colours. For parts with a natural order
+(e.g. 100% stacked bars of low / medium / high), use `GREEN_SCALE` instead of `SERIES_COLOURS`.
 
 ## Slides
 

@@ -53,7 +53,7 @@ notebook: notebooks/<name>.ipynb
 - Q3: Who does the model flag, and why?
 
 ## Storyline
-1. How the model will be used — figure: <...>
+1. How the model will be used — figure: <chart type from the ds-figures chooser> — <message>
 2. What we predict and how we test it — figure: <timeline of the split, optional>
 3. The bar to beat — answers Q1 — figure: <...>
 4. ...

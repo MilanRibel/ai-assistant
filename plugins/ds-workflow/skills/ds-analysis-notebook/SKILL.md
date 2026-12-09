@@ -26,7 +26,8 @@ business questions decide *what* the story covers; they are not the story's head
    Each subsection follows the same rhythm:
    - **Intro** (markdown, 2–5 sentences): why this step, what we look at and how.
    - **Code**: commented, aggregates only.
-   - **Figure**: per the **ds-figures** rules, at least one per business question.
+   - **Figure**: at least one per business question. Choose the chart type with the chooser in
+     **ds-figures** (the plan names it) and start from its example in `chart-guide.md`.
    - **Interpretation** (markdown, 2–6 sentences): what we see (with the key numbers), what it
      means for the business, and how it leads to the next step.
    - Add `<!-- plan: Q2 -->` at the top of the intro: invisible when rendered, but it lets the
