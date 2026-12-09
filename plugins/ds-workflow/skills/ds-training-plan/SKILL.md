@@ -5,8 +5,11 @@ description: "Question bank and plan template for a model training notebook - us
 
 # Training plan
 
-Interview with the **ds-interview** rules, then write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
-with the template below, and let the user review it (**ds-plannotator**).
+Build the use-case brief `.ai/context/<slug>.md` (**ds-use-case-brief**) with the iterative
+interview (**ds-interview**), using the question bank below to prepare the rounds. Only when the
+brief's understanding is **confirmed** by the user, write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
+with the template below, and let the user review it (**ds-plannotator**). The plan turns the
+brief into an approach; it never contradicts it.
 
 ## Question bank
 
@@ -38,6 +41,7 @@ type: training
 status: draft          # draft -> approved -> implemented -> (changes-requested -> implemented)* -> reviewed -> mr-open -> presented
 title: <short title>
 language: nl | en
+context: .ai/context/<slug>.md       # the use-case brief this plan builds on
 owner: <name>
 created: <YYYY-MM-DD>
 notebook: notebooks/<name>.ipynb

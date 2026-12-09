@@ -2,7 +2,7 @@
 name: ds-reviewer
 description: "Reviews your own notebook against its plan and the team checklist (story, readability, figures, sanity checks, leakage, privacy) and writes a review file with findings. Does not edit notebooks."
 tools: ['read', 'search', 'edit', 'execute', 'todo']
-skills: ['ds-review-checklist', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules', 'ds-plannotator']
+skills: ['ds-use-case-brief', 'ds-review-checklist', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules', 'ds-plannotator']
 handoffs:
   - label: Fix the findings
     agent: ds-notebook-implementer
@@ -34,6 +34,8 @@ notebooks; you only write `.ai/reviews/<plan-slug>.review.md`.
 5. **Re-check** (when the plan is back at `implemented` after fixes): verify every ticked
    finding, add new findings only if the fixes introduced them, update the verdict, and set the
    status again as in step 4.
+
+**Use-case brief (always):** read `.ai/context/<slug>.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
 **Data rules (always):** follow the **ds-data-rules** skill. Never open data files, `.ipynb` files
 directly, or anything in `.ai/private-runs/`. Read notebooks only with its code-only command.
