@@ -6,7 +6,8 @@ description: "Create the personal ds-workspace: one local folder with a tickets/
 # Set up the ds-workspace
 
 The workspace is **personal and local**: one folder on the user's computer for all their
-tickets and repositories. Nothing in it is pushed anywhere, and the project repositories don't
+tickets and repositories. It's a plain folder, not a git repository (never run `git init` in
+it); nothing in it is pushed anywhere, and the project repositories don't
 change at all (no AI files, no `.gitignore` edits). See **ds-ticket** for the full layout.
 
 ## Steps
@@ -15,16 +16,7 @@ change at all (no AI files, no `.gitignore` edits). See **ds-ticket** for the fu
    locations (OneDrive, iCloud), e.g. `C:\dev\ds-workspace` on Windows or `~/dev/ds-workspace`
    on macOS. Synced folders lock files during sync and would copy private runs to the cloud.
 2. **Folders:** create `tickets/`, `mr-reviews/`, `repos/` and `wt/`.
-3. **`.gitignore`** in the workspace root:
-   ```
-   tickets/*/private/
-   mr-reviews/*/private/
-   repos/
-   wt/
-   ```
-4. **Local history:** `git init` in the workspace, and commit the empty structure. This gives the
-   user a history of briefs, plans and reviews. Never add a remote: the workspace stays local.
-5. **`config.md`**: ask in one round (**ds-interview**, options with one recommended answer):
+3. **`config.md`**: ask in one round (**ds-interview**, options with one recommended answer):
 
    ```markdown
    # ds-workspace config
@@ -38,15 +30,15 @@ change at all (no AI files, no `.gitignore` edits). See **ds-ticket** for the fu
    - Deck template (.pptx path, optional): ...
    ```
 
-6. **Repositories:** ask which project repositories to clone (URLs), and clone each into
+4. **Repositories:** ask which project repositories to clone (URLs), and clone each into
    `repos/<name>`. More can be added later, when a ticket needs one (**ds-ticket**).
-7. **Notebook outputs in git (per repository, optional):** outputs can contain member-level data.
+5. **Notebook outputs in git (per repository, optional):** outputs can contain member-level data.
    Recommend stripping them from commits: in each `repos/<name>`, run
    `uv run --with nbstripout nbstripout --install`. This only changes that clone's local git
    settings (shared by its worktrees), not files in the repository.
-8. **VS Code:** tell the user to open the workspace folder itself in VS Code, so agents see both
+6. **VS Code:** tell the user to open the workspace folder itself in VS Code, so agents see both
    the ticket folders and the worktrees.
-9. **Check prerequisites** and report what's missing (don't install anything without asking):
+7. **Check prerequisites** and report what's missing (don't install anything without asking):
    `uv --version`, `git --version`, `glab auth status` (MR agents), the Atlassian MCP server
    (to read Jira tickets), and optionally `plannotator --help`.
 

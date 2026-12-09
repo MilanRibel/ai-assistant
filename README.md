@@ -74,7 +74,7 @@ Plan status: `draft` → `approved` → `in-progress` → `implemented` → (`ch
 ```
 C:\dev\ds-workspace\
   config.md                 language, house style, Jira key, data locations, identifiers, min group size, deck template
-  tickets\DS-123\           ticket.md, brief.md, plan.md, review.md, mr.md, deck\, private\ (not in git)
+  tickets\DS-123\           ticket.md, brief.md, plan.md, review.md, mr.md, deck\, private\ (drafts and private runs)
   mr-reviews\<repo>-mr-<id>\
   repos\<repo>\             clones
   wt\DS-123-<slug>\         worktree on branch DS-123-<slug>

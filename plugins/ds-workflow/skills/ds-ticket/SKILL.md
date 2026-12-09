@@ -11,7 +11,6 @@ project repositories themselves stay untouched: no AI files, no `.gitignore` cha
 ```
 ds-workspace/
   config.md                  defaults: language, house style, Jira project key(s), data locations
-  .gitignore                 tickets/*/private/, repos/, wt/
   tickets/
     <KEY>/                   one folder per Jira ticket, e.g. DS-123
       ticket.md              key, title, link, repo, branch, worktree, state
@@ -20,7 +19,7 @@ ds-workspace/
       review.md              review findings
       mr.md                  merge request description
       deck/                  outline, build file and the finished .pptx
-      private/               never in git; agents only use scratch/ and the checkpoint readout
+      private/               private runs and drafts; agents only use scratch/ and the checkpoint readout
         scratch/             temporary drafts, deleted after use
         runs/                executed notebook copies WITH outputs: agents never open these
   mr-reviews/

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="720" viewBox="0 0 920 720" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title>ds-workflow: how the agents work together</title>
-  <desc>Left: a planner interviews you in rounds and builds the use-case brief, which you confirm; then the plan, which you approve; the implementer builds the notebook; the reviewer checks it and sends findings back; then the MR creator and the deck builder. Right: the MR checker interviews you in rounds, builds a brief for the MR, drafts a review, you approve, and the comments are posted. Underneath: shared rules and the gitignored .ai folder.</desc>
+  <desc>Left: a planner interviews you in rounds and builds the use-case brief, which you confirm; then the plan, which you approve; the implementer builds the notebook; the reviewer checks it and sends findings back; then the MR creator and the deck builder. Right: the MR checker interviews you in rounds, builds a brief for the MR, drafts a review, you approve, and the comments are posted. Underneath: shared rules; documents per Jira ticket in tickets/&lt;KEY&gt;/, code in the ticket's worktree wt/&lt;KEY&gt;-&lt;slug&gt;/.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
