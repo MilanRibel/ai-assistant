@@ -10,7 +10,7 @@ brief (**ds-use-case-brief**). Nothing gets planned or built before the user has
 
 ## 1. Prepare (before asking anything)
 
-- **Read first:** `.ai/config.md`, an existing brief, earlier plans and reviews, the README, and
+- **Read first:** the workspace's `config.md`, an existing brief, earlier plans and reviews, the README, and
   the code of related notebooks (code-only, **ds-data-rules**). Don't ask what's already
   answered. Turn it into a question to confirm instead.
 - Start or update the brief with what you already know, marked as *to confirm*.
@@ -53,9 +53,22 @@ brief (**ds-use-case-brief**). Nothing gets planned or built before the user has
   answer and what they'll do differently depending on it.
 - **Shape the story with the user:** turn the business case into questions Q1..Qn, then agree on
   the order that makes sense for the reader, and on the chart that carries each step (**ds-figures**).
-- **Ask the language** (default from `.ai/config.md`).
+- **Ask the language** (default from the workspace's `config.md`).
 - **Never ask for data.** Ask about tables, columns, definitions, sizes and known quirks, never
   for rows, example records or identifiers.
+
+### Where to ask: Plannotator Inbox first, chat as fallback
+
+- **If the Plannotator Inbox is available** (an inbox tool, or the Inbox's MCP server; see
+  **ds-plannotator**): send each round to the Inbox, in **one thread per ticket** named after the
+  ticket key (e.g. `DS-123`; for an MR review `<repo>-mr-<id>`). Write every question as one of the
+  Inbox's question blocks with the same options, the recommended one marked, and follow the
+  Inbox's own instructions for its format. Then say in the chat, in one line, that the round is
+  waiting in the Inbox.
+- The Inbox doesn't block. If the answers don't come back into this session by themselves, wait
+  until the user says they've answered, then read the replies from the Inbox.
+- The understanding summary and its confirmation question (the gate below) go to the same thread.
+- **If there's no Inbox**, ask in the chat as shown above.
 
 ## 3. After every round
 

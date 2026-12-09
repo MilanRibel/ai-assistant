@@ -6,14 +6,14 @@ description: "Checklist and report format for reviewing data science notebooks a
 # Data science review
 
 Review the plan, the notebook's code and markdown (read with **ds-data-rules**), the key numbers
-in `.ai/results/<nb>.json` and the figure files. Never look at data or at `.ai/private-runs/`.
+in `tickets/<KEY>/results/<nb>.json` and the figure files. Never look at data or at `tickets/<KEY>/private/runs/`.
 Every finding has a severity, a location (section or cell), what's wrong, why it matters, and the fix.
 
 Severity: **blocker** (wrong conclusion, leakage, privacy) · **should-fix** (unclear, fragile,
 misleading, missing check) · **nit** (style).
 
 ## 0. Fits the use-case brief
-- The notebook answers the business questions in the brief (`.ai/context/<slug>.md`), for the
+- The notebook answers the business questions in the brief (`tickets/<KEY>/brief.md`), for the
   population and period in scope, with the definitions written there.
 - Nothing out of scope is presented as a finding; deviations from the brief are in its decision
   log, decided by the user.
@@ -40,7 +40,7 @@ misleading, missing check) · **nit** (style).
 - The chart type fits the message per the ds-figures chooser (trends as lines, changes as slope
   charts, distributions as histograms or box plots, ...), not bar charts by default.
 - At least one figure per business question, saved to `figures/<nb>/` in story order.
-- If a house style is set in `.ai/config.md`: colours, fonts, title rules and number format follow it.
+- If a house style is set in the workspace's `config.md`: colours, fonts, title rules and number format follow it.
 
 ## 4. Sanity checks
 - Asserts after every load, filter and join: grain, keys, ranges, date window, row counts.
@@ -61,11 +61,12 @@ misleading, missing check) · **nit** (style).
 ## 7. Privacy (blocker)
 - Only aggregates displayed, saved or plotted; every group at least the minimum group size.
 - No identifiers or personal fields in key numbers, figures or text.
-- No data written into the repo outside `.ai/`; nothing AI-related outside `.ai/` except the notebook's last cell.
+- No data written into the project repository; nothing AI-related in the project repository (only
+  the notebooks and figures change there).
 
 ## Report
 
-Write `.ai/reviews/<plan-slug>.review.md` (own work) or `.ai/mr/mr-<id>/comments.md` (MR review):
+Write `tickets/<KEY>/review.md` (own work) or `mr-reviews/<repo>-mr-<id>/comments.md` (MR review):
 
 ```markdown
 ---

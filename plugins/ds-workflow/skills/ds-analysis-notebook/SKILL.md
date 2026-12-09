@@ -41,7 +41,7 @@ business questions decide *what* the story covers; they are not the story's head
 - Plain language for a business-literate reader. Explain terms the first time ("stint: one
   uninterrupted membership period").
 - Short paragraphs: 2–6 sentences. No walls of text, and don't narrate what the code does.
-- Every number in the text comes from the notebook's own key numbers (`.ai/results/<nb>.json`)
+- Every number in the text comes from the notebook's own key numbers (`tickets/<KEY>/results/<nb>.json`)
   after a run. Never invent or estimate numbers.
 - Be honest about uncertainty: small groups, data issues, correlation vs. causation.
 
@@ -61,7 +61,7 @@ business questions decide *what* the story covers; they are not the story's head
 
 ## Template
 
-Write the draft as `.ai/scratch/<nb>.py` in jupytext percent format and follow the commands in
+Write the draft as `tickets/<KEY>/private/scratch/<nb>.py` in jupytext percent format and follow the commands in
 **ds-data-rules** to turn it into `notebooks/<nb>.ipynb`.
 
 ```python
@@ -83,6 +83,7 @@ Write the draft as `.ai/scratch/<nb>.py` in jupytext percent format and follow t
 
 # %%
 import json
+import os
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -99,7 +100,7 @@ MIN_GROUP_SIZE = 10   # smaller groups are merged into "Other" so no one can be 
 # Figure style: see ds-figures (HIGHLIGHT, MUTED, rcParams, FIGURES_DIR)
 ...
 
-# Headline numbers collected along the way; saved at the end for the AI assistant
+# Headline numbers collected along the way; saved at the end (see the last cell)
 key_numbers = {}
 
 # %% [markdown]
@@ -168,24 +169,22 @@ key_numbers["churn_by_age"] = churn_by_age
 # **Caveats.** <Data limits, small groups, correlation is not causation.>
 
 # %%
-# Save the headline numbers (aggregates only) so the AI assistant can write and check the text.
-# Does nothing in a repository without an .ai folder.
-results_folder = PROJECT_ROOT / ".ai" / "results"
-if results_folder.parent.exists():
-    results_folder.mkdir(exist_ok=True)
+# Save the headline numbers (aggregates only) when a destination is configured; otherwise do nothing
+destination = os.environ.get("KEY_NUMBERS_PATH")
+if destination:
     as_records = lambda value: value.to_dict(orient="records") if hasattr(value, "to_dict") else value
-    (results_folder / "<nb>.json").write_text(json.dumps(key_numbers, default=as_records, indent=1))
+    Path(destination).write_text(json.dumps(key_numbers, default=as_records, indent=1))
 ```
 
 ## How to build it (implementer)
 
-1. Read the approved plan in `.ai/plans/` and `.ai/config.md` (language, data, identifiers).
-2. Draft `.ai/scratch/<nb>.py` from the template: introduction, sections 1–3, the section 4
+1. Read the approved plan in `tickets/<KEY>/` and the workspace's `config.md` (language, data, identifiers).
+2. Draft `tickets/<KEY>/private/scratch/<nb>.py` from the template: introduction, sections 1–3, the section 4
    storyline with intros, code and figures. Leave interpretation paragraphs and the key
    findings as clearly marked placeholders for now.
 3. Convert to `notebooks/<nb>.ipynb` and run it privately (**ds-data-rules**). Fix errors until
    it runs end to end with all asserts passing.
-4. Read `.ai/results/<nb>.json` and write the interpretation paragraphs, the conclusions and
+4. Read `tickets/<KEY>/results/<nb>.json` and write the interpretation paragraphs, the conclusions and
    the key findings from those numbers. Update the notebook with `--update` and run once more.
 5. Check every figure against **ds-figures**, delete the scratch file, and set the plan's
    `status: implemented`.

@@ -1,17 +1,17 @@
 ---
 name: ds-analysis-plan
-description: "Question bank and plan template for an analysis notebook - business case, business questions, storyline, planned figures, data and sanity checks. Use when planning an analysis or writing an .ai/plans/*.plan.md with type analysis."
+description: "Question bank and plan template for an analysis notebook - business case, business questions, storyline, planned figures, data and sanity checks. Use when planning an analysis or writing an tickets/<KEY>/plan.md with type analysis."
 ---
 
 # Analysis plan
 
-Build the use-case brief `.ai/context/<slug>.md` (**ds-use-case-brief**) with the iterative
+Build the use-case brief `tickets/<KEY>/brief.md` (**ds-use-case-brief**) with the iterative
 interview (**ds-interview**), using the question bank below to prepare the rounds. Only when the
-brief's understanding is **confirmed** by the user, write `.ai/plans/<YYYY-MM-DD>-<slug>.plan.md`
+brief's understanding is **confirmed** by the user, write `tickets/<KEY>/plan.md`
 with the template below, and let the user review it (**ds-plannotator**). The plan turns the
 brief into an approach; it never contradicts it.
 
-## Question bank (ask only what the repo and .ai/config.md don't already answer)
+## Question bank (ask only what the repo and config.md don't already answer)
 
 Business case
 - Who asked for this, and what decision or action will the answer feed?
@@ -32,7 +32,7 @@ Data
 - Existing notebooks whose logic must be reused or matched (read their code with **ds-data-rules**).
 
 Practical
-- Language of the notebook and figures (default from `.ai/config.md`).
+- Language of the notebook and figures (default from the workspace's `config.md`).
 - Sensitive or consent-dependent fields that may not be used; what's out of scope.
 
 ## Template
@@ -43,7 +43,7 @@ type: analysis
 status: draft          # draft -> approved -> implemented -> (changes-requested -> implemented)* -> reviewed -> mr-open -> presented
 title: <short title>
 language: nl | en
-context: .ai/context/<slug>.md       # the use-case brief this plan builds on
+context: tickets/<KEY>/brief.md       # the use-case brief this plan builds on
 owner: <name>
 created: <YYYY-MM-DD>
 notebook: notebooks/<name>.ipynb
