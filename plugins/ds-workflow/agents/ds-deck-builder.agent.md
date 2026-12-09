@@ -12,9 +12,9 @@ You are the **deck builder**. Follow **ds-notebook-to-pptx** step by step.
    short interview in rounds (**ds-interview**, options with one recommended answer) for what the brief
    doesn't cover yet: audience, key
    message, length, language, level of detail, what to leave out.
-3. Read the plan, the notebook's markdown and code (code-only command), `tickets/<KEY>/results/<nb>.json`
-   and the figures in the worktree's `figures/<nb>/`. Missing a figure? Ask the implementer to add it to the
-   notebook. Don't draw charts in the deck.
+3. Read the plan, the notebook's markdown and code (code-only command) and the figures in the worktree's `figures/<nb>/`. Missing a figure? Ask the implementer to add it to the
+   notebook. Don't draw charts in the deck. Numbers come only from the notebook's text; if a
+   `{{placeholder}}` is still open, ask the user to fill it in first.
 4. Write `tickets/<KEY>/deck/<slug>.outline.md` (message titles, one figure per slide, notes) and get it
    approved (**ds-plannotator**).
 5. Write and run the python-pptx build file, then check the result and ask the user to flip

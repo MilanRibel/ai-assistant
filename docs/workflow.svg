@@ -29,21 +29,21 @@
   <!-- brief -->
   <rect x="60" y="145" width="500" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
   <text x="310" y="169" text-anchor="middle" font-size="15" font-weight="600" fill="#085041">Use-case brief</text>
-  <text x="310" y="190" text-anchor="middle" font-size="12.5" fill="#0F6E56">full context and scope · you confirm a common understanding</text>
+  <text x="310" y="190" text-anchor="middle" font-size="12.5" fill="#0F6E56">full context, decision rules per question · you confirm</text>
 
   <line x1="310" y1="205" x2="310" y2="237" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
 
   <!-- plan -->
   <rect x="60" y="240" width="500" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
   <text x="310" y="264" text-anchor="middle" font-size="15" font-weight="600" fill="#444441">Plan</text>
-  <text x="310" y="285" text-anchor="middle" font-size="12.5" fill="#5F5E5A">storyline, charts, data · you approve</text>
+  <text x="310" y="285" text-anchor="middle" font-size="12.5" fill="#5F5E5A">step-by-step spec with a decision tree · you approve</text>
 
   <line x1="310" y1="300" x2="310" y2="332" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
 
   <!-- implementer -->
   <rect x="60" y="335" width="500" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
   <text x="310" y="359" text-anchor="middle" font-size="15" font-weight="600" fill="#3C3489">Notebook implementer</text>
-  <text x="310" y="380" text-anchor="middle" font-size="12.5" fill="#534AB7">writes the notebook in the ticket's worktree</text>
+  <text x="310" y="380" text-anchor="middle" font-size="12.5" fill="#534AB7">builds up to each checkpoint, waits for your OK</text>
 
   <line x1="310" y1="395" x2="310" y2="427" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#arrow)"/>
 

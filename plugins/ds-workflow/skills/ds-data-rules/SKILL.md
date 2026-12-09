@@ -1,6 +1,6 @@
 ---
 name: ds-data-rules
-description: "The rules and exact commands for working with notebooks on real data without the LLM seeing raw data - how to read a notebook's code, draft and update notebooks, run them privately and learn only aggregated results. Use whenever an agent reads, writes, runs or debugs a notebook."
+description: "The rules and exact commands for working with notebooks on real data without the LLM seeing raw data - how to read a notebook's code, draft and update notebooks, run them privately and read only the aggregated output of checkpoint cells. Use whenever an agent reads, writes, runs or debugs a notebook."
 ---
 
 # Data rules: the LLM never sees raw data
@@ -14,9 +14,11 @@ If a task can't be done within them, stop and ask the user. Never work around th
 - Open a `.ipynb` file directly: it may contain outputs with data. Read notebooks only with the
   code-only command below.
 - Open anything in `tickets/<KEY>/private/runs/`: those are executed copies with all outputs.
+  The only way to learn something from a run is the **checkpoint readout** command below.
 - Run notebook cells in the editor, or read cell outputs.
-- Run ad-hoc code on data (`python -c`, `duckdb`, `head`, `cat`, `Get-Content` on data).
-- Put row-level values, identifiers or free text in `tickets/<KEY>/results/`, in figures, in error
+- Run ad-hoc code on data (`python -c`, `duckdb`, `head`, `cat`, `Get-Content` on data). The
+  checkpoint readout below is the only `python -c` you run.
+- Put row-level values, identifiers or free text in checkpoint output, in figures, in error
   messages or assert messages, in plans, reviews, MR texts or slides.
 - Copy values that appear in an error message into chat, code or files.
 
@@ -38,7 +40,8 @@ If a task can't be done within them, stop and ask the user. Never work around th
 
 ## Allowed
 
-- Code, markdown, plans, reviews, the workspace's `config.md`, `tickets/<KEY>/results/*.json`, figure files.
+- Code, markdown, plans, reviews, the workspace's `config.md`, figure files.
+- The output of **checkpoint cells**, read with the checkpoint readout command (below).
 - Schema information the user gives you (table and column names, types, definitions, sizes).
 - Aggregates: counts, rates, means, quantiles, model metrics, feature importance, where every
   group has at least the minimum group size from the workspace's `config.md` (default 10).
@@ -68,18 +71,34 @@ uv run --with jupytext jupytext --to py:percent --output ../../tickets/<KEY>/pri
 uv run --with jupytext jupytext --to ipynb --update --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
 ```
 
-Run a notebook privately (outputs go to the ticket's `private/runs/`, never into the deliverable).
-First make sure `../../tickets/<KEY>/private/run.env` contains one line with the **absolute** path
-for this notebook's key numbers: `KEY_NUMBERS_PATH=<absolute path>/tickets/<KEY>/results/<nb>.json`.
-Then:
+Run a notebook privately (outputs go to the ticket's `private/runs/`, never into the deliverable):
 ```
-uv run --env-file ../../tickets/<KEY>/private/run.env --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
+uv run --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
 ```
-It runs in the project's own environment, with the notebook's folder as working directory. The
-notebook only saves its key numbers when `KEY_NUMBERS_PATH` is set, so for anyone else it does nothing.
-Afterwards read only `tickets/<KEY>/results/<nb>.json` (the notebook's key numbers) and the terminal
-message. On failure the terminal shows the failing code line and the error type and message:
-use those to fix the code. If the message contains data values, don't repeat them anywhere.
+It runs in the project's own environment, with the notebook's folder as working directory.
+On failure the terminal shows the failing code line and the error type and message: use those
+to fix the code. If the message contains data values, don't repeat them anywhere.
+
+Read the **checkpoint readout** after a successful run: it prints only the text printed by cells
+tagged `checkpoint`, nothing else from the run:
+```
+uv run --no-project --with nbformat python -c "import nbformat,sys; nb=nbformat.read(sys.argv[1],4); [print(''.join(o.get('text',''))) for c in nb.cells if 'checkpoint' in c.metadata.get('tags',[]) for o in c.get('outputs',[]) if o.get('output_type')=='stream']" ../../tickets/<KEY>/private/runs/<nb>.ipynb
+```
+
+## Checkpoint cells
+
+A checkpoint cell is how the notebook tells the agent what the data says, at a decision point in
+the plan. In jupytext percent format it starts with `# %% tags=["checkpoint"]`. It:
+- computes the plan's decision metric and applies the plan's decision rule, both written as
+  constants in section 1 (e.g. `D1_THRESHOLD_PP = 5.0`);
+- prints at most ~10 short lines: `CHECKPOINT D<n> | outcome: <A/B/...>`, the rule, then the
+  aggregated numbers behind the decision and the size of the smallest group;
+- prints only aggregates over groups of at least the minimum group size; never rows, identifiers,
+  free text, or minimum/maximum of raw values; rounded numbers only;
+- uses `print`, never a displayed DataFrame (the readout only reads printed text).
+
+Checkpoint cells stay in the delivered notebook: for a reader they're a short, honest summary of
+each decision. Never read any other cell's output, even if it would be convenient.
 
 Delete the scratch file when done: `rm ../../tickets/<KEY>/private/scratch/<nb>.py` (macOS/Linux) or
 `Remove-Item ../../tickets/<KEY>/private/scratch/<nb>.py` (PowerShell). The project branch must end
@@ -87,6 +106,6 @@ with only `.ipynb` notebooks.
 
 ## Debugging without seeing data
 
-Make the notebook describe the problem in aggregates and save that to the key numbers, then
-remove it once fixed. Example: the number and share of values that fail to parse, their
+Add a temporary checkpoint cell that describes the problem in aggregates, run, read the
+checkpoint readout, and remove the cell once fixed. Example: the number and share of values that fail to parse, their
 minimum and maximum length, how many contain a comma. Never print the failing values.

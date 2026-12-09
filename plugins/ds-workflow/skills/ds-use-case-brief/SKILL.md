@@ -46,8 +46,16 @@ plan: tickets/<KEY>/plan.md
 - What would change depending on the answer: <...>
 
 ## Business questions
-- Q1: <...>
+- Q1: <...> — expected: <the user's hypothesis> — would surprise: <...>
 - Q2: <...>
+
+## Decision rules (agreed before seeing data)
+- **D1 (Q1)** metric: <exactly what is computed, population, period, unit>
+  - A: <rule, e.g. gap ≥ 5 pp> → <next step in the analysis> — means: <for the business>
+  - B: <rule> → <next step> — means: <...>
+  - Inconclusive: <when, e.g. a group below the minimum size> → <next step>
+  - Threshold because: <reason>
+- **D2 (Q2, only after D1 = A)** ...
 
 ## Scope
 - In scope: <population, period, products, channels, ...>
@@ -80,4 +88,4 @@ plan: tickets/<KEY>/plan.md
 - [ ] <question> (blocking: yes/no)
 ```
 
-Keep it factual and short. One to two pages. No code.
+Keep it factual: the user's words and decisions, no code. Two to three pages is fine.

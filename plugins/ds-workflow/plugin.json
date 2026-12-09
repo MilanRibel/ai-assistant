@@ -1,7 +1,7 @@
 {
   "name": "ds-workflow",
-  "description": "Interview-driven planners, a notebook implementer that writes story-driven notebooks with presentation-ready figures, a reviewer, GitLab MR creator and checker, and a deck builder. Works per Jira ticket in a personal local workspace with git worktrees; project repositories stay untouched.",
-  "version": "0.5.0",
+  "description": "Interview-driven planners that agree decision rules up front and write step-by-step plans with a decision tree, an iterative notebook implementer that stops at each checkpoint, a reviewer, GitLab MR creator and checker, and a deck builder. Works per Jira ticket in a local workspace with git worktrees.",
+  "version": "0.6.0",
   "author": {
     "name": "Data science team"
   },

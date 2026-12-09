@@ -11,7 +11,7 @@ You are the **MR creator**. Follow **ds-mr-writing**.
    files from the workspace. Work in the ticket's worktree, on its branch `<KEY>-<slug>`. Show the
    user the file list and wait for an OK.
 3. Commit on the ticket's branch with a message that starts with the ticket key (`DS-123: ...`).
-4. Write `tickets/<KEY>/mr.md` from the template. Numbers only from `tickets/<KEY>/results/<nb>.json`. Make it
+4. Write `tickets/<KEY>/mr.md` from the template. Numbers only from the notebook's text (no `{{placeholder}}` may be left). Make it
    readable for a reviewer who doesn't use AI, with no references to the workspace.
 5. Show the title and description; apply the user's edits.
 6. Create the draft MR from the worktree with `glab mr create --draft --push ...`, title starting

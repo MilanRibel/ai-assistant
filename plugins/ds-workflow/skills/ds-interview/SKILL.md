@@ -8,22 +8,44 @@ description: "How to interview the user iteratively: prepare a series of questio
 The goal is a **common understanding** of the whole use case, written down in the use-case
 brief (**ds-use-case-brief**). Nothing gets planned or built before the user has confirmed it.
 
+The bar is high: the plan must be detailed enough that the implementer never has to guess, and
+every result must already have an agreed meaning before anyone sees it. A short interview gives
+a generic plan. Take the rounds it takes.
+
 ## 1. Prepare (before asking anything)
 
-- **Read first:** the workspace's `config.md`, an existing brief, earlier plans and reviews, the README, and
-  the code of related notebooks (code-only, **ds-data-rules**). Don't ask what's already
-  answered. Turn it into a question to confirm instead.
+- **Read first:** the workspace's `config.md`, an existing brief, earlier plans and reviews, the
+  README, and the code of related notebooks (code-only, **ds-data-rules**). Don't ask what's
+  already answered. Turn it into a question to confirm instead.
 - Start or update the brief with what you already know, marked as *to confirm*.
-- **Prepare the series of questions:** list every gap in the brief, group the gaps into themes,
-  and put the themes in order. Typical themes:
+- **Prepare the series of questions** from the coverage checklist below: list every item that's
+  still open, group them into themes, and put the themes in this order:
   1. Business context, decision and users
-  2. Business questions and what a useful answer looks like
+  2. Business questions and expectations
   3. Scope: population, period, inclusions and exclusions
-  4. Definitions and data
-  5. Approach and story (for models: target, split, metric, baselines)
-  6. Constraints, audience, language and success criteria
-- Tell the user how the interview will go, in two or three lines ("First the business context,
-  then scope, then definitions and data, then the story: about four rounds").
+  4. Definitions, with their edge cases
+  5. Data: tables, columns, grain, joins, quirks
+  6. **Decision rules** per business question (section 2b)
+  7. Storyline and figures (for models also: target, split, metric, baselines, variants)
+  8. Constraints, audience, language and success criteria
+- Tell the user how the interview will go, in two or three lines.
+
+## Coverage checklist (all must be answered before the gate)
+
+- **Context:** who asked, why now, what was tried or is known already.
+- **Decision:** who acts on the result, what exactly they'll do, and what they'd do differently
+  depending on the answer.
+- **Per business question:** the question in one sentence, the user's expectation (hypothesis),
+  what would surprise them, and the decision rule (2b).
+- **Scope:** population with in/out rules and the reason for each, period, snapshot dates,
+  what's explicitly out of scope.
+- **Definitions:** every measure as a formula in words, with its edge cases (e.g. deaths,
+  transfers, re-entries, part-months, missing values) and its unit (%, pp, €, count).
+- **Data:** table or file per source, grain (one row per ...), the columns needed, join keys and
+  join type, expected size, known quirks, logic to reuse from other notebooks.
+- **Story:** the order of the steps for the reader, and the chart per step (**ds-figures**).
+- **Constraints and success:** privacy and sensitive fields, deadline, audience, language,
+  minimum group size, and when the result is "good enough".
 
 ## 2. Ask in rounds
 
@@ -56,6 +78,45 @@ brief (**ds-use-case-brief**). Nothing gets planned or built before the user has
 - **Ask the language** (default from the workspace's `config.md`).
 - **Never ask for data.** Ask about tables, columns, definitions, sizes and known quirks, never
   for rows, example records or identifiers.
+- **Dig into vague answers.** "Active members", "recently", "high risk" and "the usual
+  filters" aren't answers yet: follow up in the next round with concrete options (which date,
+  which threshold, which exclusions). Ask "why" once for every filter and every exclusion.
+- **Ask for the edge cases** of every definition, with options for how to treat each.
+- **Make recommendations specific**: base them on the user's earlier answers and the code you
+  read, and say so ("recommended: matches the filter in 3_churn_base.ipynb").
+
+### 2b. Decision rules: agree on the meaning of results before seeing them
+
+For every business question, agree on a decision point (D1, D2, ...) **before any data is seen**:
+- **Metric:** exactly what is computed, on which population and period, in which unit.
+- **Outcomes:** 2–4 mutually exclusive outcomes (A, B, ...), each with its rule
+  (e.g. "A: gap ≥ 5 pp; B: gap < 5 pp"), and always an **inconclusive** outcome for when the
+  rule can't be applied fairly (groups below the minimum size, too few positives, data issues).
+- **Threshold and why:** where the number comes from (a business target, cost, earlier results,
+  practical relevance). If the user has no basis, propose one with a reason, as the recommended option.
+- **Next step per outcome:** what the analysis does next for each outcome (an extra breakdown,
+  a different model variant, stop and report), and what it means for the business.
+- **Dependencies:** which decision points only happen after a given outcome of an earlier one.
+
+Ask these as normal rounds with options, e.g.:
+```
+Round 6: Decision rules for Q1 (does churn differ by age group?)
+
+6.1 Which metric decides Q1?
+    A) Gap between the highest age group's churn rate and the overall rate, in pp (recommended: easy to act on)
+    B) Ratio of the highest to the lowest group's rate
+6.2 From which gap do we call it a real difference?
+    A) ≥ 5 pp (recommended: below that the retention team wouldn't change its call list)
+    B) ≥ 2 pp
+    C) Statistically significant at 5%, whatever the size
+6.3 If the gap is ≥ 5 pp (outcome A), what next?
+    A) Break the top group down by sector and tenure (recommended: tells the team whom to call)
+    B) Go straight to conclusions
+6.4 If it's < 5 pp (outcome B), what next?
+    A) Check tenure instead of age (recommended: the next likely driver you mentioned in round 2)
+    B) Report "age doesn't matter" and stop
+```
+Write the agreed rules into the brief's *Decision rules* section after the round.
 
 ### Where to ask: Plannotator Inbox first, chat as fallback
 
@@ -82,9 +143,11 @@ Answer the user in the language they write in.
 
 ## 4. Common understanding: the gate
 
-When no blocking open questions are left, present the **understanding summary**: the brief in
-8 to 12 lines (context, decision, business questions, scope, key definitions, constraints,
-success), plus the remaining non-blocking open points and assumptions. Then ask:
+When every item of the coverage checklist is answered and no blocking question is open,
+present the **understanding summary**: context and decision, the business questions with their
+hypotheses, scope, key definitions, the **decision tree** (each decision point with its rule and
+what follows each outcome, as an indented list), constraints and success, plus the remaining
+non-blocking open points and assumptions. Then ask:
 
 ```
 Is this our common understanding?
@@ -102,5 +165,5 @@ Is this our common understanding?
 
 ## Typical length
 
-Three to six rounds. Past eight, the scope is probably too wide: propose splitting the use
-case, with options and a recommendation.
+Usually six to ten rounds; don't cut it short to save time. Past twelve, the scope is probably
+too wide: propose splitting the use case, with options and a recommendation.
