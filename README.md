@@ -107,8 +107,10 @@ shows where things stand and whose turn it is:
   a figure and an interpretation, and it ends with conclusions, caveats and next steps.
 - Code with a comment above every block, clear names, short functions, constants in section 1,
   and sanity asserts after every load, filter and join.
-- Figures that work standalone on a slide: the title states the message, labelled axes, one
-  highlight colour, and a footnote with source and n.
+- Figures that work standalone on a slide, with the chart type chosen for the message (line, slope,
+  ranking, diverging, waterfall, histogram, box plot, heatmap, gains curve, ...; 16 tested examples
+  in `ds-figures/chart-guide.md`): the title states the message, labelled axes, one highlight
+  colour, and a footnote with source and n.
 - The last cell saves the headline numbers to `.ai/results/` (only when `.ai/` exists). That's
   the only AI-related line in a notebook.
 

@@ -23,8 +23,8 @@ A typical arc (adapt the headings to the case):
 6. **Who the model flags, and why**: drivers and profiles of the top of the list, as aggregates.
 7. **Conclusions and next steps**: is it good enough to use, the risks, what to do next.
 
-Each step gets at least one figure per **ds-figures**, for example lift per month vs. the best
-baseline, or the share of churners caught at the list size per variant.
+Each step gets at least one figure per **ds-figures**. The chart guide has the model charts: lift
+per period vs. baselines, cumulative gains, calibration, and sorted bars of mean |SHAP|.
 
 ## Evaluation rules
 
