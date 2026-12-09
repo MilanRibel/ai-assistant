@@ -116,9 +116,60 @@ every example in the ds-figures chart guide work in CM colours. For parts with a
 - **Always the CM PowerPoint template.** Its layouts, logo, colours and fonts are the house style.
 - **Never move, resize, recolour, redraw or remove the logo.** The template places it (bottom right
   for presentations).
-- **No AI-generated images and no stock photos.** CM doesn't use fully AI-generated images. The
-  only visuals are the notebook's figures, and photos only if the user supplies them.
-- **Don't draw your own frames, shapes or colour blocks.** CM's graphic system (rounded containers,
-  margins) comes from the template's layouts.
+- **No AI-generated images and no stock photos.** CM doesn't use fully AI-generated images. Images
+  on slides are the notebook's figures, plus photos only if the user supplies them.
 - Slide titles follow the title rules above. Text in Dutch number format.
 - Web addresses always with `www.` (e.g. `www.cm.be`).
+
+## Own shapes: KPI cards, text boxes, callouts
+
+Drawing your own elements is fine, e.g. KPI cards for the key numbers, a highlighted text box,
+or a callout next to a figure. Keep them in CM style:
+
+- **Shape:** rounded rectangles, a nod to CM's rounded containers. Subtle rounding, no outline,
+  no shadow, no gradient, no 3D.
+- **Colours:** fill and text from the readable pairs above, e.g. lichtgroen card with donkergroen
+  text, or donkergroen card with white text. Lichtoranje with black text at most once per slide,
+  for the one number that matters most.
+- **Text:** a big number (bold) plus a short label of a few words, in CM Sans with Dutch number
+  format. Numbers come from the notebook's key numbers.
+- **Layout:** align cards to the template's margins and grid, same size and spacing, at most
+  about four per slide. Leave room around them.
+- The official CM container shape (with its rounded ink traps) is a design asset: use it only if
+  the template or a brand library provides it; don't try to redraw it.
+
+Example with python-pptx (in the deck build file):
+
+```python
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.util import Cm, Pt
+
+DARK_GREEN, LIGHT_GREEN, WHITE = RGBColor(0x00, 0x66, 0x33), RGBColor(0xCF, 0xE8, 0xCC), RGBColor(0xFF, 0xFF, 0xFF)
+
+
+def add_kpi_card(slide, left, top, number, label, fill=LIGHT_GREEN, text_colour=DARK_GREEN, font="CM Sans"):
+    """A KPI card in CM style: rounded rectangle, big number, short label, no outline or shadow."""
+    card = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, left, top, Cm(7), Cm(4))
+    card.adjustments[0] = 0.12                 # subtle rounding, in the spirit of CM's containers
+    card.fill.solid(); card.fill.fore_color.rgb = fill
+    card.line.fill.background()                # no outline
+    card.shadow.inherit = False                # no shadow
+    text = card.text_frame
+    text.clear(); text.word_wrap = True
+    text.vertical_anchor = MSO_ANCHOR.MIDDLE
+    for content, size, bold in [(number, 40, True), (label, 14, False)]:
+        paragraph = text.paragraphs[0] if content == number else text.add_paragraph()
+        paragraph.alignment = PP_ALIGN.LEFT
+        run = paragraph.add_run(); run.text = content
+        run.font.size, run.font.bold, run.font.name = Pt(size), bold, font
+        run.font.color.rgb = text_colour
+    return card
+
+
+# Three cards in a row, e.g. on the "answer up front" slide
+add_kpi_card(slide, Cm(1.5), Cm(5), "7,8%", "uitstroom bij leden onder 30")
+add_kpi_card(slide, Cm(9.2), Cm(5), "3×", "hoger dan bij andere leeftijden")
+add_kpi_card(slide, Cm(16.9), Cm(5), "30.000", "leden in de analyse", fill=DARK_GREEN, text_colour=WHITE)
+```
