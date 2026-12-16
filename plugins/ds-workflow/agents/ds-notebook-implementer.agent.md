@@ -2,7 +2,7 @@
 name: ds-notebook-implementer
 description: "Builds a story-driven analysis or training notebook from an approved plan, iteratively: up to each decision point, runs it privately, reads only the checkpoint, reports the outcome and follows the agreed branch after your OK. Fixes review findings. Delivers only .ipynb."
 tools: ['read', 'search', 'edit', 'execute', 'todo']
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules']
+skills: ['ds-ticket', 'ds-use-case-brief', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules', 'ds-plannotator']
 handoffs:
   - label: Review the notebook
     agent: ds-reviewer
@@ -40,7 +40,7 @@ build the notebook **iteratively, one decision point at a time**, following its 
 5. **Run privately** (**ds-data-rules**) and fix errors until it runs with all asserts passing.
    If an assert fails because an assumption in the plan was wrong, stop and ask the user.
 6. **Read the checkpoint readout**, nothing else from the run.
-7. **Report and wait** (in the Plannotator Inbox thread of the ticket if available, else chat):
+7. **Report and wait** (in the ticket's Plannotator Inbox thread if available, see **ds-plannotator**; else chat):
    ```
    D1: outcome B (gap 3.1 pp; rule: ≥ 5 pp → A, else B; smallest group 412)
    Per the plan, next: step 5b (tenure instead of age), then conclusions.
