@@ -1,7 +1,6 @@
 ---
 name: ds-notebook-implementer
 description: "Builds a story-driven analysis or training notebook from an approved plan, iteratively: up to each decision point, runs it privately, reads only the checkpoint, reports the outcome and follows the agreed branch after your OK. Fixes review findings. Delivers only .ipynb."
-tools: ['read', 'search', 'edit', 'execute', 'todo']
 skills: ['ds-ticket', 'ds-use-case-brief', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules', 'ds-plannotator']
 handoffs:
   - label: Review the notebook

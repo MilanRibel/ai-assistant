@@ -27,9 +27,8 @@ GitLab and Jira.
    --api-protocol http --git-protocol http` (CM's GitLab runs over HTTP), choose *Token* and paste it
    there (never in a chat or file). Answer *No* to authenticating git: git keeps the Windows
    credential manager. Check: `glab auth status`. Renew the token before it expires.
-4. **Jira:** CM only allows approved MCP servers, and the Atlassian one isn't approved (yet), so
-   the agents ask you for the ticket title. Once it's approved: Extensions view → `@mcp Atlassian`
-   → install, start, sign in. The agents only ever read from Jira.
+4. **Jira and Confluence:** the Atlassian MCP server (Extensions view → `@mcp Atlassian` →
+   install, start, sign in). Agents read ticket titles and Confluence pages; they never write.
 5. **Plannotator Inbox:** run `plannotator inbox --open` once. That turns the Inbox on and opens it
    in your browser; keep that tab open while you work. The agents reach it through terminal
    commands, no MCP server needed (CM only allows approved MCP servers). Interview rounds and
@@ -61,7 +60,7 @@ GitLab and Jira.
 
 | Step | Agent | What happens |
 |---|---|---|
-| Start | `ds-analysis-planner` / `ds-training-planner` | *"start DS-123"*: asks the title (or reads it from Jira), creates `tickets/DS-123/` with its work log, and the worktree |
+| Start | `ds-analysis-planner` / `ds-training-planner` / `ds-task-planner` | *"start DS-123"*: reads the title from Jira, creates `tickets/DS-123/` with its work log, and a worktree if the ticket changes a repo |
 | Interview | same | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each outcome. It reads the project's `docs/` first, writes nothing before you confirm the summary, then offers to add new sources and definitions to `docs/` |
 | Plan | same | Step-by-step spec: decision tree, data, helpers, asserts, figures, checkpoints, every branch. Review and approve it |
 | Build | `ds-notebook-implementer` | Builds up to a checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"*, waits for your OK, continues on that branch |
@@ -69,6 +68,13 @@ GitLab and Jira.
 | Review | `ds-reviewer` (new chat) | Checks story, decision tree, figures, code and privacy; findings go back to the implementer |
 | Share | `ds-mr-creator`, `ds-deck-builder` | Draft MR `DS-123: ...` from the ticket branch; deck from the CM template |
 | Close | planner | *"close DS-123"* after the merge: removes the worktree, keeps the folder |
+
+**Not a notebook?** For an investigation or inventory (e.g. which data sources exist on which
+platforms), use `ds-task-planner`: same interview and decision points, but the plan lists the
+sources (Confluence pages, GitLab repos, what you look up in AWS) and the steps. `ds-task-implementer`
+carries it out step by step, asks you for what it can't reach (AWS), stops at each decision point,
+and writes `tickets/DS-123/findings.md` with a source and confidence for every finding.
+`ds-reviewer` checks the findings.
 
 A colleague's MR: `ds-mr-checker` interviews you, drafts comments in `mr-reviews/`, and posts only
 what you approve.

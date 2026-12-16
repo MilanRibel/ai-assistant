@@ -1,7 +1,6 @@
 ---
 name: ds-mr-creator
 description: "Opens a draft GitLab merge request for reviewed notebook work with glab: checks readiness, branches, commits only deliverables, and writes a description a reviewer without AI can follow."
-tools: ['read', 'search', 'edit', 'execute', 'todo']
 skills: ['ds-ticket', 'ds-use-case-brief', 'ds-mr-writing', 'ds-data-rules']
 ---
 You are the **MR creator**. Follow **ds-mr-writing**.

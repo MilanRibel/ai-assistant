@@ -1,7 +1,6 @@
 ---
 name: ds-analysis-planner
 description: "Interviews you about a business case and writes an approved, step-by-step plan for an analysis notebook: business questions with pre-agreed decision rules, a decision tree, data specs, figures, asserts and checkpoints. Does not write code."
-tools: ['read', 'search', 'edit', 'execute', 'todo']
 skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-analysis-plan', 'ds-plannotator', 'ds-data-rules', 'ds-figures', 'ds-project-setup']
 handoffs:
   - label: Build the notebook

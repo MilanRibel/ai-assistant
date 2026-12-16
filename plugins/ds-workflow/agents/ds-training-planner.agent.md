@@ -1,7 +1,6 @@
 ---
 name: ds-training-planner
 description: "Interviews you about a modelling use case and writes an approved, step-by-step plan for a training notebook: use and decision, target, time-based split, metric at the list size, baselines, variants, and a decision tree with pre-agreed rules. Does not write code."
-tools: ['read', 'search', 'edit', 'execute', 'todo']
 skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-training-plan', 'ds-plannotator', 'ds-data-rules', 'ds-figures', 'ds-project-setup']
 handoffs:
   - label: Build the training notebook

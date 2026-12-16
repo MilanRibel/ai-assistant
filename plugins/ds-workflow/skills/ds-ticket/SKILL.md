@@ -96,8 +96,10 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
 1. **Key:** ask for the Jira key if it isn't given (e.g. `DS-123`). If `tickets/<KEY>/` already
    exists, continue that ticket instead (below).
 2. **Read the ticket** (key, title, status, link) via the Atlassian MCP server.
-3. **Project and repository:** settle the project folder (above), then ask which repository the
-   work is in, with the repos in that project's `repos/` as options.
+3. **Project and repository:** settle the project folder (above). Ask whether the ticket changes a
+   repository (notebooks, code, config). **If not** (an investigation, an inventory), skip steps 3–5:
+   no branch or worktree; set `repo`, `branch` and `worktree` to `none` in `ticket.md`. If it does,
+   ask which repository, with the repos in that project's `repos/` as options.
    If it isn't cloned yet, ask for its URL and clone it: `git clone <url> repos/<repo>`.
 4. **Branch name:** propose `<KEY>-<slug>`, where the slug is 2–4 lowercase words from the title
    joined with hyphens (e.g. `DS-123-clv-scenarios`). Ask the user to confirm it, with your
@@ -124,7 +126,7 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
    started: <YYYY-MM-DD>
    ---
    ```
-7. **Next step:** the context always comes from the user, so hand over to the analysis or
+7. **Next step:** the context always comes from the user, so hand over to the analysis, task or
    training planner for the interview.
 
 ## Continue a ticket
