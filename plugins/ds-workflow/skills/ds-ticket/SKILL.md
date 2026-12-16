@@ -21,6 +21,7 @@ ds-workspace/
       deck/                  outline, build file and the finished .pptx
       private/               private runs and drafts; agents only use scratch/ and the checkpoint readout
         scratch/             temporary drafts, deleted after use
+        inbox/               the JSON of Plannotator Inbox calls (ds-plannotator)
         runs/                executed notebook copies WITH outputs: agents never open these
   mr-reviews/
     <repo>-mr-<id>/          brief and comments for reviewing a colleague's MR
@@ -63,7 +64,7 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
    ```
    Find the default branch with `git -C repos/<repo> symbolic-ref --short refs/remotes/origin/HEAD`.
    If the project uses uv, run `uv sync` once in the worktree.
-6. **Ticket folder:** create `tickets/<KEY>/` with `private/scratch/`,
+6. **Ticket folder:** create `tickets/<KEY>/` with `private/scratch/`, `private/inbox/`,
    `private/runs/`, and `ticket.md`:
    ```markdown
    ---
@@ -74,6 +75,7 @@ If the Atlassian MCP server isn't available, ask the user for the ticket's title
    branch: DS-123-clv-scenarios
    worktree: wt/DS-123-clv-scenarios
    state: active            # active | done
+   inbox_thread:            # filled in by the first Inbox message (ds-plannotator)
    started: <YYYY-MM-DD>
    ---
    ```

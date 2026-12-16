@@ -27,10 +27,11 @@ GitLab and Jira.
    choose *Token* and paste it there (never in a chat or file). Check: `glab auth status`.
 4. **Jira (read-only):** Extensions view → search `@mcp Atlassian` → install the Atlassian MCP
    server → start it and sign in with the browser.
-5. **Plannotator Inbox:** Command Palette → *MCP: Add Server* → *Command (stdio)* →
-   `plannotator inbox mcp`, name it `plannotator-inbox`. Open the Inbox with `plannotator inbox --open`.
-   Interview rounds, checkpoint reports and approvals arrive there, one thread per ticket. If an
-   agent doesn't pick up your answer by itself, type "continue" in the chat.
+5. **Plannotator Inbox:** run `plannotator inbox --open` once. That turns the Inbox on and opens it
+   in your browser; keep that tab open while you work. The agents reach it through terminal
+   commands, no MCP server needed (CM only allows approved MCP servers). Interview rounds and
+   checkpoint reports arrive there in a thread per ticket. Answer there, then say **"continue"**
+   in the chat: replies don't flow back into Copilot by themselves.
 6. **Fewer approval prompts:** add to your *user* settings JSON (Ctrl+Shift+P → *Preferences: Open
    User Settings (JSON)*):
    ```json
@@ -40,7 +41,8 @@ GitLab and Jira.
      "/^(rm|Remove-Item) \\.\\.[\\\\/]\\.\\.[\\\\/]tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]scratch[\\\\/][\\w.-]+\\.py$/": true,
      "/^git (-C \\S+ )?(status|diff|log|fetch|worktree list|branch --show-current)\\b/": true,
      "/^glab mr (view|diff|list)\\b/": true,
-     "/^plannotator annotate\\b/": true
+     "/^plannotator annotate\\b/": true,
+     "/^cmd /c \"plannotator inbox call (send_message|read_thread) - < tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]inbox[\\\\/][\\w.-]+\\.json\"$/": true
    }
    ```
    Everything else still asks, on purpose: the checkpoint readout, worktrees, commits, pushes, MRs
