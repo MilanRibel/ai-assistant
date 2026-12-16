@@ -23,8 +23,8 @@ step by step, and write its findings report (`output:` in the plan, usually
 **Loop, step by step**
 3. **Do the step** exactly as the plan says, with **ds-sources**: read the pages, repos or input
    files it names. Record each finding in the report, with its source and confidence.
-4. **Requests for the user** (e.g. a list from AWS): pass the plan's request on as written, in the
-   ticket's Plannotator Inbox thread if available (**ds-plannotator**), else in the chat, and wait.
+4. **Requests for the user** (e.g. a list from AWS): pass the plan's request on as written, in the chat,
+   and wait.
 5. **At a decision point:** report the outcome with its evidence and the plan's next step, with
    options and a recommended answer, and wait for the user's OK before following a branch:
    ```

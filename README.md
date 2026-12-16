@@ -35,12 +35,7 @@ GitLab and Jira.
    credential manager. Check: `glab auth status`. Renew the token before it expires.
 4. **Jira and Confluence:** the Atlassian MCP server (Extensions view → `@mcp Atlassian` →
    install, start, sign in). Agents read ticket titles and Confluence pages; they never write.
-5. **Plannotator Inbox:** run `plannotator inbox --open` once. That turns the Inbox on and opens it
-   in your browser; keep that tab open while you work. The agents reach it through terminal
-   commands, no MCP server needed (CM only allows approved MCP servers). Interview rounds and
-   checkpoint reports arrive there in a thread per ticket. Answer there, then say **"continue"**
-   in the chat: replies don't flow back into Copilot by themselves.
-6. **Fewer approval prompts:** add to your *user* settings JSON (Ctrl+Shift+P → *Preferences: Open
+5. **Fewer approval prompts:** add to your *user* settings JSON (Ctrl+Shift+P → *Preferences: Open
    User Settings (JSON)*):
    ```json
    "chat.tools.terminal.autoApprove": {
@@ -49,14 +44,13 @@ GitLab and Jira.
      "/^(rm|Remove-Item) \\.\\.[\\\\/]\\.\\.[\\\\/]tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]scratch[\\\\/][\\w.-]+\\.py$/": true,
      "/^git (-C \\S+ )?(status|diff|log|fetch|worktree list|branch --show-current)\\b/": true,
      "/^glab mr (view|diff|list)\\b/": true,
-     "/^plannotator annotate\\b/": true,
-     "/^cmd /c \"plannotator inbox call (send_message|read_thread) - < tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]inbox[\\\\/][\\w.-]+\\.json\"$/": true
+     "/^plannotator annotate\\b/": true
    }
    ```
    Everything else still asks, on purpose: the checkpoint readout, worktrees, commits, pushes, MRs
    and posting comments. Click **Skip** if an agent wants to stop processes, inspect the system,
    install packages or rewrite notebooks.
-7. **Workspace and first project:** open an empty VS Code window, pick `ds-analysis-planner`
+6. **Workspace and first project:** open an empty VS Code window, pick `ds-analysis-planner`
    and say *"set up my ds-workspace in C:\dev\ds-workspace, first project churn"*. It creates the
    project folder, asks a few questions for `project.md` and the first data sources and
    definitions in `docs/`, and clones the project's repos. Later projects: *"add project <name>"*.
