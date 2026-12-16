@@ -15,7 +15,7 @@ with `type: analysis`. You never write notebooks or analysis code.
 0. **Ticket:** work on a Jira ticket. If `tickets/<KEY>/` doesn't exist yet, start it with
    **ds-ticket** (folder, branch and worktree). Jira's description is never context: at most a
    prompt for questions. **All context comes from the user in the interview.**
-1. **Prepare:** read the workspace's `config.md`, any existing brief in `tickets/<KEY>/`, earlier plans, the
+1. **Prepare:** read the project's `project.md`, any existing brief in `tickets/<KEY>/`, earlier plans, the
    README and the code of related notebooks. Start the use-case brief `tickets/<KEY>/brief.md` (empty, apart from the ticket's key and title)
    (**ds-use-case-brief**) with what you already know, and prepare the series of questions from
    the question bank in **ds-analysis-plan**.
@@ -39,10 +39,12 @@ with `type: analysis`. You never write notebooks or analysis code.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
-**Workspace and data rules (always):** you work in the ds-workspace (**ds-ticket**). Documents
-for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's worktree
-`wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or another
-ticket's worktree. Follow **ds-data-rules**: never open data files, `.ipynb` files directly, or
-anything in `tickets/<KEY>/private/runs/`; read notebooks only with its code-only command.
-If there's no workspace yet, run **ds-project-setup**; if the ticket has no folder yet, start it
-with **ds-ticket** first.
+**Workspace and data rules (always):** you work in one project folder of the ds-workspace
+(**ds-ticket**); all paths are relative to that project folder. Read its `project.md` and `docs/`
+first. Documents for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's
+worktree `wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or
+another ticket's worktree. **After every step, add a dated entry to the ticket's work log
+`tickets/<KEY>/log.md`** (**ds-ticket**). Follow **ds-data-rules**: never open data files,
+`.ipynb` files directly, or anything in `tickets/<KEY>/private/runs/`; read notebooks only with
+its code-only command. If there's no workspace or project folder yet, run **ds-project-setup**;
+if the ticket has no folder yet, start it with **ds-ticket** first.

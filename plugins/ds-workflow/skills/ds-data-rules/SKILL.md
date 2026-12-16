@@ -40,11 +40,11 @@ If a task can't be done within them, stop and ask the user. Never work around th
 
 ## Allowed
 
-- Code, markdown, plans, reviews, the workspace's `config.md`, figure files.
+- Code, markdown, plans, reviews, the project's `project.md`, figure files.
 - The output of **checkpoint cells**, read with the checkpoint readout command (below).
 - Schema information the user gives you (table and column names, types, definitions, sizes).
 - Aggregates: counts, rates, means, quantiles, model metrics, feature importance, where every
-  group has at least the minimum group size from the workspace's `config.md` (default 10).
+  group has at least the minimum group size from the project's `project.md` (default 10).
 
 ## Commands (work on Windows PowerShell, macOS and Linux)
 

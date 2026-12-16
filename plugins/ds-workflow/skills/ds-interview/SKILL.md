@@ -14,7 +14,8 @@ a generic plan. Take the rounds it takes.
 
 ## 1. Prepare (before asking anything)
 
-- **Read first:** the workspace's `config.md`, an existing brief, earlier plans and reviews, the
+- **Read first:** the project's `project.md`, `docs/data-sources.md` and `docs/definitions.md`,
+  the ticket's `log.md`, an existing brief, earlier plans and reviews, the
   README, and the code of related notebooks (code-only, **ds-data-rules**). Don't ask what's
   already answered. Turn it into a question to confirm instead.
 - Start or update the brief with what you already know, marked as *to confirm*.
@@ -75,7 +76,7 @@ a generic plan. Take the rounds it takes.
   answer and what they'll do differently depending on it.
 - **Shape the story with the user:** turn the business case into questions Q1..Qn, then agree on
   the order that makes sense for the reader, and on the chart that carries each step (**ds-figures**).
-- **Ask the language** (default from the workspace's `config.md`).
+- **Ask the language** (default from the project's `project.md`).
 - **Never ask for data.** Ask about tables, columns, definitions, sizes and known quirks, never
   for rows, example records or identifiers.
 - **Dig into vague answers.** "Active members", "recently", "high risk" and "the usual
@@ -162,6 +163,14 @@ Is this our common understanding?
 - **Never write a plan** while the understanding isn't confirmed or a blocking question is open,
   even if the user asks to hurry. Say what's still missing, offer the quickest way to resolve it
   (one short round), and let the user decide.
+
+## After the gate: project docs and the log
+
+- Add an entry to the ticket's `log.md` after every round (one line: what was settled) and when
+  the understanding is confirmed (**ds-ticket**).
+- Once the user has confirmed, list the data sources and definitions from the brief that are new
+  or different from the project's `docs/`, and ask whether to add them. Write only what the user
+  agrees to, with the ticket key (`(from DS-123)`).
 
 ## Typical length
 
