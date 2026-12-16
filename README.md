@@ -19,9 +19,15 @@ GitLab and Jira.
    winget install --id=GLab.GLab -e
    irm https://plannotator.ai/install.ps1 | iex
    ```
-2. **Plugins:** enable `chat.plugins.enabled` in Settings. Chat view → cog → **Agent
-   Customizations** → **Plugins** → add marketplace `https://github.com/MilanRibel/ai-assistant.git`
-   → install **ds-workflow** and **cm-huisstijl**.
+2. **Plugins:** enable `chat.plugins.enabled` and `chat.agentHost.handoffs.enabled` in Settings.
+   Then, in a new **Copilot** chat (not Local), type:
+   ```
+   /plugin install MilanRibel/ai-assistant:plugins/ds-workflow
+   /plugin install MilanRibel/ai-assistant:plugins/cm-huisstijl
+   ```
+   and run **Developer: Reload Window**. The `ds-` agents then appear in the agent picker of
+   Copilot chats. (Installing through the marketplace or from a local folder only gave the
+   agents to Local chats.)
 3. **GitLab token:** GitLab → avatar → *Edit profile* → *Access tokens* → scopes `api` and
    `write_repository`, with an expiry date. In a terminal: `glab auth login --hostname <CM GitLab host:port>
    --api-protocol http --git-protocol http` (CM's GitLab runs over HTTP), choose *Token* and paste it
@@ -96,5 +102,6 @@ C:\dev\ds-workspace\
 
 ## Updating
 
-Plugins page → refresh icon (or *Chat: Update Plugins*). When changing this repo, bump `version`
-in `plugins/<plugin>/plugin.json` and `.github/plugin/marketplace.json`.
+After a merge, in a Copilot chat: `/plugin update ds-workflow` and `/plugin update cm-huisstijl`,
+then reload the window. When changing this repo, bump `version` in `plugins/<plugin>/plugin.json`
+and `.github/plugin/marketplace.json`.
