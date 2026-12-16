@@ -18,7 +18,7 @@ is pushed anywhere, and the repositories don't change (no AI files, no `.gitigno
 2. Create the folder, then **add the first project** (below).
 3. **Check prerequisites** and report what's missing (don't install anything without asking):
    `uv --version`, `git --version`, `glab auth status` (MR agents), `plannotator --help`
-   (plan review and the Inbox), and whether the Atlassian MCP server is available (Jira titles;
+   (plan review), and whether the Atlassian MCP server is available (Jira titles;
    without it, agents ask for the title).
 
 ## Add a project

@@ -39,7 +39,7 @@ build the notebook **iteratively, one decision point at a time**, following its 
 5. **Run privately** (**ds-data-rules**) and fix errors until it runs with all asserts passing.
    If an assert fails because an assumption in the plan was wrong, stop and ask the user.
 6. **Read the checkpoint readout**, nothing else from the run.
-7. **Report and wait** (in the ticket's Plannotator Inbox thread if available, see **ds-plannotator**; else chat):
+7. **Report and wait**, in the chat:
    ```
    D1: outcome B (gap 3.1 pp; rule: ≥ 5 pp → A, else B; smallest group 412)
    Per the plan, next: step 5b (tenure instead of age), then conclusions.

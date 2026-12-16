@@ -119,18 +119,10 @@ Round 6: Decision rules for Q1 (does churn differ by age group?)
 ```
 Write the agreed rules into the brief's *Decision rules* section after the round.
 
-### Where to ask: Plannotator Inbox first, chat as fallback
+### Where to ask
 
-- **If the Plannotator Inbox is available** (`plannotator` works in the terminal; see
-  **ds-plannotator** for the commands): send each round to the Inbox, in **one thread per ticket** named after the
-  ticket key (e.g. `DS-123`; for an MR review `<repo>-mr-<id>`). Write every question as one of the
-  Inbox's question blocks with the same options, the recommended one marked, and follow the
-  Inbox's own instructions for its format. Then say in the chat, in one line, that the round is
-  waiting in the Inbox.
-- The Inbox doesn't block, and answers don't come back into the chat by themselves: end your turn,
-  and read the thread when the user says "continue".
-- The understanding summary and its confirmation question (the gate below) go to the same thread.
-- **If there's no Inbox**, ask in the chat as shown above.
+In the chat, where the user works. Use the chat's question tool if one is available (clickable
+options), otherwise the text format above.
 
 ## 3. After every round
 
