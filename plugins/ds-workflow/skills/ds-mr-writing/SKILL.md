@@ -6,7 +6,7 @@ description: "Create GitLab merge requests for data science work and read or com
 # GitLab merge requests (glab)
 
 Prerequisite: `glab auth status` shows the user is logged in to the team's GitLab.
-Working files go in the workspace (`tickets/<KEY>/` or `mr-reviews/`), never in the project repository.
+Working files go in the project folder of the workspace (`tickets/<KEY>/` or `mr-reviews/`), never in the repository.
 Run git and glab commands from the ticket's worktree `wt/<KEY>-<slug>/` (**ds-ticket**).
 
 ## Creating an MR
@@ -54,7 +54,7 @@ Run git and glab commands from the ticket's worktree `wt/<KEY>-<slug>/` (**ds-ti
 
 1. Read the MR: `glab mr view <id> --comments` and `glab mr diff <id>`.
    - Notebooks in the diff: if the diff shows cell outputs, stop reading that file and read its
-     code instead, from a temporary worktree of the MR branch (from the workspace root):
+     code instead, from a temporary worktree of the MR branch (from the project root):
      `git -C repos/<repo> fetch origin <branch>` then
      `git -C repos/<repo> worktree add --detach ../../wt/review-mr-<id> origin/<branch>`,
      then the code-only command from **ds-data-rules** on `wt/review-mr-<id>/notebooks/<nb>.ipynb`.

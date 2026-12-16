@@ -16,7 +16,7 @@ it without asking a single question. Every dataframe, column, filter, join, thre
 assert is named. Every decision point says what to build next for each outcome. It's as long as
 it needs to be; no code, but precise enough that the code is obvious.
 
-## Question bank (ask only what the repo and config.md don't already answer)
+## Question bank (ask only what the repo, project.md and docs/ don't already answer)
 
 Business case
 - Who asked for this, and what decision or action will the answer feed?
@@ -42,7 +42,7 @@ Data
 - Existing notebooks whose logic must be reused or matched (read their code with **ds-data-rules**).
 
 Practical
-- Language of the notebook and figures; minimum group size (default from `config.md`).
+- Language of the notebook and figures; minimum group size (default from `project.md`).
 - Sensitive or consent-dependent fields that may not be used; what's out of scope.
 
 ## Template

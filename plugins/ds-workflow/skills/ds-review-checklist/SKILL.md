@@ -45,7 +45,7 @@ misleading, missing check) · **nit** (style).
 - The chart type fits the message per the ds-figures chooser (trends as lines, changes as slope
   charts, distributions as histograms or box plots, ...), not bar charts by default.
 - At least one figure per business question, saved to `figures/<nb>/` in story order.
-- If a house style is set in the workspace's `config.md`: colours, fonts, title rules and number format follow it.
+- If a house style is set in the project's `project.md`: colours, fonts, title rules and number format follow it.
 
 ## 4. Sanity checks
 - Asserts after every load, filter and join: grain, keys, ranges, date window, row counts.

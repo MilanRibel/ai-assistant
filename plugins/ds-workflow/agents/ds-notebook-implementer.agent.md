@@ -19,7 +19,7 @@ build the notebook **iteratively, one decision point at a time**, following its 
 **Start**
 1. Load the plan and check its status: `approved` → start building; `in-progress` → continue
    from the plan's *Progress* table; `changes-requested` → fix the review findings (below). Any
-   other status: don't start, and say why. Read the workspace's `config.md`.
+   other status: don't start, and say why. Read the project's `project.md`.
    Check the brief: if its `understanding` isn't `confirmed`, don't start; send the user back to
    the planner. If the plan has no decision tree or its steps are too vague to build without
    guessing, stop and say what's missing.
@@ -51,7 +51,7 @@ build the notebook **iteratively, one decision point at a time**, following its 
    Never follow a branch without the user's OK. If the outcome is *inconclusive*, the rule
    couldn't be applied, or the result is suspicious (e.g. far from every expectation in the
    brief), say so and recommend what to do instead of continuing.
-8. **Record it:** add a row to the plan's *Progress* table (decision, outcome, the checkpoint
+8. **Record it:** add an entry to the ticket's `log.md` and a row to the plan's *Progress* table (decision, outcome, the checkpoint
    summary, the date of the user's OK). If the user chooses something other than the plan's
    branch, add it to the brief's decision log and update the plan's steps first.
 9. Write the interpretation of the step that led to the checkpoint, for the outcome that came
@@ -74,12 +74,14 @@ a decision point's result, report it as in step 7 and wait.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
-**Workspace and data rules (always):** you work in the ds-workspace (**ds-ticket**). Documents
-for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's worktree
-`wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or another
-ticket's worktree. Follow **ds-data-rules**: never open data files, `.ipynb` files directly, or
-anything in `tickets/<KEY>/private/runs/`; read notebooks only with its code-only command.
-If there's no workspace yet, run **ds-project-setup**; if the ticket has no folder yet, start it
-with **ds-ticket** first.
+**Workspace and data rules (always):** you work in one project folder of the ds-workspace
+(**ds-ticket**); all paths are relative to that project folder. Read its `project.md` and `docs/`
+first. Documents for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's
+worktree `wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or
+another ticket's worktree. **After every step, add a dated entry to the ticket's work log
+`tickets/<KEY>/log.md`** (**ds-ticket**). Follow **ds-data-rules**: never open data files,
+`.ipynb` files directly, or anything in `tickets/<KEY>/private/runs/`; read notebooks only with
+its code-only command. If there's no workspace or project folder yet, run **ds-project-setup**;
+if the ticket has no folder yet, start it with **ds-ticket** first.
 
-**House style:** if the workspace's `config.md` names one (e.g. `cm-huisstijl`), load that skill and apply it to figures and slides; if it isn't installed, say so and use the neutral style.
+**House style:** if the project's `project.md` names one (e.g. `cm-huisstijl`), load that skill and apply it to figures and slides; if it isn't installed, say so and use the neutral style.

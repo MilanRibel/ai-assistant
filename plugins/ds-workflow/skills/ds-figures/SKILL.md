@@ -40,7 +40,7 @@ bar charts, go through this table again.
 
 ## House style
 
-If the workspace's `config.md` names a house style (e.g. `House style: cm-huisstijl`), load that skill. It
+If the project's `project.md` names a house style (e.g. `House style: cm-huisstijl`), load that skill. It
 replaces the colours, fonts and number format below with the organisation's own; the 10 rules
 still apply. Without a house style, use the neutral style block below.
 

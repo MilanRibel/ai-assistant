@@ -23,10 +23,13 @@ GitLab and Jira.
    Customizations** → **Plugins** → add marketplace `https://github.com/MilanRibel/ai-assistant.git`
    → install **ds-workflow** and **cm-huisstijl**.
 3. **GitLab token:** GitLab → avatar → *Edit profile* → *Access tokens* → scopes `api` and
-   `write_repository`, with an expiry date. In a terminal: `glab auth login --hostname <CM GitLab host>`,
-   choose *Token* and paste it there (never in a chat or file). Check: `glab auth status`.
-4. **Jira (read-only):** Extensions view → search `@mcp Atlassian` → install the Atlassian MCP
-   server → start it and sign in with the browser.
+   `write_repository`, with an expiry date. In a terminal: `glab auth login --hostname <CM GitLab host:port>
+   --api-protocol http --git-protocol http` (CM's GitLab runs over HTTP), choose *Token* and paste it
+   there (never in a chat or file). Answer *No* to authenticating git: git keeps the Windows
+   credential manager. Check: `glab auth status`. Renew the token before it expires.
+4. **Jira:** CM only allows approved MCP servers, and the Atlassian one isn't approved (yet), so
+   the agents ask you for the ticket title. Once it's approved: Extensions view → `@mcp Atlassian`
+   → install, start, sign in. The agents only ever read from Jira.
 5. **Plannotator Inbox:** run `plannotator inbox --open` once. That turns the Inbox on and opens it
    in your browser; keep that tab open while you work. The agents reach it through terminal
    commands, no MCP server needed (CM only allows approved MCP servers). Interview rounds and
@@ -48,16 +51,18 @@ GitLab and Jira.
    Everything else still asks, on purpose: the checkpoint readout, worktrees, commits, pushes, MRs
    and posting comments. Click **Skip** if an agent wants to stop processes, inspect the system,
    install packages or rewrite notebooks.
-7. **Workspace:** open an empty VS Code window and tell any ds-workflow agent *"set up my
-   ds-workspace in C:\dev\ds-workspace"*. It creates the folders and `config.md`, clones the
-   repos you name and offers output stripping for commits. From then on, always open that folder.
+7. **Workspace and first project:** open an empty VS Code window, pick `ds-analysis-planner`
+   and say *"set up my ds-workspace in C:\dev\ds-workspace, first project churn"*. It creates the
+   project folder, asks a few questions for `project.md` and the first data sources and
+   definitions in `docs/`, and clones the project's repos. Later projects: *"add project <name>"*.
+   Open the **project folder** in VS Code when you work on it.
 
 ## Working on a ticket
 
 | Step | Agent | What happens |
 |---|---|---|
-| Start | `ds-analysis-planner` / `ds-training-planner` | *"start DS-123"*: reads the title from Jira, creates `tickets/DS-123/` and the worktree |
-| Interview | same | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each outcome. It writes nothing before you confirm the summary |
+| Start | `ds-analysis-planner` / `ds-training-planner` | *"start DS-123"*: asks the title (or reads it from Jira), creates `tickets/DS-123/` with its work log, and the worktree |
+| Interview | same | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each outcome. It reads the project's `docs/` first, writes nothing before you confirm the summary, then offers to add new sources and definitions to `docs/` |
 | Plan | same | Step-by-step spec: decision tree, data, helpers, asserts, figures, checkpoints, every branch. Review and approve it |
 | Build | `ds-notebook-implementer` | Builds up to a checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"*, waits for your OK, continues on that branch |
 | Fill in | you | Run the notebook and fill in the `{{placeholders}}`: the agent never writes numbers into the text |
@@ -71,15 +76,22 @@ what you approve.
 Plan status: `draft` → `approved` → `in-progress` → `implemented` → (`changes-requested` →
 `implemented`) → `reviewed` → `mr-open` → `presented`.
 
+Every agent adds a dated entry to the ticket's `log.md` after each step: interview rounds, plan,
+checkpoints, review, MR. Add your own notes by telling any agent *"log: ..."*. That log is your
+record of what you did on the ticket and why.
+
 ## Workspace
 
 ```
 C:\dev\ds-workspace\
-  config.md                 language, house style, Jira key, data locations, identifiers, min group size, deck template
-  tickets\DS-123\           ticket.md, brief.md, plan.md, review.md, mr.md, deck\, private\ (drafts and private runs)
-  mr-reviews\<repo>-mr-<id>\
-  repos\<repo>\             clones
-  wt\DS-123-<slug>\         worktree on branch DS-123-<slug>
+  churn\                     one folder per business project
+    project.md               what it is, language, house style, Jira key, identifiers, min group size, deck template
+    docs\                    data-sources.md, definitions.md: grows with every ticket
+    repos\<repo>\            clones
+    wt\DS-123-<slug>\        worktree on branch DS-123-<slug>
+    tickets\DS-123\          ticket.md, log.md, brief.md, plan.md, review.md, mr.md, deck\, private\ (drafts and private runs)
+    mr-reviews\<repo>-mr-<id>\
+  kwetsbaarheidsindex\
 ```
 
 ## Updating

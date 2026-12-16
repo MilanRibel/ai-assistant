@@ -12,13 +12,13 @@ first, then run the notebook again (**ds-data-rules**).
 
 ## House style
 
-If the workspace's `config.md` names a house style (e.g. `cm-huisstijl`), load that skill and follow its
+If the project's `project.md` names a house style (e.g. `cm-huisstijl`), load that skill and follow its
 slide rules (logo, images, shapes, titles, number format) on top of the steps below.
 
 ## 0. Template first, always
 
 Ask: *"Which PowerPoint template should I use? Give me the path to the .pptx."* (or take it from
-the workspace's `config.md`). Don't continue without one and don't fall back to a blank deck.
+the project's `project.md`). Don't continue without one and don't fall back to a blank deck.
 
 ## 1. Brief
 
@@ -53,7 +53,7 @@ Write a short, commented build file `tickets/<KEY>/deck/build_deck.py` that:
 - removes empty placeholders
 - saves `tickets/<KEY>/deck/<slug>.pptx`
 
-Run it from the workspace root with: `uv run --no-project --with python-pptx python tickets/<KEY>/deck/build_deck.py`
+Run it from the project root with: `uv run --no-project --with python-pptx python tickets/<KEY>/deck/build_deck.py`
 
 ## 4. Check
 

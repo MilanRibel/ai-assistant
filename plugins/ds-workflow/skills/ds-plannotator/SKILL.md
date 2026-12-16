@@ -38,12 +38,12 @@ chat by themselves: you read them when the user says they've answered.
      "thread": "DS-123",
      "subject": "DS-123: interview round 2 (data and definitions)",
      "body": "Short context line.\n\n:::question\nWhich snapshot date defines the population?\n\nThe brief says 'active members'; this decides who's in.\n\n- [ ] First day of the month\n- [ ] Last day of the month\n\nRecommended: First day of the month\n:::",
-     "project_path": "<absolute path of the workspace root>",
+     "project_path": "<absolute path of the project root>",
      "idempotency_key": "DS-123-03-round-2"
    }
    ```
    To write in the thread again later, add `"reply_to": "<the last message_id>"`.
-2. Run it from the workspace root. Windows (in PowerShell too, `cmd /c` passes the file unchanged):
+2. Run it from the project root. Windows (in PowerShell too, `cmd /c` passes the file unchanged):
    ```
    cmd /c "plannotator inbox call send_message - < tickets\DS-123\private\inbox\03-round-2.json"
    ```
