@@ -15,6 +15,7 @@ GitLab and Jira.
 
 1. **Tools** (PowerShell, then open a new terminal and restart VS Code):
    ```powershell
+   [Environment]::SetEnvironmentVariable("PYTHONUTF8", "1", "User")   # Python output in UTF-8
    winget install --id=astral-sh.uv -e
    winget install --id=GLab.GLab -e
    irm https://plannotator.ai/install.ps1 | iex
@@ -50,7 +51,7 @@ GitLab and Jira.
      "/^glab mr (view|diff|list)\\b/": true,
      "/^plannotator annotate\\b/": true
    },
-   "chat.permissions.assisted.instructions": "Commands from the ds-workflow skills (uv run jupytext, uv run jupyter nbconvert, the checkpoint readout, deleting drafts in a ticket's private/scratch folder, read-only git and glab, plannotator annotate) are routine. Always ask before git commit, git push, glab mr create or note, installing packages, and deleting anything else."
+   "chat.permissions.assisted.instructions": "Commands from the ds-workflow skills (uv run jupytext, uv run jupyter nbconvert, the checkpoint readout, deleting drafts in a ticket's private/scratch folder, read-only git and glab, plannotator annotate) are routine: uv run --with only loads these tools into uv's temporary cache and installs nothing into the project. Always ask before git commit, git push, glab mr create or note, installing packages, and deleting anything else."
    ```
    Everything else still asks, on purpose: worktrees, commits, pushes, MRs and posting comments.
    The agents run one command per terminal call and write files with the editor, so these rules

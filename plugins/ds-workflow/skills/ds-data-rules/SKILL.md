@@ -33,6 +33,12 @@ If a task can't be done within them, stop and ask the user. Never work around th
   log, brief, plan, review, findings, MR text and scratch drafts. Never use `Add-Content`,
   `Set-Content`, `Out-File`, `Get-Content`, `Get-Item`, `echo`, `cat` or redirection (`>`) for that.
   To check whether a file exists or changed, use the file tools too.
+- **Don't set environment variables or the console encoding, and don't filter output** with
+  `Select-String`, `Select-Object`, `grep`, `head` or `2>&1`. UTF-8 is set once on the user's
+  computer (`PYTHONUTF8=1`); if output still looks garbled, say so instead of fixing it per command.
+- **Known harmless output on Windows:** lines about *zmq*, *Proactor* (event loop), *Kernel is
+  running over TCP*, *CurveZMQ* or *RemoteException* during a notebook run. Ignore them; only the
+  final error, if any, matters.
 - **If a listed command fails for a reason outside the code** (e.g. *Access is denied*, a locked
   file, a missing tool), stop and report the error with its message. Don't work around it with
   other paths, folders or options; the user decides how to fix it.
