@@ -67,28 +67,31 @@ All commands run from the **ticket's worktree root**, `wt/<KEY>-<slug>/` (**ds-t
 the ticket folder is `../../tickets/<KEY>/`. `<nb>` is the notebook name without extension.
 They assume the project uses uv. If it doesn't (conda, plain pip), ask the user which
 environment to use, run the same tools as `python -m jupytext ...` and
-`python -m jupyter nbconvert ...` from that environment, and ask before installing anything into it.
+`python -m nbconvert ...` from that environment, and ask before installing anything into it.
+
+Every tool runs as `python -m <tool>`: on managed Windows laptops the tools' own `.exe` launchers
+in a `.venv` can be blocked (*Access is denied*), while `python -m` works.
 
 Read the code of a notebook, without outputs:
 ```
-uv run --with jupytext jupytext --to py:percent --output - notebooks/<nb>.ipynb
+uv run --with jupytext python -m jupytext --to py:percent --output - notebooks/<nb>.ipynb
 ```
 
 Draft a NEW notebook: write `../../tickets/<KEY>/private/scratch/<nb>.py` (jupytext percent format), then
 ```
-uv run --with jupytext jupytext --to ipynb --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
+uv run --with jupytext python -m jupytext --to ipynb --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
 ```
 
 Change an EXISTING notebook (keeps the user's outputs):
 ```
-uv run --with jupytext jupytext --to py:percent --output ../../tickets/<KEY>/private/scratch/<nb>.py notebooks/<nb>.ipynb
+uv run --with jupytext python -m jupytext --to py:percent --output ../../tickets/<KEY>/private/scratch/<nb>.py notebooks/<nb>.ipynb
 # edit ../../tickets/<KEY>/private/scratch/<nb>.py
-uv run --with jupytext jupytext --to ipynb --update --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
+uv run --with jupytext python -m jupytext --to ipynb --update --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
 ```
 
 Run a notebook privately (outputs go to the ticket's `private/runs/`, never into the deliverable):
 ```
-uv run --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
+uv run --with nbconvert --with ipykernel python -m nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
 ```
 It runs in the project's own environment, with the notebook's folder as working directory.
 On failure the terminal shows the failing code line and the error type and message: use those

@@ -40,8 +40,8 @@ GitLab and Jira.
    User Settings (JSON)*):
    ```json
    "chat.tools.terminal.autoApprove": {
-     "/^uv run (--no-project )?--with jupytext jupytext\\b/": true,
-     "/^uv run (--no-project )?--with nbconvert --with ipykernel jupyter nbconvert\\b/": true,
+     "/^uv run (--no-project )?--with jupytext python -m jupytext\\b/": true,
+     "/^uv run (--no-project )?--with nbconvert --with ipykernel python -m nbconvert\\b/": true,
      "/^(rm|Remove-Item) (\\.\\.[\\\\/]\\.\\.[\\\\/])?tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]scratch[\\\\/][\\w.-]+\\.py$/": true,
      "/^uv run --no-project --with nbformat python -c \"import nbformat,sys; nb=nbformat\\.read\\(sys\\.argv\\[1\\],4\\); \\[print\\(''\\.join\\(o\\.get\\('text',''\\)\\)\\) for c in nb\\.cells if 'checkpoint' in c\\.metadata\\.get\\('tags',\\[\\]\\) for o in c\\.get\\('outputs',\\[\\]\\) if o\\.get\\('output_type'\\)=='stream'\\]\" (\\.\\.[\\\\/]\\.\\.[\\\\/])?tickets[\\\\/][\\w-]+[\\\\/]private[\\\\/]runs[\\\\/][\\w.-]+\\.ipynb$/": {
        "approve": true,
@@ -51,7 +51,7 @@ GitLab and Jira.
      "/^glab mr (view|diff|list)\\b/": true,
      "/^plannotator annotate\\b/": true
    },
-   "chat.permissions.assisted.instructions": "Commands from the ds-workflow skills (uv run jupytext, uv run jupyter nbconvert, the checkpoint readout, deleting drafts in a ticket's private/scratch folder, read-only git and glab, plannotator annotate) are routine: uv run --with only loads these tools into uv's temporary cache and installs nothing into the project. Always ask before git commit, git push, glab mr create or note, installing packages, and deleting anything else."
+   "chat.permissions.assisted.instructions": "Commands from the ds-workflow skills (uv run --with jupytext python -m jupytext, uv run --with nbconvert --with ipykernel python -m nbconvert, the checkpoint readout, deleting drafts in a ticket's private/scratch folder, read-only git and glab, plannotator annotate) are routine: uv run --with only loads these tools into uv's temporary cache and installs nothing into the project. Always ask before git commit, git push, glab mr create or note, installing packages, and deleting anything else."
    ```
    Everything else still asks, on purpose: worktrees, commits, pushes, MRs and posting comments.
    The agents run one command per terminal call and write files with the editor, so these rules
