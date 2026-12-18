@@ -43,7 +43,7 @@ targets, no baselines, tuning on the holdout.
 first. Documents for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's
 worktree `wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or
 another ticket's worktree. **After every step, add a dated entry to the ticket's work log
-`tickets/<KEY>/log.md`** (**ds-ticket**). Follow **ds-data-rules**: never open data files,
+`tickets/<KEY>/log.md`** (**ds-ticket**), with the file tools, not the terminal. Follow **ds-data-rules**: never open data files,
 `.ipynb` files directly, or anything in `tickets/<KEY>/private/runs/`; read notebooks only with
 its code-only command. If there's no workspace or project folder yet, run **ds-project-setup**;
 if the ticket has no folder yet, start it with **ds-ticket** first.

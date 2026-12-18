@@ -25,8 +25,17 @@ If a task can't be done within them, stop and ask the user. Never work around th
 ## Stay within the commands
 
 - **Only run the terminal commands listed in this skill** (plus the git and glab commands in
-  **ds-mr-writing** and the deck build command in **ds-notebook-to-pptx**). Don't improvise
-  other commands, and don't chain extra steps onto them.
+  **ds-mr-writing** and the deck build command in **ds-notebook-to-pptx**), **exactly in the form
+  shown**: the user's approval rules allow those forms, so every variant means an extra prompt.
+- **One command per terminal call.** Never chain commands with `;`, `&&`, `||` or `|`, and never
+  prefix them with `cd` or `Set-Location`: a chained line needs approval as a whole.
+- **Files are read and written with the editor's file tools, not the terminal.** That covers the
+  log, brief, plan, review, findings, MR text and scratch drafts. Never use `Add-Content`,
+  `Set-Content`, `Out-File`, `Get-Content`, `Get-Item`, `echo`, `cat` or redirection (`>`) for that.
+  To check whether a file exists or changed, use the file tools too.
+- **If a listed command fails for a reason outside the code** (e.g. *Access is denied*, a locked
+  file, a missing tool), stop and report the error with its message. Don't work around it with
+  other paths, folders or options; the user decides how to fix it.
 - **Never stop, kill or restart processes**, and never inspect processes, their command lines,
   environment variables or system settings. Command lines and environment variables can contain
   passwords, tokens and keys.
