@@ -25,8 +25,23 @@ If a task can't be done within them, stop and ask the user. Never work around th
 ## Stay within the commands
 
 - **Only run the terminal commands listed in this skill** (plus the git and glab commands in
-  **ds-mr-writing** and the deck build command in **ds-notebook-to-pptx**). Don't improvise
-  other commands, and don't chain extra steps onto them.
+  **ds-mr-writing** and the deck build command in **ds-notebook-to-pptx**), **exactly in the form
+  shown**: the user's approval rules allow those forms, so every variant means an extra prompt.
+- **One command per terminal call.** Never chain commands with `;`, `&&`, `||` or `|`, and never
+  prefix them with `cd` or `Set-Location`: a chained line needs approval as a whole.
+- **Files are read and written with the editor's file tools, not the terminal.** That covers the
+  log, brief, plan, review, findings, MR text and scratch drafts. Never use `Add-Content`,
+  `Set-Content`, `Out-File`, `Get-Content`, `Get-Item`, `echo`, `cat` or redirection (`>`) for that.
+  To check whether a file exists or changed, use the file tools too.
+- **Don't set environment variables or the console encoding, and don't filter output** with
+  `Select-String`, `Select-Object`, `grep`, `head` or `2>&1`. UTF-8 is set once on the user's
+  computer (`PYTHONUTF8=1`); if output still looks garbled, say so instead of fixing it per command.
+- **Known harmless output on Windows:** lines about *zmq*, *Proactor* (event loop), *Kernel is
+  running over TCP*, *CurveZMQ* or *RemoteException* during a notebook run. Ignore them; only the
+  final error, if any, matters.
+- **If a listed command fails for a reason outside the code** (e.g. *Access is denied*, a locked
+  file, a missing tool), stop and report the error with its message. Don't work around it with
+  other paths, folders or options; the user decides how to fix it.
 - **Never stop, kill or restart processes**, and never inspect processes, their command lines,
   environment variables or system settings. Command lines and environment variables can contain
   passwords, tokens and keys.
@@ -52,28 +67,31 @@ All commands run from the **ticket's worktree root**, `wt/<KEY>-<slug>/` (**ds-t
 the ticket folder is `../../tickets/<KEY>/`. `<nb>` is the notebook name without extension.
 They assume the project uses uv. If it doesn't (conda, plain pip), ask the user which
 environment to use, run the same tools as `python -m jupytext ...` and
-`python -m jupyter nbconvert ...` from that environment, and ask before installing anything into it.
+`python -m nbconvert ...` from that environment, and ask before installing anything into it.
+
+Every tool runs as `python -m <tool>`: on managed Windows laptops the tools' own `.exe` launchers
+in a `.venv` can be blocked (*Access is denied*), while `python -m` works.
 
 Read the code of a notebook, without outputs:
 ```
-uv run --with jupytext jupytext --to py:percent --output - notebooks/<nb>.ipynb
+uv run --with jupytext python -m jupytext --to py:percent --output - notebooks/<nb>.ipynb
 ```
 
 Draft a NEW notebook: write `../../tickets/<KEY>/private/scratch/<nb>.py` (jupytext percent format), then
 ```
-uv run --with jupytext jupytext --to ipynb --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
+uv run --with jupytext python -m jupytext --to ipynb --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
 ```
 
 Change an EXISTING notebook (keeps the user's outputs):
 ```
-uv run --with jupytext jupytext --to py:percent --output ../../tickets/<KEY>/private/scratch/<nb>.py notebooks/<nb>.ipynb
+uv run --with jupytext python -m jupytext --to py:percent --output ../../tickets/<KEY>/private/scratch/<nb>.py notebooks/<nb>.ipynb
 # edit ../../tickets/<KEY>/private/scratch/<nb>.py
-uv run --with jupytext jupytext --to ipynb --update --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
+uv run --with jupytext python -m jupytext --to ipynb --update --output notebooks/<nb>.ipynb ../../tickets/<KEY>/private/scratch/<nb>.py
 ```
 
 Run a notebook privately (outputs go to the ticket's `private/runs/`, never into the deliverable):
 ```
-uv run --with nbconvert --with ipykernel jupyter nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
+uv run --with nbconvert --with ipykernel python -m nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
 ```
 It runs in the project's own environment, with the notebook's folder as working directory.
 On failure the terminal shows the failing code line and the error type and message: use those

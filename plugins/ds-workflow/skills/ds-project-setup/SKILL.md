@@ -69,7 +69,7 @@ is pushed anywhere, and the repositories don't change (no AI files, no `.gitigno
    `<project>/repos/<name>`. More can be added later, when a ticket needs one.
 5. **Notebook outputs in git (per repository, optional):** outputs can contain member-level data.
    Recommend stripping them from commits: in each clone, run
-   `uv run --with nbstripout nbstripout --install`. This only changes that clone's local git
+   `uv run --with nbstripout python -m nbstripout --install`. This only changes that clone's local git
    settings (shared by its worktrees), not files in the repository.
 6. **VS Code:** tell the user to open the **project folder** in VS Code when working on it, so the
    agents know which project they're in and see its tickets, docs and worktrees together.
