@@ -70,7 +70,7 @@ GitLab and Jira.
 | Start | `ds-analysis-planner` / `ds-training-planner` / `ds-task-planner` | *"start DS-123"*: reads the title from Jira, creates `tickets/DS-123/` with its work log, and a worktree if the ticket changes a repo |
 | Interview | same | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each outcome. It reads the project's `docs/` first, writes nothing before you confirm the summary, then offers to add new sources and definitions to `docs/` |
 | Plan | same | Step-by-step spec: decision tree, data, helpers, asserts, figures, checkpoints, every branch. Review and approve it |
-| Build | `ds-notebook-implementer` | Builds up to a checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"*, waits for your OK, continues on that branch |
+| Build | `ds-notebook-implementer` | Builds up to a checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"* and waits for your OK. Then it asks you to continue in a **new chat** (*"continue tickets/DS-123/plan.md"*): the state is in the files, so the next part starts with a small context |
 | Fill in | you | Run the notebook and fill in the `{{placeholders}}`: the agent never writes numbers into the text |
 | Review | `ds-reviewer` (new chat) | Checks story, decision tree, figures, code and privacy; findings go back to the implementer |
 | Share | `ds-mr-creator`, `ds-deck-builder` | Draft MR `DS-123: ...` from the ticket branch; deck from the CM template |
@@ -82,6 +82,13 @@ sources (Confluence pages, GitLab repos, what you look up in AWS) and the steps.
 carries it out step by step, asks you for what it can't reach (AWS), stops at each decision point,
 and writes `tickets/DS-123/findings.md` with a source and confidence for every finding.
 `ds-reviewer` checks the findings.
+
+**Keeping it fast and cheap:** Copilot bills by tokens, and every step of an agent resends the whole
+chat. So start a **new chat per stage, and per checkpoint** when building; the ticket's files carry
+everything over. Choose the model and reasoning effort per chat: a strong model with high effort
+for the interview, the plan and the review (where the thinking pays off), a mid-range model with
+medium effort for the implementers, which carry out a detailed plan. Agents load only the skills
+they always need, and the rest when a step needs it.
 
 A colleague's MR: `ds-mr-checker` interviews you, drafts comments in `mr-reviews/`, and posts only
 what you approve.

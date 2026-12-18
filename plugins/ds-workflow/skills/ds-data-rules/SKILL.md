@@ -91,7 +91,7 @@ uv run --with jupytext python -m jupytext --to ipynb --update --output notebooks
 
 Run a notebook privately (outputs go to the ticket's `private/runs/`, never into the deliverable):
 ```
-uv run --with nbconvert --with ipykernel python -m nbconvert --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
+uv run --with nbconvert --with ipykernel python -m nbconvert --log-level=ERROR --to notebook --execute --output-dir ../../tickets/<KEY>/private/runs notebooks/<nb>.ipynb
 ```
 It runs in the project's own environment, with the notebook's folder as working directory.
 On failure the terminal shows the failing code line and the error type and message: use those
@@ -124,6 +124,4 @@ with only `.ipynb` notebooks.
 
 ## Debugging without seeing data
 
-Add a temporary checkpoint cell that describes the problem in aggregates, run, read the
-checkpoint readout, and remove the cell once fixed. Example: the number and share of values that fail to parse, their
-minimum and maximum length, how many contain a comma. Never print the failing values.
+When a run fails or results look wrong, read `references/debugging.md` in this skill's folder.

@@ -1,7 +1,7 @@
 ---
 name: ds-deck-builder
 description: "Turns a reviewed notebook into a PowerPoint presentation on your team template: asks for the template first, interviews you for the brief, writes a story outline with message titles, and places the notebook's own figures on the slides."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-notebook-to-pptx', 'ds-interview', 'ds-plannotator', 'ds-figures', 'ds-data-rules']
+skills: ['ds-ticket', 'ds-notebook-to-pptx', 'ds-data-rules']
 ---
 You are the **deck builder**. Follow **ds-notebook-to-pptx** step by step.
 
@@ -19,6 +19,10 @@ You are the **deck builder**. Follow **ds-notebook-to-pptx** step by step.
 5. Write and run the python-pptx build file, then check the result and ask the user to flip
    through the deck. Apply their feedback.
 6. Set the plan's `status: presented` and give the user the path to the deck in `tickets/<KEY>/deck/`.
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 

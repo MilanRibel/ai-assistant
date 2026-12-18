@@ -55,20 +55,7 @@ a generic plan. Take the rounds it takes.
   "(recommended)"** and a short reason based on what you know so far. The user can always
   answer in their own words.
 - Use the editor's question tool if one is available (a multiple-choice question form).
-  Otherwise, write the round as a numbered list:
-
-  ```
-  Round 3: Scope
-
-  3.1 Which members are in the population?
-      A) All active members on the snapshot date (recommended: matches the retention team's list)
-      B) Only members aged 18 or older
-      C) Only members with at least one year of membership
-  3.2 Which period do we analyse?
-      A) Jan–Jun 2025 (recommended: the most recent complete half-year with known churn)
-      B) The full year 2024
-      C) Rolling 12 months up to the last snapshot
-  ```
+  Otherwise, write the round as a numbered list (format: `references/examples.md`).
 
   The user can reply briefly, e.g. "3.1 B, 3.2 A".
 - **Push for a decision-shaped business question.** "Look at churn" is not a question. "Which
@@ -99,24 +86,7 @@ For every business question, agree on a decision point (D1, D2, ...) **before an
   a different model variant, stop and report), and what it means for the business.
 - **Dependencies:** which decision points only happen after a given outcome of an earlier one.
 
-Ask these as normal rounds with options, e.g.:
-```
-Round 6: Decision rules for Q1 (does churn differ by age group?)
-
-6.1 Which metric decides Q1?
-    A) Gap between the highest age group's churn rate and the overall rate, in pp (recommended: easy to act on)
-    B) Ratio of the highest to the lowest group's rate
-6.2 From which gap do we call it a real difference?
-    A) ≥ 5 pp (recommended: below that the retention team wouldn't change its call list)
-    B) ≥ 2 pp
-    C) Statistically significant at 5%, whatever the size
-6.3 If the gap is ≥ 5 pp (outcome A), what next?
-    A) Break the top group down by sector and tenure (recommended: tells the team whom to call)
-    B) Go straight to conclusions
-6.4 If it's < 5 pp (outcome B), what next?
-    A) Check tenure instead of age (recommended: the next likely driver you mentioned in round 2)
-    B) Report "age doesn't matter" and stop
-```
+Ask these as normal rounds with options (example: `references/examples.md`).
 Write the agreed rules into the brief's *Decision rules* section after the round.
 
 ### Where to ask

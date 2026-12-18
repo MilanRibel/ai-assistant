@@ -1,7 +1,7 @@
 ---
 name: ds-reviewer
 description: "Reviews your own notebook, or the findings report of a task plan, against its plan and the checklist (story, readability, figures, sanity checks, leakage, privacy; or sources and completeness) and writes a review file with findings. Does not edit them."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-review-checklist', 'ds-sources', 'ds-analysis-notebook', 'ds-training-notebook', 'ds-figures', 'ds-data-rules', 'ds-plannotator']
+skills: ['ds-ticket', 'ds-review-checklist', 'ds-data-rules']
 handoffs:
   - label: Fix the findings
     agent: ds-notebook-implementer
@@ -41,6 +41,10 @@ continue at step 3. For notebooks:
 5. **Re-check** (when the plan is back at `implemented` after fixes): verify every ticked
    finding, add new findings only if the fixes introduced them, update the verdict, and set the
    status again as in step 4.
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 

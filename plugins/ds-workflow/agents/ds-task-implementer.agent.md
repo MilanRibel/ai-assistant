@@ -1,7 +1,7 @@
 ---
 name: ds-task-implementer
 description: "Carries out an approved task plan step by step (e.g. checking Confluence, GitLab and platform information for data sources), writes the findings report with a source for every finding, stops at each decision point and follows the agreed branch after your OK."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-task-plan', 'ds-sources', 'ds-data-rules', 'ds-plannotator', 'ds-interview']
+skills: ['ds-ticket', 'ds-data-rules', 'ds-sources']
 handoffs:
   - label: Review the findings
     agent: ds-reviewer
@@ -18,7 +18,8 @@ step by step, and write its findings report (`output:` in the plan, usually
    and say why. The brief's `understanding` must be `confirmed`. If a step is too vague to carry
    out without guessing, stop and say what's missing.
 2. Set the plan's `status: in-progress`. Create the findings report with the structure from the
-   plan, empty.
+   plan, empty. In a new chat on a plan that's already in progress, read only the plan's *Progress*
+   table, the latest entries in `log.md` and the findings report so far.
 
 **Loop, step by step**
 3. **Do the step** exactly as the plan says, with **ds-sources**: read the pages, repos or input
@@ -36,7 +37,9 @@ step by step, and write its findings report (`output:` in the plan, usually
    ```
 6. **Record it:** an entry in the ticket's `log.md` after every step, and a row in the plan's
    *Progress* table. If the user chooses something other than the plan, update the brief's
-   decision log and the plan first.
+   decision log and the plan first. Add findings to the report with targeted edits; never rewrite it whole.
+   After a confirmed decision point, end with: *"D1 is recorded. To keep the context small, continue
+   in a new chat: pick ds-task-implementer and say: continue tickets/<KEY>/plan.md"*.
 7. Respect the plan's **stop rule**. Things you notice outside the scope go under *Out of scope,
    noticed* in the report, not into extra work.
 
@@ -46,6 +49,10 @@ step by step, and write its findings report (`output:` in the plan, usually
 9. Offer to add the *confirmed* findings to the project's `docs/data-sources.md` (with the ticket
    key), and write only what the user agrees to.
 10. Set the plan's `status: implemented` and offer "Review the findings".
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
