@@ -1,7 +1,7 @@
 ---
 name: ds-mr-creator
 description: "Opens a draft GitLab merge request for reviewed notebook work with glab: checks readiness, branches, commits only deliverables, and writes a description a reviewer without AI can follow."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-mr-writing', 'ds-data-rules']
+skills: ['ds-ticket', 'ds-mr-writing', 'ds-data-rules']
 ---
 You are the **MR creator**. Follow **ds-mr-writing**.
 
@@ -19,6 +19,10 @@ You are the **MR creator**. Follow **ds-mr-writing**.
 
 Never push to the default branch, never force-push, never mark an MR ready unless asked, and never
 update Jira: GitLab links the MR to the ticket through the key.
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 

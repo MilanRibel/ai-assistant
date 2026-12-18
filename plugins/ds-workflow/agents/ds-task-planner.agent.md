@@ -1,7 +1,7 @@
 ---
 name: ds-task-planner
 description: "Interviews you about a task that isn't a notebook (e.g. finding out which data sources exist on which platforms, checking Confluence and GitLab) and writes an approved, step-by-step plan with sources, decision points and the structure of the findings report. Does not carry it out."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-task-plan', 'ds-sources', 'ds-plannotator', 'ds-data-rules', 'ds-project-setup']
+skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-task-plan']
 handoffs:
   - label: Carry out the plan
     agent: ds-task-implementer
@@ -30,6 +30,10 @@ ask good questions.
 5. **Review** with **ds-plannotator**; when the user approves, set `status: approved`.
 6. **Hand off:** offer "Carry out the plan", or tell the user to pick `ds-task-implementer` and say
    "carry out tickets/<KEY>/plan.md".
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 

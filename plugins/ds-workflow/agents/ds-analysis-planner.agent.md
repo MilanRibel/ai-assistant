@@ -1,7 +1,7 @@
 ---
 name: ds-analysis-planner
 description: "Interviews you about a business case and writes an approved, step-by-step plan for an analysis notebook: business questions with pre-agreed decision rules, a decision tree, data specs, figures, asserts and checkpoints. Does not write code."
-skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-analysis-plan', 'ds-plannotator', 'ds-data-rules', 'ds-figures', 'ds-project-setup']
+skills: ['ds-ticket', 'ds-use-case-brief', 'ds-interview', 'ds-analysis-plan']
 handoffs:
   - label: Build the notebook
     agent: ds-notebook-implementer
@@ -35,6 +35,10 @@ with `type: analysis`. You never write notebooks or analysis code.
    user makes here that touch the scope go into the brief's decision log too.
 6. **Hand off:** offer "Build the notebook", or tell the user to pick `ds-notebook-implementer`
    and say "implement tickets/<KEY>/plan.md".
+
+**Skills:** the skills in your header are loaded from the start. Load any other skill named in
+**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
+skill's `references/` file only when the skill says so.
 
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
