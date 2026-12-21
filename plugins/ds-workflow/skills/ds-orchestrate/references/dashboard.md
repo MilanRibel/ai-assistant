@@ -12,8 +12,13 @@ prompt for this skill already typed in (the user presses send) in the right proj
 ## Install or update the page
 
 If `dashboard.html` is missing in the workspace root, or its `<!-- ds-dashboard v<N> -->` comment
-(second line) has a lower number than the copy next to this file, copy that file there unchanged (read it,
-write it). Do this before writing the data.
+(second line) has a lower number than the copy next to this file, copy that file there with one
+terminal command, never by reading and rewriting it (it must stay byte for byte the same):
+```
+Copy-Item -LiteralPath "<full path of the dashboard.html next to this file>" -Destination "<workspace root>\dashboard.html" -Force
+```
+Use the full path of this skill's folder as you have it (the installed plugin), not a guess. Read
+only the first two lines of each file to compare the numbers. Do this before writing the data.
 
 ## The data file
 
