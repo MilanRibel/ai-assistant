@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- ds-dashboard v6 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Sprint dashboard, ds-workspace</title>
+<meta name="description" content="Your Jira tickets for this sprint with where you stopped locally, a stand-up summary, and buttons to resume work in VS Code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (by request)
+ * nav: top bar, wordmark left, freshness and refresh right · signature: the sprint as one instrument panel, its working days a row of cells with today in amber, the day of the sprint as the one large reading · states: empty, error (Jira unavailable), no active sprint, full · console: graphite
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V5 · weakest: H, a dense ledger on graphite; the waiting group leads with the amber spine and the page's one amber button */
+/* answered: amber marks what waits on a person (the user), cool marks what Jira and the agents reported */
+/* answered: F25, desktop-first tool at the user's request; under 70rem the page stacks and the ledger scrolls inside its own box */
+:root {
+  color-scheme: dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem; --text-display: 2.986rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 220ms;
+  --container: 1320px; --gutter: 48px;
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
+  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
+  --font-display: "Host Grotesk", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", "Cascadia Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 6px; --rule-hair: 1px;
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-rule-2) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklab, var(--color-accent) 25%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--color-rule-2); }
+a:hover { text-decoration-color: var(--color-accent); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-3xl); } h2 { font-size: var(--text-xl); } h3 { font-size: var(--text-md); }
+p { margin: 0; text-wrap: pretty; }
+button { font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.measured { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+
+/* Shell */
+.bar { border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
+.bar .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 60px; }
+.wordmark { font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+.fresh { display: flex; align-items: center; gap: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.fresh span { white-space: nowrap; }
+.fresh .stale { color: var(--color-ink); }
+
+/* Controls: 6px, a 1px outline; one amber primary */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill);
+       background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; position: relative;
+       transition: background-color var(--dur-short) var(--ease-out); }
+.btn::after { content: ""; position: absolute; inset: -5px; }
+.btn:hover { background: var(--color-rule); }
+.btn:active { background: var(--color-paper-3); }
+.btn.primary { min-height: 44px; padding: 0 var(--space-lg); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn.primary:hover { background: var(--color-accent); filter: brightness(1.05); }
+.btn.text { border: 0; background: none; padding: 0; min-height: 32px; font-weight: 400; text-decoration: underline; text-decoration-color: var(--color-rule-2); }
+.btn.text:hover { background: none; text-decoration-color: var(--color-accent); }
+
+/* Sprint head */
+.sprint { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg) var(--space-xl); align-items: end; padding-block: var(--space-xl) var(--space-lg); }
+.sprint .goal { margin-top: var(--space-sm); max-width: 64ch; font-size: var(--text-lg); line-height: 1.4; color: var(--color-ink-2); }
+.resume { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
+.resume p { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* One surface: the readings, then the working days */
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: var(--rule-hair); margin-top: var(--space-lg); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; width: max-content; max-width: 100%; }
+.cell { background: var(--color-paper-2); padding: var(--space-md) var(--space-lg); min-width: 10rem; }
+.cell .label { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.cell .figure { display: block; margin-top: var(--space-2xs); font: 400 var(--text-2xl)/1 var(--font-outlier); letter-spacing: -0.03em; font-variant-numeric: tabular-nums slashed-zero; }
+.cell:first-child .figure { font-size: var(--text-display); letter-spacing: -0.04em; }
+.timetable { display: grid; gap: var(--rule-hair); margin-top: var(--space-lg); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.timetable .d { background: var(--color-paper-2); padding: var(--space-sm) var(--space-md) var(--space-md); min-height: 76px; position: relative; }
+.timetable .d.weekstart { box-shadow: inset 1px 0 0 var(--color-rule-2); }
+.timetable .d .w { display: block; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+.timetable .d .n { display: block; margin-top: var(--space-2xs); font: 400 var(--text-2xl)/1 var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+.timetable .d.past { background: var(--color-paper-3); color: var(--color-muted); }
+.timetable .d.today { background: var(--color-accent-soft); }
+.timetable .d.today .w { color: var(--color-accent); }
+.timetable .d.today::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-accent); }
+
+/* Layout */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-xl); align-items: start; padding-block: var(--space-xl) var(--space-2xl); }
+.cols > *, .sprint > * { min-width: 0; }
+.ledger { overflow-x: auto; position: relative; }
+
+/* The ledger */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; padding-bottom: var(--space-md); }
+thead th { text-align: left; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); padding: 0 var(--space-md) var(--space-xs) 0; white-space: nowrap; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+tbody th[scope="rowgroup"] { text-align: left; padding: 0; font-weight: 400; }
+.grouphead { display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-xl) 0 var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.grouphead .swatch { display: none; }
+.grouphead h2 { font-size: var(--text-lg); }
+.grouphead .count { font: 400 var(--text-sm)/1 var(--font-outlier); color: var(--color-muted); }
+tbody tr.t td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+tbody tr.t td.key { padding-left: var(--space-md); box-shadow: inset 2px 0 0 var(--g); width: 10.5rem; }
+td.key .k { font: 500 var(--text-sm)/1.3 var(--font-outlier); }
+td.key .proj { display: block; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
+td.key .status { display: inline-block; margin-top: var(--space-xs); padding: 1px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; background: var(--color-cool-soft); color: var(--color-cool); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
+td.what .title { font-weight: 500; }
+td.what .sum { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); max-width: 64ch; }
+td.what .ask { display: block; margin-top: var(--space-sm); padding: var(--space-xs) var(--space-sm); background: var(--color-accent-soft); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); color: var(--color-ink); font-size: var(--text-sm); }
+td.where { width: 17rem; font-size: var(--text-sm); color: var(--color-ink-2); }
+td.where .last { display: block; margin-top: var(--space-2xs); color: var(--color-muted); }
+td.where .trail { display: block; margin-top: var(--space-xs); font: 400 var(--text-xs)/1.4 var(--font-outlier); color: var(--color-cool); }
+td.act { width: 1%; white-space: nowrap; text-align: right; padding-right: 0 !important; }
+td.act .btn.text { display: flex; justify-content: flex-end; font-size: var(--text-sm); color: var(--color-muted); }
+.none { padding: var(--space-md) 0; color: var(--color-muted); font-size: var(--text-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+tr.empty td { padding: 0 !important; }
+
+details { margin-top: var(--space-xl); }
+summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: var(--space-sm); padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); font: var(--display-weight) var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: 1em; color: var(--color-muted); }
+details[open] > summary::before { content: "\2212"; }
+summary .count { font: 400 var(--text-sm)/1 var(--font-outlier); color: var(--color-muted); }
+.detail-actions { padding-top: var(--space-md); }
+
+/* Stand-up: a panel */
+.standup { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); position: sticky; top: var(--space-lg); }
+.standup header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.standup .when { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
+.standup dl { margin: 0; padding: var(--space-md) var(--space-lg) var(--space-lg); }
+.standup dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); margin-top: var(--space-md); }
+.standup dt:first-child { margin-top: 0; }
+.standup dd { margin: var(--space-2xs) 0 0; }
+.standup ul { margin: 0; padding-left: 1.1em; font-size: var(--text-sm); color: var(--color-ink-2); }
+.standup li + li { margin-top: var(--space-2xs); }
+.standup .empty-line { font-size: var(--text-sm); color: var(--color-muted); padding: var(--space-lg); }
+.standup dd .empty-line { padding: 0; }
+
+footer { border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); padding-block: var(--space-md) var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+footer p { max-width: 72ch; }
+.notice { margin-top: var(--space-xl); padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); max-width: 60ch; }
+.notice h2 { margin-bottom: var(--space-xs); }
+.notice .btn { margin-top: var(--space-md); }
+.warn { margin-top: var(--space-md); padding: var(--space-sm) var(--space-md); background: var(--color-bad-soft); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); font-size: var(--text-sm); max-width: 64ch; }
+
+@media (max-width: 70rem) {
+  :root { --gutter: 20px; }
+  .sprint, .cols { grid-template-columns: minmax(0, 1fr); }
+  .resume { align-items: flex-start; }
+  .standup { position: static; }
+  .bar .container, .fresh { flex-wrap: wrap; }
+  .cells { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .cell { min-width: 0; }
+  .timetable .d { padding: var(--space-xs) var(--space-2xs); min-width: 0; }
+  .timetable .d .w { font-size: 0.625rem; }
+  .timetable .d .n { font-size: var(--text-md); }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+<script src="dashboard-data.js"></script>
+</head>
+<body>
+<header class="bar"><div class="container">
+  <span class="wordmark">ds-workspace</span>
+  <div class="fresh" id="fresh"></div>
+</div></header>
+<main class="container" id="app">
+  <noscript><div class="notice"><h2>This page needs JavaScript</h2><p>It reads dashboard-data.js and builds the overview in your browser. Nothing leaves your computer.</p></div></noscript>
+</main>
+<footer><div class="container"><p>Buttons open the VS Code Agents window in the right folder with a prompt for the ds-orchestrate skill typed in; you press send. Local status updates after every gate, Jira when you refresh. Data: dashboard-data.js, written by the orchestrator.</p></div></footer>
+<script>
+(function () {
+  "use strict";
+  var data = window.DS_DASHBOARD, app = document.getElementById("app"), fresh = document.getElementById("fresh");
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function folderUri(path) {
+    if (!path) return null;
+    var p = String(path).replace(/\\/g, "/");
+    if (/^[A-Za-z]:\//.test(p)) p = "/" + p;
+    return "file://" + p.split("/").map(encodeURIComponent).join("/").replace(/%3A/i, ":");
+  }
+  function agentLink(prompt, folder) {
+    var url = "vscode://agents/new?prompt=" + encodeURIComponent(prompt), uri = folderUri(folder);
+    return uri ? url + "&workspace=" + encodeURIComponent(uri) : url;
+  }
+  function btn(label, href, kind, hint) {
+    var a = el("a", "btn" + (kind ? " " + kind : ""), label); a.href = href;
+    if (hint) a.title = hint;
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+    return a;
+  }
+  function parse(s) { return s ? new Date(String(s).length === 10 ? s + "T12:00" : s) : null; }
+  function valid(d) { return d && !isNaN(d.getTime()); }
+  function ago(s) {
+    var d = parse(s); if (!valid(d)) return "never";
+    var m = Math.round((Date.now() - d.getTime()) / 60000);
+    if (m < 1) return "just now"; if (m < 60) return m + " min ago";
+    var h = Math.round(m / 60); if (h < 24) return h + " h ago";
+    var days = Math.round(h / 24); return days === 1 ? "yesterday" : days + " days ago";
+  }
+  function day(s, opts) { var d = parse(s); return valid(d) ? d.toLocaleDateString("en-GB", opts || { day: "numeric", month: "short" }) : (s || ""); }
+  function dag(s, opts) { var d = parse(s); return valid(d) ? d.toLocaleDateString("nl-BE", opts) : (s || ""); }
+  function workdays(from, to) {   /* weekdays in [from, to) */
+    var n = 0, d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    var end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+    while (d < end) { var w = d.getDay(); if (w !== 0 && w !== 6) n++; d.setDate(d.getDate() + 1); }
+    return n;
+  }
+  var REFRESH = "Use the ds-orchestrate skill: refresh the dashboard.";
+
+  /* Empty state: no data file yet */
+  if (!data || !Array.isArray(data.tickets)) {
+    add(app, add(el("div", "notice"),
+      el("h2", null, "No dashboard data yet"),
+      el("p", null, "The orchestrator writes dashboard-data.js next to this page on its first refresh. Ask it to:"),
+      btn("Refresh the dashboard", agentLink(REFRESH, null), "primary", REFRESH)));
+    return;
+  }
+
+  /* Top bar: freshness and refresh */
+  var jiraOld = !data.jira_refreshed_at || Date.now() - parse(data.jira_refreshed_at) > 20 * 36e5;
+  add(fresh, el("span", jiraOld ? "stale" : null, "Jira checked " + ago(data.jira_refreshed_at)),
+    el("span", null, "Local status " + ago(data.generated_at)),
+    btn("Refresh", agentLink(REFRESH, data.workspace), null, REFRESH));
+
+  var projects = {}; (data.projects || []).forEach(function (p) { projects[p.name] = p; });
+  function folderOf(t) { return t.project && projects[t.project] ? projects[t.project].folder : data.workspace; }
+  function isDone(t) { return t.jira_category === "done" || (t.local && /^(closed|done)/i.test(t.local.stage || "")); }
+
+  var sprint = data.sprint || null;
+  var inSprint = data.tickets.filter(function (t) { return sprint ? t.in_sprint : !isDone(t); });
+  var waiting = inSprint.filter(function (t) { return !isDone(t) && t.local && t.local.waiting_on_you; });
+  var active = inSprint.filter(function (t) { return !isDone(t) && t.local && !t.local.waiting_on_you; });
+  var todo = inSprint.filter(function (t) { return !isDone(t) && !t.local; });
+  var doneHere = data.tickets.filter(function (t) { return isDone(t) && (sprint ? t.in_sprint : true); });
+  var outside = sprint ? data.tickets.filter(function (t) { return !t.in_sprint && !isDone(t); }) : [];
+
+  /* Sprint head */
+  var head = el("section", "sprint"), left = el("div");
+  head.setAttribute("aria-labelledby", "sprint-title");
+  var h1 = el("h1", null, sprint ? sprint.name : "No active sprint"); h1.id = "sprint-title";
+  add(left, h1);
+  if (sprint && sprint.goal) add(left, el("p", "goal", sprint.goal));
+  if (!sprint) add(left, el("p", "goal", "Jira returned no open sprint with your tickets. Below are all your open tickets."));
+  if (sprint) {
+    var start = parse(sprint.start), end = parse(sprint.end), cells = el("div", "cells");
+    var cell = function (k, v) { cells.appendChild(add(el("div", "cell"), el("span", "label", k), el("span", "figure", v))); };
+    var total = inSprint.length, fin = inSprint.filter(isDone).length, now = new Date();
+    if (valid(start) && valid(end)) {
+      var len = Math.max(1, workdays(start, end));
+      var cur = Math.min(len, Math.max(1, workdays(start, now) + (now >= start ? 1 : 0)));
+      cell("Day", cur + " of " + len);
+      cell("Ends", day(sprint.end, { weekday: "short", day: "numeric", month: "short" }));
+    }
+    cell("Done", fin + " of " + total);
+    add(left, cells);
+  }
+  if (data.jira_error) add(left, el("p", "warn", "Jira couldn't be reached at the last refresh (" + data.jira_error + "). Jira fields may be out of date."));
+  add(head, left);
+
+  /* The one filled primary: pick up what is waiting, else the latest in progress */
+  var next = waiting[0] || active[0];
+  if (next) {
+    var r = el("div", "resume"), cp = "Use the ds-orchestrate skill: continue " + next.key + ".";
+    add(r, btn("Pick up " + next.key, agentLink(cp, folderOf(next)), "primary", cp));
+    add(r, el("p", null, next.local.waiting_on_you ? "Waiting on you" : "Last worked on " + day(next.local.last_log && next.local.last_log.date)));
+    add(head, r);
+  }
+  add(app, head);
+  if (sprint && valid(parse(sprint.start)) && valid(parse(sprint.end))) {
+    var tt = el("div", "timetable"), d0 = parse(sprint.start), dEnd = parse(sprint.end), today = new Date(), days = [];
+    var stop = new Date(dEnd.getFullYear(), dEnd.getMonth(), dEnd.getDate());
+    for (var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()); d < stop; d.setDate(d.getDate() + 1)) {
+      if (d.getDay() !== 0 && d.getDay() !== 6) days.push(new Date(d));
+    }
+    tt.style.gridTemplateColumns = "repeat(" + days.length + ", minmax(0, 1fr))";
+    tt.setAttribute("role", "img");
+    var key = function (x) { return x.getFullYear() * 10000 + x.getMonth() * 100 + x.getDate(); };
+    tt.setAttribute("aria-label", "Sprint timetable, " + days.length + " working days");
+    days.forEach(function (x, i) {
+      var c = el("div", "d" + (key(x) < key(today) ? " past" : key(x) === key(today) ? " today" : "") + (i > 0 && x.getDay() === d0.getDay() ? " weekstart" : ""));
+      add(c, el("span", "w", x.toLocaleDateString("en-GB", { weekday: "short" }) + (key(x) === key(today) ? ", today" : "")), el("span", "n", String(x.getDate())));
+      tt.appendChild(c);
+    });
+    add(app, tt);
+  }
+
+  /* Ledger */
+  var cols = el("div", "cols"), main = el("div");
+  var table = el("table"), cap = el("caption"); add(cap, el("h2", null, sprint ? "Your tickets in this sprint" : "Your open tickets")); add(table, cap);
+  var thead = el("thead"), hr = el("tr");
+  ["Ticket", "What", "Where you are", ""].forEach(function (h, i) { var th = el("th", null, h); th.scope = "col"; if (i === 3) add(th, el("span", "visually-hidden", "Actions")); hr.appendChild(th); });
+  add(table, add(thead, hr));
+
+  function row(t, kind) {
+    var tr = el("tr", "t"), L = t.local, folder = folderOf(t);
+    var k = add(el("td", "key"), el("span", "k", t.key), t.project ? el("span", "proj", t.project) : null, t.jira_status ? el("span", "status", t.jira_status) : null);
+    var w = add(el("td", "what"), el("p", "title", t.title || t.key));
+    if (L && L.summary) add(w, el("p", "sum", L.summary));
+    if (!L) add(w, el("p", "sum", "Not picked up locally yet" + (t.jira_updated ? ", updated in Jira on " + day(t.jira_updated) : "") + "."));
+    if (L && L.waiting_on_you && kind === "waiting") add(w, el("p", "ask", L.waiting_on_you));
+    var wh = el("td", "where");
+    if (L) {
+      add(wh, el("span", "next", L.stage + (L.next_step && kind !== "done" ? ". Next: " + L.next_step : "")));
+      if (L.last_log && L.last_log.text) add(wh, el("span", "last", day(L.last_log.date) + ": " + L.last_log.text));
+      if (L.decisions && L.decisions.length) add(wh, el("span", "trail", L.decisions.map(function (d) { return d.id + " " + d.outcome; }).join(", ")));
+    }
+    var a = el("td", "act");
+    if (kind === "todo") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + ". Ask me which project folder it goes in, or whether it's a new project."; add(a, btn("Start", agentLink(sp, data.workspace), null, sp)); }
+    else if (kind !== "done") { var c = "Use the ds-orchestrate skill: continue " + t.key + "."; add(a, btn("Continue", agentLink(c, folder), null, c)); }
+    if (t.jira_url) add(a, btn("Open in Jira", t.jira_url, "text"));
+    tr.style.setProperty("--g", groupColour[kind] || "transparent");
+    return add(tr, k, w, wh, a);
+  }
+  var groupColour = { waiting: "var(--color-accent)" };
+  function group(title, list, kind, emptyText) {
+    var tb = el("tbody"), gr = el("tr"), th = el("th"); th.scope = "rowgroup"; th.colSpan = 4;
+    var gh = add(el("div", "grouphead"), el("span", "swatch"), el("h2", null, title), el("span", "count", String(list.length)));
+    gh.style.setProperty("--g", groupColour[kind]); add(th, gh);
+    add(tb, add(gr, th));
+    if (!list.length) { var er = el("tr", "empty"), td = el("td"); td.colSpan = 4; add(td, el("p", "none", emptyText)); add(tb, add(er, td)); }
+    list.forEach(function (t) { tb.appendChild(row(t, kind)); });
+    return tb;
+  }
+  add(table, group("Waiting on you", waiting, "waiting", "Nothing is waiting on you."),
+    group("In progress", active, "active", "Nothing in progress locally."),
+    group("To do, not picked up", todo, "todo", sprint ? "Every sprint ticket has been picked up." : "No open tickets without a local folder."));
+  add(main, add(el("div", "ledger"), table));
+
+  function fold(title, list, kind, extra) {
+    var d = el("details"), s = el("summary");
+    add(s, document.createTextNode(title), el("span", "count", String(list.length)));
+    add(d, s);
+    if (list.length) { var t = el("table"), tb = el("tbody"); list.forEach(function (x) { tb.appendChild(row(x, kind)); }); add(d, add(el("div", "ledger"), add(t, tb))); }
+    else add(d, el("p", "none", "None."));
+    if (extra) add(d, extra);
+    return d;
+  }
+  if (sprint) add(main, fold("Assigned to you, outside this sprint", outside, "outside"));
+  var review = null;
+  if (sprint) { var rp = "Use the ds-orchestrate skill: write the sprint review for " + sprint.name + "."; review = add(el("div", "detail-actions"), btn("Write the sprint review", agentLink(rp, data.workspace), null, rp)); }
+  add(main, fold(sprint ? "Done this sprint" : "Done recently", doneHere, "done", review));
+  add(cols, main);
+
+  /* Stand-up, in Dutch */
+  var su = data.standup, card = el("aside", "standup"); card.setAttribute("aria-labelledby", "su-title"); card.lang = "nl";
+  var hd = el("header"), ht = el("div"), h2 = el("h2", null, "Stand-up"); h2.id = "su-title"; add(ht, h2);
+  if (su && su.date) add(ht, el("p", "when", "Voor " + dag(su.date, { weekday: "long", day: "numeric", month: "long" }) + (su.since ? ", sinds " + dag(su.since, { weekday: "long" }) : "")));
+  add(hd, ht);
+  if (su) {
+    var copy = el("button", "btn", "Kopieer"); copy.type = "button";
+    copy.addEventListener("click", function () {
+      var txt = [["Gisteren", su.yesterday], ["Vandaag", su.today], ["Blokkades", su.blocked]].map(function (p) {
+        var arr = p[1] || []; return p[0] + ":\n" + (arr.length ? arr.map(function (x) { return "- " + x; }).join("\n") : "- geen");
+      }).join("\n\n");
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
+        function () { copy.textContent = "Gekopieerd"; setTimeout(function () { copy.textContent = "Kopieer"; }, 1600); },
+        function () { copy.textContent = "Kopiëren lukt niet"; });
+    });
+    add(hd, copy);
+  }
+  add(card, hd);
+  if (!su) add(card, el("p", "empty-line", "Nog geen stand-up. Die wordt gemaakt bij de volgende refresh."));
+  else {
+    var dl = el("dl");
+    [["Gisteren", su.yesterday], ["Vandaag", su.today], ["Blokkades", su.blocked]].forEach(function (p) {
+      add(dl, el("dt", null, p[0]));
+      var dd = el("dd");
+      if (p[1] && p[1].length) { var ul = el("ul"); p[1].forEach(function (x) { ul.appendChild(el("li", null, x)); }); add(dd, ul); }
+      else add(dd, el("p", "empty-line", "Geen."));
+      add(dl, dd);
+    });
+    add(card, dl);
+  }
+  add(cols, card);
+  add(app, cols);
+})();
+</script>
+</body>
+</html>

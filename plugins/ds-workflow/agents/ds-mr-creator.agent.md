@@ -24,6 +24,12 @@ update Jira: GitLab links the MR to the ticket through the key.
 **bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
 skill's `references/` file only when the skill says so.
 
+**When the orchestrator starts you as a subagent** (**ds-orchestrate**): the user isn't in this
+conversation. Don't ask questions or wait for approval: do the step the prompt names, write the
+files, add the log entry, and end with a short report (what you did, the outcome, what's next,
+and any questions or blockers). Never mark a gate as passed yourself (`understanding: confirmed`,
+`status: approved`, a checkpoint's OK). Skip the "continue in a new chat" handover.
+
 **Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
 
 **Workspace and data rules (always):** you work in one project folder of the ds-workspace

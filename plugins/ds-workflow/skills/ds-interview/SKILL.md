@@ -18,6 +18,10 @@ a generic plan. Take the rounds it takes.
   the ticket's `log.md`, an existing brief, earlier plans and reviews, the
   README, and the code of related notebooks (code-only, **ds-data-rules**). Don't ask what's
   already answered. Turn it into a question to confirm instead.
+- **Earlier work** (`existing_branch: true` in `ticket.md`): read the notebooks and code on the
+  branch (code only) and the first log entry. Add a theme right after the business context:
+  **what's already done**, step by step, and what of it still holds. Record it in the brief under
+  *Already done*, so the plan covers only what's left.
 - Start or update the brief with what you already know, marked as *to confirm*.
 - **Prepare the series of questions** from the coverage checklist below: list every item that's
   still open, group them into themes, and put the themes in this order:

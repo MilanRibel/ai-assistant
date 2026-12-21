@@ -37,8 +37,16 @@ ds-workspace/
       <repo>-mr-<id>/        brief and comments for reviewing a colleague's MR
 ```
 
-**Which project:** the one whose folder the user opened in VS Code, or the folder the ticket is
-in. If that's unclear (the whole workspace is open), ask, with the project folders as options.
+**Which project:** Jira keys don't tell which project a ticket belongs to; only the user knows.
+- **An existing ticket** belongs to the project whose `tickets/` holds `<KEY>/`; look in every
+  project folder of the workspace.
+- **A new ticket:** always ask which project folder it goes in. Options: every project folder in
+  the workspace (the folder open in VS Code, if it's a project, as the recommended one) and
+  **A new project**. For a new project, ask its folder name and do the *add a project* steps of
+  **ds-project-setup** first, then continue the start here.
+A ticket always lives in `<workspace>/<project>/tickets/<KEY>/`; only the project is asked.
+`<KEY>-<slug>` in every skill stands for the ticket's branch and worktree folder as `ticket.md`
+records them; a ticket started on an existing branch keeps that branch's name.
 All paths in the other skills are relative to the **project folder** (`tickets/<KEY>/...`,
 `repos/`, `wt/`). Notebook commands run from the worktree root `wt/<KEY>-<slug>/`, so from there
 the ticket folder is `../../tickets/<KEY>/`.
