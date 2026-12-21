@@ -76,7 +76,6 @@ Use the ds-orchestrate skill: continue NEW-1462
 Use the ds-orchestrate skill: close NEW-1462
 Use the ds-orchestrate skill: check MR 45 in churn-models
 Use the ds-orchestrate skill: refresh the dashboard
-Use the ds-orchestrate skill: write the sprint review for Sprint 51
 ```
 
 Open the **project folder** in the Agents window (the dashboard's buttons do that for you). The
@@ -113,8 +112,7 @@ built around the current sprint: the sprint goal, *day 3 of 10* and how many of 
 are done, the sprint's working days as a timetable, your sprint tickets grouped as *waiting on you*,
 *in progress* and *to do* with where you stopped, one button that picks up what's waiting on you,
 and a **stand-up in Dutch** (gisteren, vandaag, blokkades) from your work logs, with a copy button.
-Tickets outside the sprint and those done this sprint are folded away; **write the sprint review**
-puts a summary per ticket in `sprints/`. Buttons open the Agents window in the right project folder
+Tickets outside the sprint and those done this sprint are folded away. Buttons open the Agents window in the right project folder
 with the prompt typed in; you press send. Local status updates after every gate; Jira and the
 stand-up when you refresh. Designed with Hallmark (theme Console, app-screen rules, desktop-first).
 

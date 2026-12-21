@@ -1,6 +1,6 @@
 ---
 name: ds-orchestrate
-description: "Run a ds-workflow ticket from start to finish as the orchestrator: work out where the ticket stands, talk with the user at the gates (interview, understanding, plan, checkpoints, MR or deck), and hand the work to the ds- agents as subagents (planner, implementer, reviewer), with up to two automatic review-and-fix rounds. Also refreshes the workspace dashboard. Use when the user says 'use the ds-orchestrate skill', 'start <KEY>', 'continue <KEY>', 'close <KEY>', 'check MR <id>', 'refresh the dashboard' or 'write the sprint review'."
+description: "Run a ds-workflow ticket from start to finish as the orchestrator: work out where the ticket stands, talk with the user at the gates (interview, understanding, plan, checkpoints, MR or deck), and hand the work to the ds- agents as subagents (planner, implementer, reviewer), with up to two automatic review-and-fix rounds. Also refreshes the workspace dashboard. Use when the user says 'use the ds-orchestrate skill', 'start <KEY>', 'continue <KEY>', 'close <KEY>', 'check MR <id>' or 'refresh the dashboard'."
 ---
 
 # Orchestrate a ticket
@@ -29,7 +29,7 @@ the user's behalf, and never let a subagent do so.
 **Where this chat runs.** All work on a ticket happens in a chat opened in its **project folder**
 (the folder with `project.md`); paths in every skill are relative to it. A chat opened in the
 **workspace root** (the folder with the project folders and `dashboard.html`) only starts tickets,
-refreshes the dashboard and writes the sprint review. If the user asks to continue a ticket there,
+and refreshes the dashboard. If the user asks to continue a ticket there,
 find its project (the folder whose `tickets/` holds `<KEY>/`) and point them to the Continue button
 on the dashboard, or to open that project folder in the Agents window and say "continue <KEY>".
 
@@ -118,5 +118,4 @@ dashboard or update a ticket's line.
 
 - **"Refresh the dashboard"** (the Refresh button or the user's request): a full refresh with Jira,
   including the active sprint and the Dutch stand-up.
-- **"Write the sprint review for <sprint>"**: the sprint review file (`references/dashboard.md`).
 - **After every gate:** update only this ticket's entry and `generated_at`, from the local files.
