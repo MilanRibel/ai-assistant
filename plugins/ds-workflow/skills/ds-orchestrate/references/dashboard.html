@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ds-dashboard v5 -->
+<!-- ds-dashboard v6 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -313,7 +313,7 @@ footer p { max-width: 72ch; }
       if (L.decisions && L.decisions.length) add(wh, el("span", "trail", L.decisions.map(function (d) { return d.id + " " + d.outcome; }).join(", ")));
     }
     var a = el("td", "act");
-    if (kind === "todo") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + "." + (t.project ? "" : " Ask me which project it belongs to."); add(a, btn("Start", agentLink(sp, folder), null, sp)); }
+    if (kind === "todo") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + ". Ask me which project folder it goes in, or whether it's a new project."; add(a, btn("Start", agentLink(sp, data.workspace), null, sp)); }
     else if (kind !== "done") { var c = "Use the ds-orchestrate skill: continue " + t.key + "."; add(a, btn("Continue", agentLink(c, folder), null, c)); }
     if (t.jira_url) add(a, btn("Open in Jira", t.jira_url, "text"));
     tr.style.setProperty("--g", groupColour[kind] || "transparent");

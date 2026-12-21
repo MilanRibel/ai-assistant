@@ -2,10 +2,11 @@
 
 ## Start a ticket
 
-1. **Key:** ask for the Jira key if it isn't given (e.g. `DS-123`). If `tickets/<KEY>/` already
-   exists, continue that ticket instead (below).
+1. **Key:** ask for the Jira key if it isn't given (e.g. `DS-123`). If `<KEY>/` already exists in
+   the `tickets/` of any project, continue that ticket instead.
 2. **Read the ticket** (key, title, status, link) via the Atlassian MCP server.
-3. **Project and repository:** settle the project folder (above). Ask whether the ticket changes a
+3. **Project and repository:** ask which project folder the ticket goes in, or a new project
+   (*Which project* in the skill). Ask whether the ticket changes a
    repository (notebooks, code, config). **If not** (an investigation, an inventory), skip steps 3–5:
    no branch or worktree; set `repo`, `branch` and `worktree` to `none` in `ticket.md`. If it does,
    ask which repository, with the repos in that project's `repos/` as options.

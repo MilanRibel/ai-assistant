@@ -28,7 +28,7 @@ window.DS_DASHBOARD = {
   "workspace": "C:\\dev\\ds-workspace",
   "jira_error": null,
   "projects": [
-    { "name": "b2b-analysis", "folder": "C:\\dev\\ds-workspace\\b2b-analysis", "jira_keys": ["NEW"] }
+    { "name": "b2b-analysis", "folder": "C:\\dev\\ds-workspace\\b2b-analysis" }
   ],
   "sprint": { "name": "Sprint 51", "goal": "Pick the delivery platform for the B2B pipeline.", "start": "2026-12-17", "end": "2026-12-31" },
   "standup": {
@@ -69,8 +69,8 @@ Field rules:
   if Jira has none. Sprints last two weeks and start on Thursday afternoon; use Jira's own dates.
 - `in_sprint`: whether the ticket is in that sprint.
 - `standup`: written **in Dutch**, short lines, each starting with the ticket key (below).
-- `project`: the project folder whose `project.md` lists the ticket's Jira project key, or whose
-  `tickets/` holds the ticket; `null` if none matches.
+- `project`: the project folder whose `tickets/` holds the ticket; `null` when it isn't picked up
+  yet (the user picks the project when starting it).
 - `local`: `null` when the ticket has no folder in any project (*not yet picked up*). Otherwise:
   - `type`: the plan's `type`, or `null` before there's a plan.
   - `stage`: one short phrase for where it stands: *Interview*, *Waiting for plan approval*,
@@ -88,7 +88,7 @@ Field rules:
 ## Full refresh ("refresh the dashboard")
 
 1. Install or update the page (above).
-2. **Projects:** each folder in the workspace root with a `project.md`; read its Jira key(s).
+2. **Projects:** each folder in the workspace root with a `project.md` (name and folder).
 3. **Jira (read-only):** with the Atlassian MCP server:
    - the user's tickets: `assignee = currentUser() AND (statusCategory != Done OR sprint in openSprints() OR updated >= -14d) ORDER BY updated DESC`;
      take key, title (summary), status, status category, updated date, link and the sprint field;

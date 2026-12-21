@@ -84,7 +84,7 @@ orchestrator reads where the ticket stands from its files and takes the next ste
 
 | Stage | Who | What happens |
 |---|---|---|
-| Start | orchestrator | Reads the title from Jira, creates `tickets/NEW-1500/` with its work log, and a worktree if the ticket changes a repo |
+| Start | orchestrator | Reads the title from Jira, asks which project folder it goes in (or a new project), creates `tickets/NEW-1500/` there with its work log, and a worktree if the ticket changes a repo |
 | Interview | orchestrator, with you | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each. It reads the project's `docs/` first. **Gate 1:** you confirm the summary |
 | Plan | planner (subagent) | Step-by-step spec: decision tree, data, helpers, asserts, figures, checkpoints, every branch. It picks the analysis, training or task planner. **Gate 2:** you review and approve it in Plannotator |
 | Build | implementer (subagent) | Builds up to the next checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"*. **Gate 3:** your OK at every checkpoint |
@@ -126,7 +126,7 @@ Plan status: `draft` → `approved` → `in-progress` → `implemented` → (`ch
 ```
 C:\dev\ds-workspace\
   churn\                     one folder per business project
-    project.md               what it is, language, house style, Jira key, identifiers, min group size, deck template
+    project.md               what it is, language, house style, identifiers, min group size, deck template
     docs\                    data-sources.md, definitions.md: grows with every ticket
     repos\<repo>\            clones
     wt\DS-123-<slug>\        worktree on branch DS-123-<slug>
