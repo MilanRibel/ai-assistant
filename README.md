@@ -80,11 +80,15 @@ and fixes run automatically for up to two rounds; after that it shows you what's
 (A skill instead of a custom agent, because the Agents window currently drops a selected custom
 agent after the first message.)
 
-**Dashboard:** open `C:\dev\ds-workspace\dashboard.html` in your browser (bookmark it). It shows
-your Jira tickets with the local status: *waiting on you*, *in progress*, *not yet picked up*, and
-the done ones folded away. **Continue**, **Start** and **Refresh** open the Agents window in the
-right project folder with the prompt typed in; you press send. Local status updates after every
-gate; Jira only when you refresh. The first refresh creates the page.
+**Dashboard:** open `C:\dev\ds-workspace\dashboard.html` in your browser (bookmark it). It's built
+around the current sprint: the sprint goal, *day 3 of 10* and how many of your sprint tickets are
+done; your sprint tickets grouped as *waiting on you*, *in progress* and *to do*, each with where you
+stopped; one button that picks up what's waiting on you; and a **stand-up in Dutch** (gisteren,
+vandaag, blokkades) from your work logs, with a copy button. Tickets outside the sprint and those
+done this sprint are folded away; **Write the sprint review** puts a summary per ticket in
+`sprints/`. Buttons open the Agents window in the right project folder with the prompt typed in;
+you press send. Local status updates after every gate; Jira and the stand-up when you refresh.
+Designed with Hallmark (theme Coral, app-screen rules; linted clean)
 
 
 | Step | Agent | What happens |

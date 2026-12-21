@@ -26,9 +26,17 @@ window.DS_DASHBOARD = {
   "generated_at": "2026-12-21T17:40",
   "jira_refreshed_at": "2026-12-21T17:40",
   "workspace": "C:\\dev\\ds-workspace",
+  "jira_error": null,
   "projects": [
     { "name": "b2b-analysis", "folder": "C:\\dev\\ds-workspace\\b2b-analysis", "jira_keys": ["NEW"] }
   ],
+  "sprint": { "name": "Sprint 51", "goal": "Pick the delivery platform for the B2B pipeline.", "start": "2026-12-17", "end": "2026-12-31" },
+  "standup": {
+    "date": "2026-12-21", "since": "2026-12-18",
+    "yesterday": ["NEW-1462: checkpoint D2 berekend; wacht op bevestiging."],
+    "today": ["NEW-1462: D2 bevestigen en verder met stap 6–7 tot D3."],
+    "blocked": []
+  },
   "tickets": [
     {
       "key": "NEW-1462",
@@ -38,6 +46,7 @@ window.DS_DASHBOARD = {
       "jira_url": "https://<site>.atlassian.net/browse/NEW-1462",
       "jira_updated": "2026-12-18",
       "project": "b2b-analysis",
+      "in_sprint": true,
       "local": {
         "type": "analysis",
         "stage": "Building: checkpoint D2",
@@ -55,6 +64,11 @@ window.DS_DASHBOARD = {
 Field rules:
 - Times as local `YYYY-MM-DDTHH:MM` (`Get-Date -Format "yyyy-MM-ddTHH:mm"` or `date +%FT%H:%M`); dates as `YYYY-MM-DD`.
 - `jira_category`: `todo`, `in_progress` or `done`, from the Jira status category.
+- `jira_error`: `null`, or a few words on why Jira couldn't be read at the last refresh.
+- `sprint`: the active sprint that holds your tickets (name, goal, start and end dates), or `null`
+  if Jira has none. Sprints last two weeks and start on Thursday afternoon; use Jira's own dates.
+- `in_sprint`: whether the ticket is in that sprint.
+- `standup`: written **in Dutch**, short lines, each starting with the ticket key (below).
 - `project`: the project folder whose `project.md` lists the ticket's Jira project key, or whose
   `tickets/` holds the ticket; `null` if none matches.
 - `local`: `null` when the ticket has no folder in any project (*not yet picked up*). Otherwise:
@@ -75,14 +89,32 @@ Field rules:
 
 1. Install or update the page (above).
 2. **Projects:** each folder in the workspace root with a `project.md`; read its Jira key(s).
-3. **Jira (read-only):** with the Atlassian MCP server, search for the user's tickets:
-   `assignee = currentUser() AND (statusCategory != Done OR updated >= -30d) ORDER BY updated DESC`.
-   Take key, title (summary), status, status category, updated date and link. If the server isn't
-   available, keep the Jira fields from the existing data file and leave `jira_refreshed_at` unchanged.
+3. **Jira (read-only):** with the Atlassian MCP server:
+   - the user's tickets: `assignee = currentUser() AND (statusCategory != Done OR sprint in openSprints() OR updated >= -14d) ORDER BY updated DESC`;
+     take key, title (summary), status, status category, updated date, link and the sprint field;
+   - the active sprint: from the sprint field of those tickets (the one in state *active*): its name,
+     goal, start and end date. `in_sprint` is true for tickets in that sprint.
+   If the server isn't available, keep the Jira fields from the existing data file, leave
+   `jira_refreshed_at` unchanged and set `jira_error`.
 4. **Local:** for every ticket folder in every project's `tickets/`, fill `local` from `ticket.md`,
    `brief.md`, `plan.md` (status, type, *Progress* table) and the newest `log.md` entry.
-5. Write the data file and tell the user in one line what changed (e.g. "2 new Jira tickets, NEW-1462
+5. **Stand-up (in Dutch):** `since` is the previous working day (on Monday: Friday).
+   - `yesterday`: what happened per ticket from `since` until today, from the log entries (one line per
+     ticket, the essence: a checkpoint result, a confirmed plan, an MR, a closed ticket).
+   - `today`: the next step of each sprint ticket that's waiting on you or in progress, waiting first.
+   - `blocked`: what's waiting on someone else, or a log entry that says the work is stuck; not the
+     gates waiting on the user themselves.
+   Keep each line short enough to read out loud. No data values or numbers from the data.
+6. Write the data file and tell the user in one line what changed (e.g. "2 new Jira tickets, NEW-1462
    waiting on you").
+
+## Sprint review ("write the sprint review for <sprint>")
+
+Write `sprints/<sprint name>.md` in the workspace root, in Dutch: per ticket of the sprint its goal
+(from the brief), what was done and decided (from the log and the plan's *Progress* table), the
+outcome (MR, deck, findings) and what carries over to the next sprint. Then a short list of what
+went well and what didn't, from the log (repeated review rounds, blocked days). Only what the files
+say; no data values. Tell the user where the file is.
 
 ## Update after a gate
 

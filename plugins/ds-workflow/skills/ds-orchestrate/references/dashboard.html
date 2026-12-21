@@ -1,137 +1,175 @@
 <!DOCTYPE html>
-<!-- ds-dashboard v1 -->
+<!-- ds-dashboard v2 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets · ds-workspace</title>
+<title>Sprint dashboard, ds-workspace</title>
+<meta name="description" content="Your Jira tickets for this sprint with where you stopped locally, a stand-up summary, and buttons to resume work in VS Code.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: oklch(98.2% 0.006 85);
-    --sheet: oklch(99.4% 0.003 85);
-    --ink: oklch(22% 0.012 60);
-    --muted: oklch(47% 0.012 60);
-    --faint: oklch(62% 0.01 60);
-    --rule: oklch(88.5% 0.008 70);
-    --accent: oklch(58% 0.155 42);
-    --accent-wash: oklch(96% 0.025 50);
-    --ok: oklch(55% 0.09 160);
-    --serif: "Iowan Old Style", "Sitka Text", Charter, "Bitstream Charter", Cambria, Georgia, serif;
-    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --mono: "Cascadia Mono", "SF Mono", ui-monospace, Consolas, monospace;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: oklch(19% 0.008 70);
-      --sheet: oklch(21.5% 0.008 70);
-      --ink: oklch(92% 0.008 80);
-      --muted: oklch(72% 0.01 75);
-      --faint: oklch(58% 0.01 75);
-      --rule: oklch(32% 0.008 70);
-      --accent: oklch(74% 0.14 52);
-      --accent-wash: oklch(26% 0.03 50);
-      --ok: oklch(72% 0.09 160);
-    }
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--paper); }
-  body {
-    margin: 0 auto; max-width: 74rem; padding: 3.5rem 2.5rem 5rem;
-    color: var(--ink); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (deal 1/3, seed personal-sprint-dashboard-data-cba6·0cf1fd55·2026-12-21·r0)
+ * nav: top bar, wordmark left, freshness and refresh right · signature: the sprint ledger, every ticket with where you stopped and the button that picks it up · states: empty, error (Jira unavailable), no active sprint, full
+ * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, four ticket groups compete; the group waiting on you leads and carries the page's only filled button */
+/* answered: F4, the cotton .btn is the theme's letterpress card (a secondary), not a second filled primary; the ink .btn.primary appears once */
+/* answered: coral marks the waiting-on-you state rather than a settled one; on this screen that is the one state that asks something of you */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1200px; --gutter: 48px;
+  --color-paper: oklch(97% 0.006 55); --color-paper-2: oklch(94.5% 0.007 55); --color-paper-3: oklch(91.5% 0.009 55);
+  --color-ink: oklch(21% 0.012 38); --color-ink-2: oklch(29% 0.013 40); --color-muted: oklch(47% 0.013 45);
+  --color-rule: oklch(87% 0.009 55); --color-rule-2: oklch(81% 0.011 55);
+  --color-accent: oklch(74% 0.125 30); --color-accent-ink: oklch(21% 0.012 38); --color-accent-2: oklch(54% 0.165 29); --color-focus: oklch(54% 0.17 30);
+  --color-cotton: oklch(98.8% 0.0045 80); --color-print: oklch(23% 0.012 38);
+  --color-board: oklch(22% 0.011 40); --color-board-type: oklch(96.5% 0.006 70);
+  --shade: 32% 0.03 50; --lit: 100% 0.005 80;
+  --font-display: "General Sans", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Geist Mono", "Cascadia Mono", ui-monospace, monospace;
+  --radius-card: 8px; --radius-stock: 8px; --rule-hair: 1px;
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 6px 5px 10px -6px oklch(var(--shade) / 0.3); --cast-stock-lift: 12px 10px 18px -8px oklch(var(--shade) / 0.3);
+  --tracking-display: -0.02em; --display-weight: 600;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklab, var(--color-accent) 22%, transparent); color: var(--color-accent-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+a:hover { text-decoration-color: var(--color-accent-2); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--tracking-display); line-height: 1.15; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); } h2 { font-size: var(--text-section); } h3 { font-size: var(--text-title); font-weight: 500; letter-spacing: 0; line-height: 1.35; }
+p { margin: 0; text-wrap: pretty; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; }
 
-  /* Masthead */
-  .mast { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: end;
-          padding-bottom: 1.75rem; border-bottom: 1px solid var(--ink); }
-  .eyebrow { margin: 0 0 .6rem; font: 500 12px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
-  h1 { margin: 0; font: 400 clamp(2.1rem, 4vw, 2.9rem)/1.05 var(--serif); letter-spacing: -.012em; }
-  .tally { margin: .9rem 0 0; color: var(--muted); }
-  .tally b { color: var(--ink); font-weight: 600; }
-  .tally .hot b { color: var(--accent); }
-  .fresh { margin: 0; text-align: right; font-size: 13px; color: var(--muted); }
-  .fresh span { display: block; }
-  .fresh .stale { color: var(--accent); }
+/* Shell */
+.bar { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 60px; }
+.wordmark { font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.fresh { display: flex; align-items: center; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.fresh .stale { color: var(--color-accent-2); }
+.fresh span { white-space: nowrap; }
 
-  /* Buttons */
-  .btn { display: inline-block; padding: .42rem .8rem; border: 1px solid var(--ink); border-radius: 2px;
-         font: 500 13px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer;
-         background: var(--ink); color: var(--paper); }
-  .btn:hover { background: transparent; color: var(--ink); }
-  .btn.quiet { background: transparent; color: var(--ink); border-color: var(--rule); }
-  .btn.quiet:hover { border-color: var(--ink); }
-  .btn:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .mast .btn { margin-top: .9rem; }
+/* Controls: letterpress cards; one ink primary on the page */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-stock);
+       font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; position: relative;
+       background: var(--color-cotton); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-stock);
+       transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.btn::after { content: ""; position: absolute; inset: -4px; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+.btn:active { transform: translateY(1px); box-shadow: var(--edge-stock); }
+.btn.primary { min-height: 40px; padding: 0 var(--space-lg); background: var(--color-board); color: var(--color-board-type); box-shadow: var(--cast-stock); }
+.btn.text { background: none; box-shadow: none; padding: 0 var(--space-2xs); text-decoration: underline; text-decoration-color: var(--color-rule-2); }
+.btn.text:hover { transform: none; text-decoration-color: var(--color-accent-2); }
 
-  /* Sections */
-  section, details { margin-top: 3rem; }
-  .head { display: flex; align-items: baseline; gap: .75rem; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); }
-  h2, summary { margin: 0; font: 600 12px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .09em; }
-  .count { font: 500 12px var(--mono); color: var(--faint); }
-  .lede { margin: .5rem 0 0; color: var(--muted); font-size: 13px; }
-  summary { cursor: pointer; list-style: none; padding-bottom: .55rem; border-bottom: 1px solid var(--rule); }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "+"; display: inline-block; width: 1.1em; font: 500 13px var(--mono); color: var(--faint); }
-  details[open] summary::before { content: "−"; }
+/* Sprint head */
+.sprint { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg) var(--space-xl); align-items: end; padding-block: var(--space-xl) var(--space-lg); }
+.sprint .goal { margin-top: var(--space-xs); color: var(--color-muted); max-width: 70ch; }
+.meter { margin: var(--space-md) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); }
+.meter dt { color: var(--color-muted); } .meter div { display: flex; gap: var(--space-xs); } .meter dd { margin: 0; }
+.track { margin-top: var(--space-sm); height: 4px; max-width: 420px; background: var(--color-paper-3); border-radius: 2px; overflow: hidden; }
+.track span { display: block; height: 100%; background: var(--color-ink-2); transform-origin: left; }
+.resume { text-align: right; }
+.resume p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 
-  /* Ledger rows */
-  ol { list-style: none; margin: 0; padding: 0; }
-  .row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: .25rem 2rem;
-         padding: 1.25rem 0 1.3rem; border-bottom: 1px solid var(--rule); }
-  .row.waiting { box-shadow: inset 3px 0 0 var(--accent); padding-left: 1rem; margin-left: -1rem;
-                 background: var(--accent-wash); }
-  .id { display: flex; flex-direction: column; gap: .25rem; padding-top: .2rem; }
-  .key { font: 600 13px/1.2 var(--mono); letter-spacing: .01em; }
-  .proj { font-size: 12px; color: var(--muted); }
-  .jira { font-size: 12px; color: var(--faint); }
-  .jira i { display: inline-block; width: .5rem; height: .5rem; margin-right: .35rem; border-radius: 50%;
-            border: 1px solid var(--faint); vertical-align: 1px; }
-  .jira[data-cat="in_progress"] i { background: var(--faint); }
-  .jira[data-cat="done"] i { background: var(--ok); border-color: var(--ok); }
-  h3 { margin: 0; font: 400 1.22rem/1.3 var(--serif); }
-  .summary { margin: .3rem 0 0; color: var(--muted); max-width: 62ch; }
-  .ask { margin: .65rem 0 0; font-weight: 600; color: var(--accent); }
-  .ask::before { content: "Waiting on you — "; font-weight: 500; }
-  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem 1rem; margin: .75rem 0 0; font-size: 13px; }
-  .facts dt { color: var(--faint); }
-  .facts dd { margin: 0; }
-  .facts .date { font: 12px var(--mono); color: var(--muted); margin-right: .45rem; }
-  .trail { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .35rem; }
-  .trail span { font: 500 11.5px/1 var(--mono); padding: .3rem .45rem; border: 1px solid var(--rule); border-radius: 2px; color: var(--muted); }
-  .actions { display: flex; flex-direction: column; align-items: flex-end; gap: .45rem; padding-top: .1rem; }
-  .none { padding: 1.1rem 0; color: var(--faint); border-bottom: 1px solid var(--rule); }
+/* Layout */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-xl); align-items: start; padding-bottom: var(--space-2xl); }
 
-  footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--faint); max-width: 70ch; }
-  footer code { font: 12px var(--mono); }
-  .empty { margin-top: 3rem; padding: 2rem 0; border-top: 1px solid var(--rule); max-width: 60ch; }
-  .empty h2 { margin-bottom: .6rem; }
+/* The ledger */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; padding-bottom: var(--space-sm); }
+thead th { text-align: left; font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); padding: 0 var(--space-sm) var(--space-xs) 0; white-space: nowrap; border-bottom: var(--rule-hair) solid var(--color-ink); }
+tbody th[scope="rowgroup"] { text-align: left; padding: var(--space-lg) 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+tbody th[scope="rowgroup"] .fig { font-weight: 400; color: var(--color-muted); margin-left: var(--space-xs); }
+tbody tr.t td { padding: var(--space-md) var(--space-sm) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+td.key { width: 10rem; min-width: 10rem; }
+td.key .fig { font-weight: 500; font-size: var(--text-sm); }
+td.key .proj { display: block; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
+.status { display: inline-block; margin-top: var(--space-xs); padding: 1px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
+td.what .sum { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); max-width: 62ch; }
+td.what .ask { margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-accent-2); }
+td.where { width: 15rem; font-size: var(--text-sm); }
+td.where .last { display: block; margin-top: var(--space-2xs); color: var(--color-muted); }
+td.where .trail { display: block; margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+td.act { width: 1%; white-space: nowrap; text-align: right; padding-right: 0 !important; }
+td.act .btn.text { display: flex; justify-content: flex-end; margin-top: var(--space-2xs); min-height: 32px; font-size: var(--text-xs); color: var(--color-muted); }
+.none { padding: var(--space-md) 0; color: var(--color-muted); font-size: var(--text-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
 
-  @media (max-width: 760px) {
-    body { padding: 2rem 1.25rem 4rem; }
-    .mast { grid-template-columns: 1fr; }
-    .fresh { text-align: left; }
-    .row { grid-template-columns: 1fr; gap: .5rem; }
-    .id { flex-direction: row; flex-wrap: wrap; gap: .25rem .9rem; }
-    .actions { flex-direction: row; align-items: center; }
-  }
+details { margin-top: var(--space-xl); }
+summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: var(--space-xs); padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: 1em; font-family: var(--font-outlier); font-weight: 400; color: var(--color-muted); }
+details[open] > summary::before { content: "\2212"; }
+summary .fig { font-weight: 400; color: var(--color-muted); }
+.detail-actions { padding-top: var(--space-md); }
+
+/* Stand-up sheet */
+.standup { background: var(--color-cotton); color: var(--color-print); border-radius: var(--radius-card); box-shadow: var(--edge-stock), var(--cast-stock); padding: var(--space-lg); position: sticky; top: var(--space-lg); }
+.standup header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.standup .when { font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
+.standup dl { margin: var(--space-md) 0 0; }
+.standup dt { font-size: var(--text-sm); font-weight: 600; margin-top: var(--space-md); }
+.standup dt:first-child { margin-top: 0; }
+.standup dd { margin: var(--space-2xs) 0 0; }
+.standup ul { margin: 0; padding-left: 1.1em; font-size: var(--text-sm); }
+.standup li + li { margin-top: var(--space-2xs); }
+.standup .empty-line { font-size: var(--text-sm); color: var(--color-muted); }
+
+footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md) var(--space-xl); font-size: var(--text-xs); color: var(--color-muted); }
+footer p { max-width: 72ch; }
+footer code { font-family: var(--font-outlier); }
+.notice { margin-top: var(--space-xl); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); max-width: 60ch; }
+.notice h2 { margin-bottom: var(--space-xs); }
+.notice .btn { margin-top: var(--space-md); }
+.warn { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-error); }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .standup { position: static; order: -1; }
+  .sprint { grid-template-columns: minmax(0, 1fr); }
+  .resume { text-align: left; }
+  thead { display: none; }
+  tbody tr.t { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-md); padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  tbody tr.t td { display: block; padding: 0; border: 0; width: auto; }
+  td.key { grid-column: 1; } td.act { grid-column: 2; grid-row: 1; }
+  td.what, td.where { grid-column: 1 / -1; }
+  .bar .container { flex-wrap: wrap; padding-block: var(--space-xs); }
+  .fresh { font-size: var(--text-xs); gap: var(--space-sm); flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 <script src="dashboard-data.js"></script>
 </head>
 <body>
-<div id="app"></div>
+<header class="bar"><div class="container">
+  <span class="wordmark">ds-workspace</span>
+  <div class="fresh" id="fresh"></div>
+</div></header>
+<main class="container" id="app">
+  <noscript><div class="notice"><h2>This page needs JavaScript</h2><p>It reads dashboard-data.js and builds the overview in your browser. Nothing leaves your computer.</p></div></noscript>
+</main>
+<footer><div class="container"><p>Buttons open the VS Code Agents window in the right folder with a prompt for the <code>ds-orchestrate</code> skill typed in; you press send. Local status updates after every gate, Jira when you refresh. Data: <code>dashboard-data.js</code>, written by the orchestrator.</p></div></footer>
 <script>
 (function () {
   "use strict";
-  var data = window.DS_DASHBOARD;
-  var app = document.getElementById("app");
+  var data = window.DS_DASHBOARD, app = document.getElementById("app"), fresh = document.getElementById("fresh");
 
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
   function folderUri(path) {
     if (!path) return null;
     var p = String(path).replace(/\\/g, "/");
@@ -139,157 +177,184 @@
     return "file://" + p.split("/").map(encodeURIComponent).join("/").replace(/%3A/i, ":");
   }
   function agentLink(prompt, folder) {
-    var url = "vscode://agents/new?prompt=" + encodeURIComponent(prompt);
-    var uri = folderUri(folder);
-    if (uri) url += "&workspace=" + encodeURIComponent(uri);
-    return url;
+    var url = "vscode://agents/new?prompt=" + encodeURIComponent(prompt), uri = folderUri(folder);
+    return uri ? url + "&workspace=" + encodeURIComponent(uri) : url;
   }
-  function button(label, href, quiet, hint) {
-    var a = el("a", "btn" + (quiet ? " quiet" : ""), label);
-    a.href = href;
+  function btn(label, href, kind, hint) {
+    var a = el("a", "btn" + (kind ? " " + kind : ""), label); a.href = href;
     if (hint) a.title = hint;
     if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
     return a;
   }
-  function parse(s) { return s ? new Date(String(s).replace(" ", "T")) : null; }
+  function parse(s) { return s ? new Date(String(s).length === 10 ? s + "T12:00" : s) : null; }
+  function valid(d) { return d && !isNaN(d.getTime()); }
   function ago(s) {
-    var d = parse(s); if (!d || isNaN(d)) return "never";
+    var d = parse(s); if (!valid(d)) return "never";
     var m = Math.round((Date.now() - d.getTime()) / 60000);
-    if (m < 1) return "just now";
-    if (m < 60) return m + " min ago";
+    if (m < 1) return "just now"; if (m < 60) return m + " min ago";
     var h = Math.round(m / 60); if (h < 24) return h + " h ago";
     var days = Math.round(h / 24); return days === 1 ? "yesterday" : days + " days ago";
   }
-  function shortDate(s) {
-    var d = parse(s); if (!d || isNaN(d)) return s || "";
-    return d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  function day(s, opts) { var d = parse(s); return valid(d) ? d.toLocaleDateString("en-GB", opts || { day: "numeric", month: "short" }) : (s || ""); }
+  function dag(s, opts) { var d = parse(s); return valid(d) ? d.toLocaleDateString("nl-BE", opts) : (s || ""); }
+  function workdays(from, to) {   /* weekdays in [from, to) */
+    var n = 0, d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
+    var end = new Date(to.getFullYear(), to.getMonth(), to.getDate());
+    while (d < end) { var w = d.getDay(); if (w !== 0 && w !== 6) n++; d.setDate(d.getDate() + 1); }
+    return n;
   }
+  var REFRESH = "Use the ds-orchestrate skill: refresh the dashboard.";
 
-  var refreshPrompt = "Use the ds-orchestrate skill: refresh the dashboard.";
-
+  /* Empty state: no data file yet */
   if (!data || !Array.isArray(data.tickets)) {
-    var box = el("div", "empty");
-    box.appendChild(el("h2", null, "No dashboard data yet"));
-    box.appendChild(el("p", null, "The data file dashboard-data.js is missing or unreadable. Ask the orchestrator to build it:"));
-    box.appendChild(button("Refresh the dashboard", agentLink(refreshPrompt, null), false, refreshPrompt));
-    app.appendChild(box);
+    add(app, add(el("div", "notice"),
+      el("h2", null, "No dashboard data yet"),
+      el("p", null, "The orchestrator writes dashboard-data.js next to this page on its first refresh. Ask it to:"),
+      btn("Refresh the dashboard", agentLink(REFRESH, null), "primary", REFRESH)));
     return;
   }
 
-  var projects = {};
-  (data.projects || []).forEach(function (p) { projects[p.name] = p; });
+  /* Top bar: freshness and refresh */
+  var jiraOld = !data.jira_refreshed_at || Date.now() - parse(data.jira_refreshed_at) > 20 * 36e5;
+  add(fresh, el("span", jiraOld ? "stale" : null, "Jira checked " + ago(data.jira_refreshed_at)),
+    el("span", null, "Local status " + ago(data.generated_at)),
+    btn("Refresh", agentLink(REFRESH, data.workspace), null, REFRESH));
+
+  var projects = {}; (data.projects || []).forEach(function (p) { projects[p.name] = p; });
   function folderOf(t) { return t.project && projects[t.project] ? projects[t.project].folder : data.workspace; }
+  function isDone(t) { return t.jira_category === "done" || (t.local && /^(closed|done)/i.test(t.local.stage || "")); }
 
-  var waiting = [], active = [], open = [], done = [];
-  data.tickets.forEach(function (t) {
-    var local = t.local;
-    if (t.jira_category === "done" || (local && /^(closed|done)/i.test(local.stage || ""))) done.push(t);
-    else if (local && local.waiting_on_you) waiting.push(t);
-    else if (local) active.push(t);
-    else open.push(t);
-  });
+  var sprint = data.sprint || null;
+  var inSprint = data.tickets.filter(function (t) { return sprint ? t.in_sprint : !isDone(t); });
+  var waiting = inSprint.filter(function (t) { return !isDone(t) && t.local && t.local.waiting_on_you; });
+  var active = inSprint.filter(function (t) { return !isDone(t) && t.local && !t.local.waiting_on_you; });
+  var todo = inSprint.filter(function (t) { return !isDone(t) && !t.local; });
+  var doneHere = data.tickets.filter(function (t) { return isDone(t) && (sprint ? t.in_sprint : true); });
+  var outside = sprint ? data.tickets.filter(function (t) { return !t.in_sprint && !isDone(t); }) : [];
 
-  /* Masthead */
-  var mast = el("header", "mast");
-  var left = el("div");
-  left.appendChild(el("p", "eyebrow", "ds-workspace" + (data.workspace ? " · " + data.workspace : "")));
-  left.appendChild(el("h1", null, new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })));
-  var tally = el("p", "tally");
-  [[waiting.length, "waiting on you", "hot"], [active.length, "in progress"], [open.length, "not yet picked up"], [done.length, "done"]]
-    .forEach(function (part, i) {
-      if (i) tally.appendChild(document.createTextNode(" · "));
-      var s = el("span", part[2] || null); s.appendChild(el("b", null, String(part[0]))); s.appendChild(document.createTextNode(" " + part[1]));
-      tally.appendChild(s);
-    });
-  left.appendChild(tally);
-  mast.appendChild(left);
-  var right = el("div");
-  var fresh = el("p", "fresh");
-  var jiraAge = ago(data.jira_refreshed_at);
-  var jiraOld = !data.jira_refreshed_at || (Date.now() - parse(data.jira_refreshed_at)) > 36e5 * 20;
-  fresh.appendChild(el("span", jiraOld ? "stale" : null, "Jira checked " + jiraAge));
-  fresh.appendChild(el("span", null, "Local status " + ago(data.generated_at)));
-  right.appendChild(fresh);
-  var rb = button("Refresh", agentLink(refreshPrompt, data.workspace), false, refreshPrompt);
-  right.appendChild(rb); right.style.textAlign = "right";
-  mast.appendChild(right);
-  app.appendChild(mast);
+  /* Sprint head */
+  var head = el("section", "sprint"), left = el("div");
+  head.setAttribute("aria-labelledby", "sprint-title");
+  var h1 = el("h1", null, sprint ? sprint.name : "No active sprint"); h1.id = "sprint-title";
+  add(left, h1);
+  if (sprint && sprint.goal) add(left, el("p", "goal", sprint.goal));
+  if (!sprint) add(left, el("p", "goal", "Jira returned no open sprint with your tickets. Below are all your open tickets."));
+  if (sprint) {
+    var start = parse(sprint.start), end = parse(sprint.end), meter = el("dl", "meter");
+    var m = function (k, v, fig) { meter.appendChild(add(el("div"), el("dt", null, k), el("dd", fig ? "fig" : null, v))); };
+    var total = inSprint.length, fin = inSprint.filter(isDone).length;
+    if (valid(start) && valid(end)) {
+      var len = Math.max(1, workdays(start, end)), now = new Date();
+      var cur = Math.min(len, Math.max(1, workdays(start, now) + (now >= start ? 1 : 0)));
+      m("Day", cur + " of " + len, true);
+      m("Ends", day(sprint.end, { weekday: "short", day: "numeric", month: "short" }));
+    }
+    m("Done", fin + " of " + total, true);
+    add(left, meter);
+    var track = el("div", "track"), bar = el("span");
+    bar.style.transform = "scaleX(" + (total ? fin / total : 0) + ")";
+    track.setAttribute("role", "img"); track.setAttribute("aria-label", fin + " of " + total + " sprint tickets done");
+    add(left, add(track, bar));
+  }
+  if (data.jira_error) add(left, el("p", "warn", "Jira couldn't be reached at the last refresh (" + data.jira_error + "). Jira fields may be out of date."));
+  add(head, left);
 
-  /* Rows */
+  /* The one filled primary: pick up what is waiting, else the latest in progress */
+  var next = waiting[0] || active[0];
+  if (next) {
+    var r = el("div", "resume"), cp = "Use the ds-orchestrate skill: continue " + next.key + ".";
+    add(r, btn("Pick up " + next.key, agentLink(cp, folderOf(next)), "primary", cp));
+    add(r, el("p", null, next.local.waiting_on_you ? "Waiting on you" : "Last worked on " + day(next.local.last_log && next.local.last_log.date)));
+    add(head, r);
+  }
+  add(app, head);
+
+  /* Ledger */
+  var cols = el("div", "cols"), main = el("div");
+  var table = el("table"), cap = el("caption"); add(cap, el("h2", null, sprint ? "Your tickets in this sprint" : "Your open tickets")); add(table, cap);
+  var thead = el("thead"), hr = el("tr");
+  ["Ticket", "What", "Where you are", ""].forEach(function (h, i) { var th = el("th", null, h); th.scope = "col"; if (i === 3) add(th, el("span", "visually-hidden", "Actions")); hr.appendChild(th); });
+  add(table, add(thead, hr));
+
   function row(t, kind) {
-    var li = el("li", "row" + (kind === "waiting" ? " waiting" : ""));
-    var id = el("div", "id");
-    id.appendChild(el("span", "key", t.key));
-    if (t.project) id.appendChild(el("span", "proj", t.project));
-    if (t.jira_status) {
-      var j = el("span", "jira", t.jira_status); j.dataset.cat = t.jira_category || "todo";
-      j.insertBefore(el("i"), j.firstChild); id.appendChild(j);
-    }
-    li.appendChild(id);
-
-    var body = el("div");
-    body.appendChild(el("h3", null, t.title || t.key));
-    var L = t.local;
-    if (L && L.summary) body.appendChild(el("p", "summary", L.summary));
-    if (L && L.waiting_on_you && kind !== "done") body.appendChild(el("p", "ask", L.waiting_on_you));
+    var tr = el("tr", "t"), L = t.local, folder = folderOf(t);
+    var k = add(el("td", "key"), el("span", "fig", t.key), t.project ? el("span", "proj", t.project) : null, t.jira_status ? el("span", "status", t.jira_status) : null);
+    var w = add(el("td", "what"), el("h3", null, t.title || t.key));
+    if (L && L.summary) add(w, el("p", "sum", L.summary));
+    if (!L) add(w, el("p", "sum", "Not picked up locally yet" + (t.jira_updated ? ", updated in Jira on " + day(t.jira_updated) : "") + "."));
+    if (L && L.waiting_on_you && kind === "waiting") add(w, el("p", "ask", L.waiting_on_you));
+    var wh = el("td", "where");
     if (L) {
-      var dl = el("dl", "facts");
-      function fact(k, v) { if (!v) return; dl.appendChild(el("dt", null, k)); var dd = el("dd"); if (typeof v === "string") dd.textContent = v; else dd.appendChild(v); dl.appendChild(dd); }
-      fact("Stage", L.stage);
-      if (kind !== "done") fact("Next", L.next_step);
-      if (L.last_log && L.last_log.text) {
-        var last = el("span"); last.appendChild(el("span", "date", shortDate(L.last_log.date))); last.appendChild(document.createTextNode(L.last_log.text));
-        fact("Last", last);
-      }
-      if (dl.childNodes.length) body.appendChild(dl);
-      if (L.decisions && L.decisions.length) {
-        var trail = el("div", "trail");
-        L.decisions.forEach(function (d) { trail.appendChild(el("span", null, d.id + " " + d.outcome)); });
-        body.appendChild(trail);
-      }
-    } else if (kind === "open") {
-      body.appendChild(el("p", "summary", "Not yet picked up locally" + (t.jira_updated ? " · updated in Jira " + shortDate(t.jira_updated) : "") + "."));
+      add(wh, el("span", "next", L.stage + (L.next_step && kind !== "done" ? ". Next: " + L.next_step : "")));
+      if (L.last_log && L.last_log.text) add(wh, el("span", "last", day(L.last_log.date) + ": " + L.last_log.text));
+      if (L.decisions && L.decisions.length) add(wh, el("span", "trail fig", L.decisions.map(function (d) { return d.id + " " + d.outcome; }).join(", ")));
     }
-    li.appendChild(body);
-
-    var act = el("div", "actions"), folder = folderOf(t);
-    if (kind === "open") {
-      var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + "." + (t.project ? "" : " Ask me which project it belongs to.");
-      act.appendChild(button("Start", agentLink(sp, folder), false, sp));
-    } else if (kind !== "done") {
-      var cp = "Use the ds-orchestrate skill: continue " + t.key + ".";
-      act.appendChild(button("Continue", agentLink(cp, folder), false, cp));
-    }
-    if (t.jira_url) act.appendChild(button("Jira ↗", t.jira_url, true));
-    li.appendChild(act);
-    return li;
+    var a = el("td", "act");
+    if (kind === "todo") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + "." + (t.project ? "" : " Ask me which project it belongs to."); add(a, btn("Start", agentLink(sp, folder), null, sp)); }
+    else if (kind !== "done") { var c = "Use the ds-orchestrate skill: continue " + t.key + "."; add(a, btn("Continue", agentLink(c, folder), null, c)); }
+    if (t.jira_url) add(a, btn("Open in Jira", t.jira_url, "text"));
+    return add(tr, k, w, wh, a);
   }
-
-  function section(title, lede, list, kind, emptyText) {
-    var s = el("section"), h = el("div", "head");
-    h.appendChild(el("h2", null, title)); h.appendChild(el("span", "count", String(list.length)));
-    s.appendChild(h);
-    if (lede) s.appendChild(el("p", "lede", lede));
-    if (!list.length) { s.appendChild(el("p", "none", emptyText)); return s; }
-    var ol = el("ol"); list.forEach(function (t) { ol.appendChild(row(t, kind)); }); s.appendChild(ol);
-    return s;
+  function group(title, list, kind, emptyText) {
+    var tb = el("tbody"), gr = el("tr"), th = el("th"); th.scope = "rowgroup"; th.colSpan = 4;
+    add(th, document.createTextNode(title), el("span", "fig", String(list.length)));
+    add(tb, add(gr, th));
+    if (!list.length) { var er = el("tr"), td = el("td", "none", emptyText); td.colSpan = 4; add(tb, add(er, td)); }
+    list.forEach(function (t) { tb.appendChild(row(t, kind)); });
+    return tb;
   }
+  add(table, group("Waiting on you", waiting, "waiting", "Nothing is waiting on you."),
+    group("In progress", active, "active", "Nothing in progress locally."),
+    group("To do, not picked up", todo, "todo", sprint ? "Every sprint ticket has been picked up." : "No open tickets without a local folder."));
+  add(main, table);
 
-  app.appendChild(section("Waiting on you", null, waiting, "waiting", "Nothing waiting on you."));
-  app.appendChild(section("In progress", null, active, "active", "No tickets in progress locally."));
-  app.appendChild(section("Not yet picked up", "Assigned to you in Jira, without a local ticket folder.", open, "open", "Every assigned ticket has been picked up."));
+  function fold(title, list, kind, extra) {
+    var d = el("details"), s = el("summary");
+    add(s, document.createTextNode(title), el("span", "fig", String(list.length)));
+    add(d, s);
+    if (list.length) { var t = el("table"), tb = el("tbody"); list.forEach(function (x) { tb.appendChild(row(x, kind)); }); add(d, add(t, tb)); }
+    else add(d, el("p", "none", "None."));
+    if (extra) add(d, extra);
+    return d;
+  }
+  if (sprint) add(main, fold("Assigned to you, outside this sprint", outside, "outside"));
+  var review = null;
+  if (sprint) { var rp = "Use the ds-orchestrate skill: write the sprint review for " + sprint.name + "."; review = add(el("div", "detail-actions"), btn("Write the sprint review", agentLink(rp, data.workspace), null, rp)); }
+  add(main, fold(sprint ? "Done this sprint" : "Done recently", doneHere, "done", review));
+  add(cols, main);
 
-  var det = el("details"), sum = el("summary");
-  sum.appendChild(document.createTextNode("Done ")); sum.appendChild(el("span", "count", String(done.length)));
-  det.appendChild(sum);
-  if (done.length) { var ol = el("ol"); done.forEach(function (t) { ol.appendChild(row(t, "done")); }); det.appendChild(ol); }
-  else det.appendChild(el("p", "none", "No finished tickets in the last 30 days."));
-  app.appendChild(det);
-
-  var f = el("footer");
-  f.innerHTML = "Buttons open the VS Code Agents window with a prompt for the <code>ds-orchestrate</code> skill, typed in but not sent. " +
-    "Local status updates after every gate; Jira only when you refresh. Data: <code>dashboard-data.js</code>, written by the orchestrator.";
-  app.appendChild(f);
+  /* Stand-up, in Dutch */
+  var su = data.standup, card = el("aside", "standup"); card.setAttribute("aria-labelledby", "su-title"); card.lang = "nl";
+  var hd = el("header"), ht = el("div"), h2 = el("h2", null, "Stand-up"); h2.id = "su-title"; add(ht, h2);
+  if (su && su.date) add(ht, el("p", "when", "Voor " + dag(su.date, { weekday: "long", day: "numeric", month: "long" }) + (su.since ? ", sinds " + dag(su.since, { weekday: "long" }) : "")));
+  add(hd, ht);
+  if (su) {
+    var copy = el("button", "btn text", "Kopieer"); copy.type = "button";
+    copy.addEventListener("click", function () {
+      var txt = [["Gisteren", su.yesterday], ["Vandaag", su.today], ["Blokkades", su.blocked]].map(function (p) {
+        var arr = p[1] || []; return p[0] + ":\n" + (arr.length ? arr.map(function (x) { return "- " + x; }).join("\n") : "- geen");
+      }).join("\n\n");
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(
+        function () { copy.textContent = "Gekopieerd"; setTimeout(function () { copy.textContent = "Kopieer"; }, 1600); },
+        function () { copy.textContent = "Kopiëren lukt niet"; });
+    });
+    add(hd, copy);
+  }
+  add(card, hd);
+  if (!su) add(card, el("p", "empty-line", "Nog geen stand-up. Die wordt gemaakt bij de volgende refresh."));
+  else {
+    var dl = el("dl");
+    [["Gisteren", su.yesterday], ["Vandaag", su.today], ["Blokkades", su.blocked]].forEach(function (p) {
+      add(dl, el("dt", null, p[0]));
+      var dd = el("dd");
+      if (p[1] && p[1].length) { var ul = el("ul"); p[1].forEach(function (x) { ul.appendChild(el("li", null, x)); }); add(dd, ul); }
+      else add(dd, el("p", "empty-line", "Geen."));
+      add(dl, dd);
+    });
+    add(card, dl);
+  }
+  add(cols, card);
+  add(app, cols);
 })();
 </script>
 </body>

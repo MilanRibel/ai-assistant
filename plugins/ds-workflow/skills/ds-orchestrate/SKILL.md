@@ -96,5 +96,7 @@ The workspace root (the folder above the project folders) holds `dashboard.html`
 the refresh steps: `references/dashboard.md` in this skill's folder. Read it when you refresh the
 dashboard or update a ticket's line.
 
-- **"Refresh the dashboard"** (the Refresh button or the user's request): a full refresh with Jira.
+- **"Refresh the dashboard"** (the Refresh button or the user's request): a full refresh with Jira,
+  including the active sprint and the Dutch stand-up.
+- **"Write the sprint review for <sprint>"**: the sprint review file (`references/dashboard.md`).
 - **After every gate:** update only this ticket's entry and `generated_at`, from the local files.
