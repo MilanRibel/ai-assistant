@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ds-dashboard v7 -->
+<!-- ds-dashboard v8 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -127,7 +127,6 @@ summary::-webkit-details-marker { display: none; }
 summary::before { content: "+"; width: 1em; color: var(--color-muted); }
 details[open] > summary::before { content: "\2212"; }
 summary .count { font: 400 var(--text-sm)/1 var(--font-outlier); color: var(--color-muted); }
-.detail-actions { padding-top: var(--space-md); }
 
 /* Stand-up: a panel */
 .standup { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); position: sticky; top: var(--space-lg); }
@@ -345,9 +344,7 @@ footer p { max-width: 72ch; }
     return d;
   }
   if (sprint) add(main, fold("Assigned to you, outside this sprint", outside, "outside"));
-  var review = null;
-  if (sprint) { var rp = "Use the ds-orchestrate skill: write the sprint review for " + sprint.name + "."; review = add(el("div", "detail-actions"), btn("Write the sprint review", agentLink(rp, data.workspace), null, rp)); }
-  add(main, fold(sprint ? "Done this sprint" : "Done recently", doneHere, "done", review));
+  add(main, fold(sprint ? "Done this sprint" : "Done recently", doneHere, "done"));
   add(cols, main);
 
   /* Stand-up, in Dutch */

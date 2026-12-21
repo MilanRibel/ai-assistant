@@ -113,14 +113,6 @@ Field rules:
 6. Write the data file and tell the user in one line what changed (e.g. "2 new Jira tickets, NEW-1462
    waiting on you").
 
-## Sprint review ("write the sprint review for <sprint>")
-
-Write `sprints/<sprint name>.md` in the workspace root, in Dutch: per ticket of the sprint its goal
-(from the brief), what was done and decided (from the log and the plan's *Progress* table), the
-outcome (MR, deck, findings) and what carries over to the next sprint. Then a short list of what
-went well and what didn't, from the log (repeated review rounds, blocked days). Only what the files
-say; no data values. Tell the user where the file is.
-
 ## Update after a gate
 
 Read the existing data file, replace only this ticket's entry (local fields; keep the Jira fields),
