@@ -1,6 +1,6 @@
 ---
 name: ds-orchestrate
-description: "Run a ds-workflow ticket from start to finish as the orchestrator: work out where the ticket stands, talk with the user at the gates (interview, understanding, plan, checkpoints, MR or deck), and hand the work to the ds- agents as subagents (planner, implementer, reviewer), with up to two automatic review-and-fix rounds. Also refreshes the workspace dashboard. Use when the user says 'use the ds-orchestrate skill', 'start <KEY>', 'continue <KEY>', or 'refresh the dashboard'."
+description: "Run a ds-workflow ticket from start to finish as the orchestrator: work out where the ticket stands, talk with the user at the gates (interview, understanding, plan, checkpoints, MR or deck), and hand the work to the ds- agents as subagents (planner, implementer, reviewer), with up to two automatic review-and-fix rounds. Also refreshes the workspace dashboard. Use when the user says 'use the ds-orchestrate skill', 'start <KEY>', 'continue <KEY>', 'close <KEY>', 'check MR <id>', 'refresh the dashboard' or 'write the sprint review'."
 ---
 
 # Orchestrate a ticket
@@ -51,6 +51,7 @@ Tell the user in one line where the ticket stands and what you're about to do, t
 | Build, task | `ds-task-implementer` |
 | Review | `ds-reviewer` |
 | MR / deck | `ds-mr-creator` / `ds-deck-builder` |
+| A colleague's MR | `ds-mr-checker` |
 
 The plan type follows from the interview: a notebook analysis, a model, or anything else (task).
 
@@ -73,6 +74,16 @@ decision, stop and say so in the report."*
 
 Pass on questions from a subagent's report to the user, with options and a recommended answer, and
 put the answers in the brief or plan before starting the next subagent.
+
+## A colleague's merge request
+
+"Check MR <id> in <repo>": read it with `glab mr view <id> --comments` and `glab mr diff <id>`, then
+interview the user yourself (**ds-interview**) and write the brief in `mr-reviews/<repo>-mr-<id>/brief.md`:
+the use case behind the MR, what worries them, how deep to review, what's been discussed, the tone
+and language of the comments. After the understanding gate, start `ds-mr-checker` as a subagent:
+"Review MR <id> against the confirmed brief and write comments.md as a draft." Let the user review
+the draft (**ds-plannotator**); **post only after their explicit OK** (`glab mr note <id> --message ...`).
+Never approve or merge the MR.
 
 ## The review loop
 
