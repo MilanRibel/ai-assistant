@@ -71,7 +71,9 @@ approval; do the step, write the files, and end with a short report. If you're b
 decision, stop and say so in the report."*
 
 - **Planner:** "Write the plan for tickets/<KEY>/ from the confirmed brief. Don't interview. If the
-  brief leaves a gap you can't fill, list the questions in your report instead of guessing."
+  brief leaves a gap you can't fill, list the questions in your report instead of guessing. If the
+  brief has *Already done*, plan only what's left and mark those steps done in the Progress
+  table."
 - **Implementer:** "Carry out tickets/<KEY>/plan.md up to and including the next checkpoint (or the
   end of the path), run it, record it, and report the checkpoint outcome with the plan's next step."
   After the user's OK at gate 3, start a new implementer with the decision: "D1 was confirmed as

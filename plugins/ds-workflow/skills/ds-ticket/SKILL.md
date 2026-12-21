@@ -45,6 +45,8 @@ ds-workspace/
   **A new project**. For a new project, ask its folder name and do the *add a project* steps of
   **ds-project-setup** first, then continue the start here.
 A ticket always lives in `<workspace>/<project>/tickets/<KEY>/`; only the project is asked.
+`<KEY>-<slug>` in every skill stands for the ticket's branch and worktree folder as `ticket.md`
+records them; a ticket started on an existing branch keeps that branch's name.
 All paths in the other skills are relative to the **project folder** (`tickets/<KEY>/...`,
 `repos/`, `wt/`). Notebook commands run from the worktree root `wt/<KEY>-<slug>/`, so from there
 the ticket folder is `../../tickets/<KEY>/`.
