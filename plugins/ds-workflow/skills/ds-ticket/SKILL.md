@@ -38,7 +38,10 @@ ds-workspace/
 ```
 
 **Which project:** the one whose folder the user opened in VS Code, or the folder the ticket is
-in. If that's unclear (the whole workspace is open), ask, with the project folders as options.
+in. If that's unclear (the whole workspace is open), match the ticket's Jira project key against
+the Jira keys in each project's `project.md`, and ask with the project folders as options, the
+match as the recommended one. The location itself is never asked: a ticket always lives in
+`<workspace>/<project>/tickets/<KEY>/`.
 All paths in the other skills are relative to the **project folder** (`tickets/<KEY>/...`,
 `repos/`, `wt/`). Notebook commands run from the worktree root `wt/<KEY>-<slug>/`, so from there
 the ticket folder is `../../tickets/<KEY>/`.

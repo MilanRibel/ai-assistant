@@ -116,7 +116,7 @@ and a **stand-up in Dutch** (gisteren, vandaag, blokkades) from your work logs, 
 Tickets outside the sprint and those done this sprint are folded away; **write the sprint review**
 puts a summary per ticket in `sprints/`. Buttons open the Agents window in the right project folder
 with the prompt typed in; you press send. Local status updates after every gate; Jira and the
-stand-up when you refresh. Designed with Hallmark (theme Lumen, app-screen rules, desktop-first).
+stand-up when you refresh. Designed with Hallmark (theme Console, app-screen rules, desktop-first).
 
 Plan status: `draft` → `approved` → `in-progress` → `implemented` → (`changes-requested` →
 `implemented`) → `reviewed` → `mr-open` → `presented`.
