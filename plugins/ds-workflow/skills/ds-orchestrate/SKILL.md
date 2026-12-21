@@ -26,11 +26,18 @@ the user's behalf, and never let a subagent do so.
 
 ## Where does the ticket stand?
 
+**Where this chat runs.** All work on a ticket happens in a chat opened in its **project folder**
+(the folder with `project.md`); paths in every skill are relative to it. A chat opened in the
+**workspace root** (the folder with the project folders and `dashboard.html`) only starts tickets,
+refreshes the dashboard and writes the sprint review. If the user asks to continue a ticket there,
+find its project (the folder whose `tickets/` holds `<KEY>/`) and point them to the Continue button
+on the dashboard, or to open that project folder in the Agents window and say "continue <KEY>".
+
 Read `tickets/<KEY>/ticket.md`, the brief's `understanding` and the plan's `status`, then:
 
 | State | Next step |
 |---|---|
-| No ticket folder | **Start** the ticket yourself (the start steps of **ds-ticket**), then the interview |
+| No ticket folder | **Start** the ticket yourself (the start steps of **ds-ticket**). In the project folder, go on with the interview; in the workspace root, stop and point the user to Continue |
 | Brief missing or `understanding: draft` | **Interview** the user yourself (subagents can't talk with the user); end at gate 1 |
 | Brief confirmed, no plan | Start the planner as a subagent to **write the plan** (prompts below) |
 | Plan `draft` | **Gate 2:** review it with the user (**ds-plannotator**); on approval set `status: approved` |

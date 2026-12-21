@@ -84,7 +84,7 @@ orchestrator reads where the ticket stands from its files and takes the next ste
 
 | Stage | Who | What happens |
 |---|---|---|
-| Start | orchestrator | Reads the title from Jira, asks which project folder it goes in (or a new project), creates `tickets/NEW-1500/` there with its work log, and a worktree if the ticket changes a repo |
+| Start | orchestrator | Reads the title from Jira, asks which project folder it goes in (or a new project), creates `tickets/NEW-1500/` there with its work log, and a worktree if the ticket changes a repo. Then you click Continue on the dashboard: the rest runs in a chat in the project folder |
 | Interview | orchestrator, with you | 6–10 rounds with options and a recommendation. Per business question you agree on the metric, outcomes A/B/inconclusive with thresholds, and what follows each. It reads the project's `docs/` first. **Gate 1:** you confirm the summary |
 | Plan | planner (subagent) | Step-by-step spec: decision tree, data, helpers, asserts, figures, checkpoints, every branch. It picks the analysis, training or task planner. **Gate 2:** you review and approve it in Plannotator |
 | Build | implementer (subagent) | Builds up to the next checkpoint, runs privately, reports e.g. *"D1: outcome B, next step 5b"*. **Gate 3:** your OK at every checkpoint |

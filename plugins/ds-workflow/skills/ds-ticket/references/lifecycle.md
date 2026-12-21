@@ -2,6 +2,12 @@
 
 ## Start a ticket
 
+Starting may happen in a chat opened in the **workspace root** (the dashboard's Start button opens
+it there, because the project isn't known yet). Then prefix every path below with the project
+folder (`<project>/tickets/<KEY>/`, `git -C <project>/repos/<repo> ...`; the worktree path after
+`worktree add` stays relative to the repo), and stop after step 6: the rest of the ticket happens in
+a chat opened in the project folder (step 7).
+
 1. **Key:** ask for the Jira key if it isn't given (e.g. `DS-123`). If `<KEY>/` already exists in
    the `tickets/` of any project, continue that ticket instead.
 2. **Read the ticket** (key, title, status, link) via the Atlassian MCP server.
@@ -20,7 +26,7 @@
    git -C repos/<repo> worktree add -b <KEY>-<slug> ../../wt/<KEY>-<slug> origin/<default branch>
    ```
    Find the default branch with `git -C repos/<repo> symbolic-ref --short refs/remotes/origin/HEAD`.
-   If the project uses uv, run `uv sync` once in the worktree.
+   If the project uses uv, run it once for the worktree: `uv sync --directory wt/<KEY>-<slug>`.
 6. **Ticket folder:** create `tickets/<KEY>/` with `log.md` (its first entry: *Started*), `private/scratch/`,
    `private/runs/`, and `ticket.md`:
    ```markdown
@@ -35,8 +41,12 @@
    started: <YYYY-MM-DD>
    ---
    ```
-7. **Next step:** the context always comes from the user, so hand over to the analysis, task or
-   training planner for the interview.
+7. **Next step:**
+   - **Chat opened in the project folder:** go on with the interview.
+   - **Chat opened in the workspace root:** update the ticket's dashboard line (stage *Interview*,
+     next step *Interview in the project folder*), then stop with one line: "<KEY> is in
+     <project>. Continue it with the Continue button on the dashboard (it opens a chat in the
+     project folder)." Don't start the interview here.
 
 ## Close a ticket
 
