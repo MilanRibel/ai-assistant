@@ -88,7 +88,7 @@ vandaag, blokkades) from your work logs, with a copy button. Tickets outside the
 done this sprint are folded away; **Write the sprint review** puts a summary per ticket in
 `sprints/`. Buttons open the Agents window in the right project folder with the prompt typed in;
 you press send. Local status updates after every gate; Jira and the stand-up when you refresh.
-Designed with Hallmark (theme Coral, app-screen rules; linted clean)
+Designed with Hallmark (theme Werkstatt, app-screen rules, desktop-first; linted clean)
 
 
 | Step | Agent | What happens |
