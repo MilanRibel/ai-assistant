@@ -63,7 +63,29 @@ GitLab and Jira.
    definitions in `docs/`, and clones the project's repos. Later projects: *"add project <name>"*.
    Open the **project folder** in VS Code when you work on it.
 
-## Working on a ticket
+## The orchestrator and the dashboard (recommended way to work)
+
+You talk to one conversation per ticket; the ds- agents do the work as subagents, each in a fresh
+context. In the Agents window or the Chat view, with the default agent, type:
+
+```
+Use the ds-orchestrate skill: start NEW-1500
+Use the ds-orchestrate skill: continue NEW-1462
+Use the ds-orchestrate skill: refresh the dashboard
+```
+
+It works out where the ticket stands and takes the next step. It always stops for you at four
+gates: the understanding summary, plan approval, every checkpoint, and before an MR or deck. Review
+and fixes run automatically for up to two rounds; after that it shows you what's left.
+(A skill instead of a custom agent, because the Agents window currently drops a selected custom
+agent after the first message.)
+
+**Dashboard:** open `C:\dev\ds-workspace\dashboard.html` in your browser (bookmark it). It shows
+your Jira tickets with the local status: *waiting on you*, *in progress*, *not yet picked up*, and
+the done ones folded away. **Continue**, **Start** and **Refresh** open the Agents window in the
+right project folder with the prompt typed in; you press send. Local status updates after every
+gate; Jira only when you refresh. The first refresh creates the page.
+
 
 | Step | Agent | What happens |
 |---|---|---|

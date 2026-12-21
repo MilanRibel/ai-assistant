@@ -1,0 +1,91 @@
+# The workspace dashboard
+
+Two files in the **workspace root** (the folder that holds the project folders, e.g.
+`C:\dev\ds-workspace`):
+
+- `dashboard.html`: the page. Fixed; copied from `dashboard.html` next to this file. Never edit it.
+- `dashboard-data.js`: the data. You write this file, and only this file.
+
+The user opens `dashboard.html` in a browser. Its buttons open the VS Code Agents window with a
+prompt for this skill already typed in (the user presses send) in the right project folder.
+
+## Install or update the page
+
+If `dashboard.html` is missing in the workspace root, or its `<!-- ds-dashboard v<N> -->` comment
+(second line) has a lower number than the copy next to this file, copy that file there unchanged (read it,
+write it). Do this before writing the data.
+
+## The data file
+
+Write it with the file tools, as one assignment of a JSON object. Overwrite the whole file each
+time; it's small.
+
+```js
+window.DS_DASHBOARD = {
+  "version": 1,
+  "generated_at": "2026-12-21T17:40",
+  "jira_refreshed_at": "2026-12-21T17:40",
+  "workspace": "C:\\dev\\ds-workspace",
+  "projects": [
+    { "name": "b2b-analysis", "folder": "C:\\dev\\ds-workspace\\b2b-analysis", "jira_keys": ["NEW"] }
+  ],
+  "tickets": [
+    {
+      "key": "NEW-1462",
+      "title": "Follow-up analysis CLV",
+      "jira_status": "In Progress",
+      "jira_category": "in_progress",
+      "jira_url": "https://<site>.atlassian.net/browse/NEW-1462",
+      "jira_updated": "2026-12-18",
+      "project": "b2b-analysis",
+      "local": {
+        "type": "analysis",
+        "stage": "Building: checkpoint D2",
+        "summary": "Which B2B organisations to prioritise, under 11 fee and payout scenarios.",
+        "last_log": { "date": "2026-12-18", "text": "D2 confirmed; continuing with step 6 up to D3." },
+        "next_step": "Steps 6–7 up to checkpoint D3",
+        "waiting_on_you": null,
+        "decisions": [ { "id": "D1", "outcome": "A" }, { "id": "D2", "outcome": "A" } ]
+      }
+    }
+  ]
+};
+```
+
+Field rules:
+- Times as local `YYYY-MM-DDTHH:MM` (`Get-Date -Format "yyyy-MM-ddTHH:mm"` or `date +%FT%H:%M`); dates as `YYYY-MM-DD`.
+- `jira_category`: `todo`, `in_progress` or `done`, from the Jira status category.
+- `project`: the project folder whose `project.md` lists the ticket's Jira project key, or whose
+  `tickets/` holds the ticket; `null` if none matches.
+- `local`: `null` when the ticket has no folder in any project (*not yet picked up*). Otherwise:
+  - `type`: the plan's `type`, or `null` before there's a plan.
+  - `stage`: one short phrase for where it stands: *Interview*, *Waiting for plan approval*,
+    *Building: checkpoint D2*, *Review round 1*, *Ready for MR*, *MR open*, *Closed*.
+  - `summary`: one or two sentences from the brief's context and decision, in the user's words.
+  - `last_log`: the newest entry in `log.md` (its date heading and text).
+  - `next_step`: what happens next, in a few words.
+  - `waiting_on_you`: what the user must do or decide, in one sentence (a gate, placeholders to
+    fill, a question from a subagent), or `null`.
+  - `decisions`: the decision points recorded in the plan's *Progress* table.
+- Text only from the ticket's files and Jira's title and status: no data values, identifiers or
+  numbers from the data, nothing from `private/`.
+- Keep tickets that are only local (no Jira match) with `jira_status: null`.
+
+## Full refresh ("refresh the dashboard")
+
+1. Install or update the page (above).
+2. **Projects:** each folder in the workspace root with a `project.md`; read its Jira key(s).
+3. **Jira (read-only):** with the Atlassian MCP server, search for the user's tickets:
+   `assignee = currentUser() AND (statusCategory != Done OR updated >= -30d) ORDER BY updated DESC`.
+   Take key, title (summary), status, status category, updated date and link. If the server isn't
+   available, keep the Jira fields from the existing data file and leave `jira_refreshed_at` unchanged.
+4. **Local:** for every ticket folder in every project's `tickets/`, fill `local` from `ticket.md`,
+   `brief.md`, `plan.md` (status, type, *Progress* table) and the newest `log.md` entry.
+5. Write the data file and tell the user in one line what changed (e.g. "2 new Jira tickets, NEW-1462
+   waiting on you").
+
+## Update after a gate
+
+Read the existing data file, replace only this ticket's entry (local fields; keep the Jira fields),
+set `generated_at`, and write it back. No Jira call. If the data file doesn't exist yet, do a full
+refresh instead.
