@@ -8,7 +8,7 @@ description: "Turn an analysis or training notebook into a PowerPoint deck on th
 The deck tells the same story as the notebook, shorter. Its visuals are the notebook's own
 figures from `figures/<nb>/` in the ticket's worktree (`wt/<KEY>-<slug>/figures/<nb>/`): they're already presentation-ready (**ds-figures**) and reviewed.
 Don't redraw charts. If a slide needs a figure that doesn't exist, add it to the notebook
-first, then run the notebook again (**ds-data-rules**).
+first, then run the notebook again (**ds-data-rules**; on SageMaker the user runs it and pushes the figures).
 
 ## House style
 

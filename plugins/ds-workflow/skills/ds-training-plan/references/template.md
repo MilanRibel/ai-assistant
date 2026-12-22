@@ -12,6 +12,7 @@ context: tickets/<KEY>/brief.md
 owner: <name>
 created: <YYYY-MM-DD>
 notebook: notebooks/<name>.ipynb
+runs_on: local         # local | sagemaker (from the brief: where the data is reachable)
 min_group_size: 10
 ---
 # <Title>

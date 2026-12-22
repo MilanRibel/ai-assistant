@@ -101,6 +101,15 @@ platforms), the orchestrator uses the task planner and implementer: the plan lis
 (Confluence pages, GitLab repos, what you look up in AWS); the implementer asks you for what it
 can't reach and writes `tickets/<KEY>/findings.md` with a source and confidence for every finding.
 
+**Notebooks on SageMaker:** when the data is only reachable on AWS, the interview records
+`runs_on: sagemaker`. The agents then write the notebook here but never run it. At every
+checkpoint the orchestrator asks your OK to push the branch; you pull it in your SageMaker clone,
+run the notebook there and tell the orchestrator only the outcome (*D1: A*) and whether the asserts
+passed, never numbers. Fill in the placeholders there too, commit and push; the orchestrator pulls
+before every next step. Edit in one place at a time. Once per repo in SageMaker: clone it, and set
+up nbstripout so no outputs get committed (`pip install nbstripout`, then `nbstripout --install`
+in the clone).
+
 **A colleague's MR:** the orchestrator interviews you about the MR, the MR checker drafts the
 comments in `mr-reviews/`, you review them, and only what you approve is posted.
 
@@ -109,8 +118,8 @@ does the interview and the gates); subagents use the session's model.
 
 **The dashboard:** open `C:\dev\ds-workspace\dashboard.html` in your browser (bookmark it). It's
 built around the current sprint: the sprint goal, *day 3 of 10* and how many of your sprint tickets
-are done, the sprint's working days as a timetable, your sprint tickets grouped as *waiting on you*,
-*in progress* and *to do* with where you stopped, one button that picks up what's waiting on you,
+are done, the sprint's working days as a timetable, your sprint tickets in one list (what's waiting on you first, then
+what's in ds-workflow, then what's *not in ds-workflow*), each with its Jira status and where you stopped, one button that picks up what's waiting on you,
 and a **stand-up in Dutch** (gisteren, vandaag, blokkades) from your work logs, with a copy button.
 Tickets outside the sprint and those done this sprint are folded away. Buttons open the Agents window in the right project folder
 with the prompt typed in; you press send. Local status updates after every gate; Jira and the

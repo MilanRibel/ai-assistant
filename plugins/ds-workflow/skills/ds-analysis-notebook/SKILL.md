@@ -79,5 +79,6 @@ loop is in the **ds-notebook-implementer** agent):
 2. Read the checkpoint readout, report the outcome to the user and wait for their OK.
 3. Add the steps of the confirmed branch, up to the next checkpoint (or the conclusions), with
    `--update`, and run again. Repeat.
+With `runs_on: sagemaker` the user runs it in SageMaker and reports the outcomes (**ds-data-rules**).
 4. At the end: write the conclusions and key findings for the path taken, with placeholders, check
    every figure against **ds-figures**, and delete the scratch file.

@@ -48,6 +48,8 @@ a generic plan. Take the rounds it takes.
   transfers, re-entries, part-months, missing values) and its unit (%, pp, €, count).
 - **Data:** table or file per source, grain (one row per ...), the columns needed, join keys and
   join type, expected size, known quirks, logic to reuse from other notebooks.
+- **Where it runs:** locally, or on SageMaker because the data is only reachable on AWS
+  (`runs_on` in the brief).
 - **Story:** the order of the steps for the reader, and the chart per step (**ds-figures**).
 - **Constraints and success:** privacy and sensitive fields, deadline, audience, language,
   minimum group size, and when the result is "good enough".

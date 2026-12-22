@@ -41,8 +41,8 @@ Read `tickets/<KEY>/ticket.md`, the brief's `understanding` and the plan's `stat
 | Brief missing or `understanding: draft` | **Interview** the user yourself (subagents can't talk with the user); end at gate 1 |
 | Brief confirmed, no plan | Start the planner as a subagent to **write the plan** (prompts below) |
 | Plan `draft` | **Gate 2:** review it with the user (**ds-plannotator**); on approval set `status: approved` |
-| Plan `approved` or `in-progress` | Start the implementer as a subagent **up to the next checkpoint**; then **gate 3** |
-| Plan `implemented` | Notebooks: ask the user to run the notebook and fill in the `{{placeholders}}`; then the **review loop** |
+| Plan `approved` or `in-progress` | Start the implementer as a subagent **up to the next checkpoint**; then **gate 3** (with `runs_on: sagemaker`: first the SageMaker run, below) |
+| Plan `implemented` | Notebooks: ask the user to run the notebook and fill in the `{{placeholders}}` (on SageMaker: there, then push); then the **review loop** |
 | Plan `changes-requested` | Continue the **review loop** |
 | Plan `reviewed` | **Gate 4:** ask whether to open the MR or build the deck; then start that agent as a subagent |
 | Plan `mr-open` or `presented` | Report the state; offer to close the ticket after the merge (**ds-ticket**) |
@@ -61,6 +61,16 @@ Tell the user in one line where the ticket stands and what you're about to do, t
 | A colleague's MR | `ds-mr-checker` |
 
 The plan type follows from the interview: a notebook analysis, a model, or anything else (task).
+
+## Notebooks on SageMaker (`runs_on: sagemaker`)
+
+Agents never run these notebooks (**ds-data-rules**). After the implementer reports *ready for a
+SageMaker run*: ask the user's OK to commit and push the ticket's branch, do it, and ask them to
+pull it in SageMaker, run the notebook and tell you per checkpoint only the outcome label and
+whether the asserts passed. That report is gate 3: record the label, then start the implementer
+again with the decision. Before every subagent that changes the worktree, pull the branch
+(`git -C wt/<KEY>-<slug> pull --ff-only`), in case the user changed something in SageMaker.
+Never ask for numbers or outputs from SageMaker.
 
 ## Prompts for subagents
 

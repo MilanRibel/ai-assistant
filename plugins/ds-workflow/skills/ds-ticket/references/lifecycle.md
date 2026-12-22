@@ -61,6 +61,12 @@ a chat opened in the project folder (step 7).
      <project>. Continue it with the Continue button on the dashboard (it opens a chat in the
      project folder)." Don't start the interview here.
 
+## Notebooks on SageMaker
+
+If the plan says `runs_on: sagemaker`, the user needs the ticket's branch in a clone of the
+repository in SageMaker once (`git clone`, then `git switch <branch>`), with nbstripout set up as a
+git filter there. Mention it at the first SageMaker run; the steps are in **ds-data-rules**.
+
 ## Close a ticket
 
 Only when the user asks, and after checking that the MR is merged (`glab mr view <id>` from

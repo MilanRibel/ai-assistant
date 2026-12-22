@@ -30,6 +30,8 @@ continue at step 3. For notebooks:
 1. Read the plan (with its *Progress* table), the notebook's code and markdown (code-only
    command) and the figure files in `figures/<nb>/`. Run the notebook once privately and read
    the checkpoint readout (**ds-data-rules**): the outcomes must match the *Progress* table.
+   With `runs_on: sagemaker`, don't run it: pull the branch first, review the code, and take the
+   outcomes from the *Progress* table as the user reported them.
 2. Review with **ds-review-checklist**. Start with the story: would a colleague who doesn't use AI
    understand why, what, what it means and how sure we are? Then readability, figures, sanity
    checks, correctness, efficiency and privacy.
