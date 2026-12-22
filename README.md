@@ -118,8 +118,8 @@ does the interview and the gates); subagents use the session's model.
 
 **The dashboard:** open `C:\dev\ds-workspace\dashboard.html` in your browser (bookmark it). It's
 built around the current sprint: the sprint goal, *day 3 of 10* and how many of your sprint tickets
-are done, the sprint's working days as a timetable, your sprint tickets grouped as *waiting on you*,
-*in progress* and *to do* with where you stopped, one button that picks up what's waiting on you,
+are done, the sprint's working days as a timetable, your sprint tickets in one list (what's waiting on you first, then
+what's in ds-workflow, then what's *not in ds-workflow*), each with its Jira status and where you stopped, one button that picks up what's waiting on you,
 and a **stand-up in Dutch** (gisteren, vandaag, blokkades) from your work logs, with a copy button.
 Tickets outside the sprint and those done this sprint are folded away. Buttons open the Agents window in the right project folder
 with the prompt typed in; you press send. Local status updates after every gate; Jira and the

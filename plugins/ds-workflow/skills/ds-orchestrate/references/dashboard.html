@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ds-dashboard v8 -->
+<!-- ds-dashboard v9 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -99,16 +99,16 @@ button { font: inherit; }
 table { width: 100%; border-collapse: collapse; }
 caption { text-align: left; padding-bottom: var(--space-md); }
 thead th { text-align: left; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); padding: 0 var(--space-md) var(--space-xs) 0; white-space: nowrap; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-tbody th[scope="rowgroup"] { text-align: left; padding: 0; font-weight: 400; }
-.grouphead { display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-xl) 0 var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.grouphead .swatch { display: none; }
-.grouphead h2 { font-size: var(--text-lg); }
-.grouphead .count { font: 400 var(--text-sm)/1 var(--font-outlier); color: var(--color-muted); }
+caption h2 { display: flex; align-items: baseline; gap: var(--space-sm); }
+caption .count { font: 400 var(--text-sm)/1 var(--font-outlier); letter-spacing: 0; color: var(--color-muted); }
 tbody tr.t td { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
 tbody tr.t td.key { padding-left: var(--space-md); box-shadow: inset 2px 0 0 var(--g); width: 10.5rem; }
 td.key .k { font: 500 var(--text-sm)/1.3 var(--font-outlier); }
 td.key .proj { display: block; font-size: var(--text-xs); color: var(--color-muted); margin-top: var(--space-2xs); }
 td.key .status { display: inline-block; margin-top: var(--space-xs); padding: 1px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; background: var(--color-cool-soft); color: var(--color-cool); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
+td.key .wf { display: block; width: fit-content; margin-top: var(--space-2xs); padding: 1px var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 4px; background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-xs); font-weight: 500; white-space: nowrap; }
+td.key .wf.waiting { background: var(--color-accent-soft); border-color: var(--color-accent); color: var(--color-accent); }
+td.key .wf.none { background: none; border-style: dashed; color: var(--color-muted); font-weight: 400; }
 td.what .title { font-weight: 500; }
 td.what .sum { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); max-width: 64ch; }
 td.what .ask { display: block; margin-top: var(--space-sm); padding: var(--space-xs) var(--space-sm); background: var(--color-accent-soft); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); color: var(--color-ink); font-size: var(--text-sm); }
@@ -236,9 +236,14 @@ footer p { max-width: 72ch; }
 
   var sprint = data.sprint || null;
   var inSprint = data.tickets.filter(function (t) { return sprint ? t.in_sprint : !isDone(t); });
-  var waiting = inSprint.filter(function (t) { return !isDone(t) && t.local && t.local.waiting_on_you; });
-  var active = inSprint.filter(function (t) { return !isDone(t) && t.local && !t.local.waiting_on_you; });
-  var todo = inSprint.filter(function (t) { return !isDone(t) && !t.local; });
+  function wfState(t) { return isDone(t) ? "done" : !t.local ? "none" : t.local.waiting_on_you ? "waiting" : "active"; }
+  var waiting = inSprint.filter(function (t) { return wfState(t) === "waiting"; });
+  var active = inSprint.filter(function (t) { return wfState(t) === "active"; });
+  /* One list: waiting on you, then in ds-workflow, then not in ds-workflow; within each, Jira's in-progress before to-do */
+  var rank = { waiting: 0, active: 1, none: 2 }, jrank = { in_progress: 0, todo: 1 };
+  var open = inSprint.filter(function (t) { return !isDone(t); }).sort(function (a, b) {
+    return (rank[wfState(a)] - rank[wfState(b)]) || ((jrank[a.jira_category] || 0) - (jrank[b.jira_category] || 0)) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  });
   var doneHere = data.tickets.filter(function (t) { return isDone(t) && (sprint ? t.in_sprint : true); });
   var outside = sprint ? data.tickets.filter(function (t) { return !t.in_sprint && !isDone(t); }) : [];
 
@@ -294,51 +299,47 @@ footer p { max-width: 72ch; }
 
   /* Ledger */
   var cols = el("div", "cols"), main = el("div");
-  var table = el("table"), cap = el("caption"); add(cap, el("h2", null, sprint ? "Your tickets in this sprint" : "Your open tickets")); add(table, cap);
+  var table = el("table"), cap = el("caption"), capH = el("h2", null, sprint ? "Your tickets in this sprint" : "Your open tickets");
+  add(capH, el("span", "count", String(open.length))); add(cap, capH); add(table, cap);
   var thead = el("thead"), hr = el("tr");
   ["Ticket", "What", "Where you are", ""].forEach(function (h, i) { var th = el("th", null, h); th.scope = "col"; if (i === 3) add(th, el("span", "visually-hidden", "Actions")); hr.appendChild(th); });
   add(table, add(thead, hr));
 
-  function row(t, kind) {
-    var tr = el("tr", "t"), L = t.local, folder = folderOf(t);
-    var k = add(el("td", "key"), el("span", "k", t.key), t.project ? el("span", "proj", t.project) : null, t.jira_status ? el("span", "status", t.jira_status) : null);
+  function row(t) {
+    var kind = wfState(t), tr = el("tr", "t"), L = t.local, folder = folderOf(t);
+    var wf = kind === "waiting" ? el("span", "wf waiting", "Waiting on you")
+      : kind === "active" ? el("span", "wf", L.stage || "In ds-workflow")
+      : kind === "none" ? el("span", "wf none", "Not in ds-workflow") : null;
+    var k = add(el("td", "key"), el("span", "k", t.key), t.project ? el("span", "proj", t.project) : null, t.jira_status ? el("span", "status", t.jira_status) : null, wf);
     var w = add(el("td", "what"), el("p", "title", t.title || t.key));
     if (L && L.summary) add(w, el("p", "sum", L.summary));
-    if (!L) add(w, el("p", "sum", "Not picked up locally yet" + (t.jira_updated ? ", updated in Jira on " + day(t.jira_updated) : "") + "."));
+    if (!L && t.jira_updated) add(w, el("p", "sum", "Updated in Jira on " + day(t.jira_updated) + "."));
     if (L && L.waiting_on_you && kind === "waiting") add(w, el("p", "ask", L.waiting_on_you));
     var wh = el("td", "where");
     if (L) {
-      add(wh, el("span", "next", L.stage + (L.next_step && kind !== "done" ? ". Next: " + L.next_step : "")));
+      add(wh, el("span", "next", kind === "done" ? L.stage : (L.next_step ? "Next: " + L.next_step : L.stage)));
       if (L.last_log && L.last_log.text) add(wh, el("span", "last", day(L.last_log.date) + ": " + L.last_log.text));
       if (L.decisions && L.decisions.length) add(wh, el("span", "trail", L.decisions.map(function (d) { return d.id + " " + d.outcome; }).join(", ")));
     }
     var a = el("td", "act");
-    if (kind === "todo") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + ". Ask me which project folder it goes in, or whether it's a new project."; add(a, btn("Start", agentLink(sp, data.workspace), null, sp)); }
+    if (kind === "none") { var sp = "Use the ds-orchestrate skill: start " + t.key + (t.title ? " (" + t.title + ")" : "") + ". Ask me which project folder it goes in, or whether it's a new project."; add(a, btn("Start", agentLink(sp, data.workspace), null, sp)); }
     else if (kind !== "done") { var c = "Use the ds-orchestrate skill: continue " + t.key + "."; add(a, btn("Continue", agentLink(c, folder), null, c)); }
     if (t.jira_url) add(a, btn("Open in Jira", t.jira_url, "text"));
     tr.style.setProperty("--g", groupColour[kind] || "transparent");
     return add(tr, k, w, wh, a);
   }
   var groupColour = { waiting: "var(--color-accent)" };
-  function group(title, list, kind, emptyText) {
-    var tb = el("tbody"), gr = el("tr"), th = el("th"); th.scope = "rowgroup"; th.colSpan = 4;
-    var gh = add(el("div", "grouphead"), el("span", "swatch"), el("h2", null, title), el("span", "count", String(list.length)));
-    gh.style.setProperty("--g", groupColour[kind]); add(th, gh);
-    add(tb, add(gr, th));
-    if (!list.length) { var er = el("tr", "empty"), td = el("td"); td.colSpan = 4; add(td, el("p", "none", emptyText)); add(tb, add(er, td)); }
-    list.forEach(function (t) { tb.appendChild(row(t, kind)); });
-    return tb;
-  }
-  add(table, group("Waiting on you", waiting, "waiting", "Nothing is waiting on you."),
-    group("In progress", active, "active", "Nothing in progress locally."),
-    group("To do, not picked up", todo, "todo", sprint ? "Every sprint ticket has been picked up." : "No open tickets without a local folder."));
+  var body = el("tbody");
+  if (!open.length) { var er = el("tr", "empty"), etd = el("td"); etd.colSpan = 4; add(etd, el("p", "none", sprint ? "No open tickets in this sprint." : "No open tickets.")); add(body, add(er, etd)); }
+  open.forEach(function (t) { body.appendChild(row(t)); });
+  add(table, body);
   add(main, add(el("div", "ledger"), table));
 
   function fold(title, list, kind, extra) {
     var d = el("details"), s = el("summary");
     add(s, document.createTextNode(title), el("span", "count", String(list.length)));
     add(d, s);
-    if (list.length) { var t = el("table"), tb = el("tbody"); list.forEach(function (x) { tb.appendChild(row(x, kind)); }); add(d, add(el("div", "ledger"), add(t, tb))); }
+    if (list.length) { var t = el("table"), tb = el("tbody"); list.forEach(function (x) { tb.appendChild(row(x)); }); add(d, add(el("div", "ledger"), add(t, tb))); }
     else add(d, el("p", "none", "None."));
     if (extra) add(d, extra);
     return d;
