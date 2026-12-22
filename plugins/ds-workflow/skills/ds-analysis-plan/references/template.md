@@ -18,7 +18,7 @@ min_group_size: 10
 # <Title>
 
 ## Business case
-<3-5 sentences: who needs what, what they will do with the answer, and what changes per outcome>
+<1-2 sentences, pointing to the brief; the full context stays there>
 
 ## Business questions
 - Q1: <question> — hypothesis: <...> — decided by D1
@@ -99,3 +99,7 @@ Section 3 (loading and preprocessing) and section 4 (the story), in build order.
 
 Number the branch steps with a letter per outcome (5a, 5b) so the path is easy to follow.
 Put the steps of all branches in the plan, even though only one path gets built.
+
+**Length:** the plan is read at every build step, so don't repeat the brief: refer to it
+(`brief: Q1`, `brief: scope`) instead of restating context, definitions or reasons. Steps are
+bullets, not prose. Leave out a line or section that has nothing to add; no "n/a".

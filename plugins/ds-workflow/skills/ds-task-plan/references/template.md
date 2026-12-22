@@ -67,3 +67,7 @@ output: tickets/<KEY>/findings.md
 
 Requests for the user (e.g. an AWS list) are steps too: write exactly what to look up, where,
 and in which form, so the implementer can pass them on unchanged.
+
+**Length:** the plan is read at every build step, so don't repeat the brief: refer to it
+(`brief: Q1`, `brief: scope`) instead of restating context, definitions or reasons. Steps are
+bullets, not prose. Leave out a line or section that has nothing to add; no "n/a".

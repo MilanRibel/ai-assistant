@@ -12,8 +12,7 @@ shows and what the point is, without the notebook. Figures are built **from aggr
 ## Choose the chart from the message
 
 Write the figure's message first (it becomes the title). Then find what kind of message it is
-and use that chart. Tested code for every chart type is in `chart-guide.md` next to this file.
-**A bar chart is only right for comparing a few categories.** If a notebook ends up with mostly
+and use that chart. **A bar chart is only right for comparing a few categories.** If a notebook ends up with mostly
 bar charts, go through this table again.
 
 | The message is about... | Use | Guide | Avoid |
@@ -42,7 +41,7 @@ bar charts, go through this table again.
 
 If the project's `project.md` names a house style (e.g. `House style: cm-huisstijl`), load that skill. It
 replaces the colours, fonts and number format below with the organisation's own; the 10 rules
-still apply. Without a house style, use the neutral style block below.
+still apply. Without a house style, use the neutral style (`references/style-code.md`).
 
 Numbers follow the notebook's language: in Dutch a decimal comma and thousands dot (`7,8%`, `30.000`).
 
@@ -63,54 +62,12 @@ Numbers follow the notebook's language: in Dutch a decimal comma and thousands d
 9. **Readable at slide size**: 16:9 shape, large fonts (the style below does this).
 10. **File name in story order**: `figures/<notebook>/01_<short-name>.png`, `02_...`.
 
-## Style block (paste in section 1. Imports & Config)
+## Writing the figure code
 
-```python
-import matplotlib.pyplot as plt
-
-# One consistent, presentation-ready look for every figure in this notebook
-HIGHLIGHT = "#1F5AA6"   # the colour that carries the message
-MUTED = "#B8B8B8"       # everything that is context
-SERIES_COLOURS = ["#1F5AA6", "#E07B39", "#4D9A6A", "#8E6BB0", "#7A7A7A"]   # when series need own colours; max 5
-SEQUENTIAL_CMAP = "Blues"               # heatmaps: light = low, dark = high
-POSITIVE, NEGATIVE = "#1F5AA6", "#C8553D"   # above / below a reference
-FOOTNOTE_COLOUR = "#666666"
-plt.rcParams.update({
-    "figure.figsize": (10, 5.6),        # 16:9, fits a slide
-    "savefig.dpi": 200, "savefig.bbox": "tight",
-    "font.size": 13, "axes.titlesize": 16, "axes.titleweight": "bold", "axes.titlelocation": "left",
-    "axes.spines.top": False, "axes.spines.right": False,
-    "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#E6E6E6", "axes.axisbelow": True,
-    "legend.frameon": False,
-})
-FIGURES_DIR = PROJECT_ROOT / "figures" / "<notebook name>"
-```
-
-## Save function (paste in section 2. Helper functions)
-
-```python
-def save_figure(fig, file_name, footnote):
-    """Add the source/n footnote and save the figure as a PNG for slides."""
-    fig.text(0.01, -0.03, footnote, ha="left", va="top", fontsize=10, color=FOOTNOTE_COLOUR)
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURES_DIR / f"{file_name}.png")
-```
-
-## Example
-
-```python
-# Churn rate per age band (aggregated first; every band has well over 10 members)
-fig, ax = plt.subplots()
-colours = [HIGHLIGHT if band == "18-29" else MUTED for band in churn_by_age["age_band"]]
-bars = ax.bar(churn_by_age["age_band"], churn_by_age["churn_rate"] * 100, color=colours)
-ax.bar_label(bars, fmt="%.1f%%", padding=3)            # values on the bars, no legend needed
-ax.set_title("Members under 30 leave three times as often")
-ax.set_ylabel("Churn rate within 3 months (%)")
-ax.set_xlabel("Age band")
-save_figure(fig, "01_churn_by_age",
-            f"Source: member snapshots, Jan–Jun 2025. n = {churn_by_age['n'].sum():,} members.")
-plt.show()
-```
+When you write a notebook's figures, read `references/style-code.md` in this skill's folder: the
+neutral style block (section 1), the `save_figure` helper (section 2) and a worked example. Tested
+code per chart type: `chart-guide.md` next to this file. Read only the section of the chart you're
+making (its numbered heading, e.g. `## 3.`), never the whole guide.
 
 ## Checking a figure
 

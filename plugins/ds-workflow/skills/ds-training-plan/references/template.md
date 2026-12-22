@@ -18,7 +18,7 @@ min_group_size: 10
 # <Title>
 
 ## Business case
-<who uses the predictions, how, how often, on how large a list, and what changes per outcome>
+<1-2 sentences: who uses the predictions and how, pointing to the brief>
 
 ## Business questions
 - Q1: Does the model beat the baselines at <list size>, in every evaluation period? — decided by D1
@@ -78,3 +78,7 @@ carry the outcome letter (7a, 7b) and "only if D1 = A".
 | Decision | Outcome | Checkpoint summary | Confirmed by user on |
 |---|---|---|---|
 ```
+
+**Length:** the plan is read at every build step, so don't repeat the brief: refer to it
+(`brief: Q1`, `brief: scope`) instead of restating context, definitions or reasons. Steps are
+bullets, not prose. Leave out a line or section that has nothing to add; no "n/a".

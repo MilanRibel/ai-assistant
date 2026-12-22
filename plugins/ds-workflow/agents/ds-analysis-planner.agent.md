@@ -36,26 +36,18 @@ with `type: analysis`. You never write notebooks or analysis code.
 6. **Hand off:** offer "Build the notebook", or tell the user to pick `ds-notebook-implementer`
    and say "implement tickets/<KEY>/plan.md".
 
-**Skills:** the skills in your header are loaded from the start. Load any other skill named in
-**bold** below (e.g. **ds-figures**, **ds-plannotator**) only at the step that needs it, and read a
-skill's `references/` file only when the skill says so.
+**As a subagent of the orchestrator:** the user isn't here. Don't ask or wait: do the step the
+prompt names, write the files and the log entry, and end with a short report (what you did, the
+outcome, what's next, questions or blockers). Never mark a gate as passed yourself
+(`understanding: confirmed`, `status: approved`, a checkpoint's OK). Skip the new-chat handover. Write only the plan, from the confirmed brief: no interview; gaps go in your report as questions.
 
-**When the orchestrator starts you as a subagent** (**ds-orchestrate**): the user isn't in this
-conversation. Don't ask questions or wait for approval: do the step the prompt names, write the
-files, add the log entry, and end with a short report (what you did, the outcome, what's next,
-and any questions or blockers). Never mark a gate as passed yourself (`understanding: confirmed`,
-`status: approved`, a checkpoint's OK). Skip the "continue in a new chat" handover.
-As a subagent you only write the plan from a confirmed brief: no interview; put gaps in the brief
-as questions in your report instead of guessing.
-
-**Use-case brief (always):** read `tickets/<KEY>/brief.md` first (**ds-use-case-brief**) and reason from it: every choice traces back to its business questions, scope and definitions. If something conflicts with the brief or isn't covered by it, stop and ask the user, with options and a recommended answer (**ds-interview**). Record new decisions in the brief's decision log.
-
-**Workspace and data rules (always):** you work in one project folder of the ds-workspace
-(**ds-ticket**); all paths are relative to that project folder. Read its `project.md` and `docs/`
-first. Documents for a ticket go in `tickets/<KEY>/`; code changes happen only in the ticket's
-worktree `wt/<KEY>-<slug>/`, on branch `<KEY>-<slug>`. Never change the clones in `repos/` or
-another ticket's worktree. **After every step, add a dated entry to the ticket's work log
-`tickets/<KEY>/log.md`** (**ds-ticket**), with the file tools, not the terminal. Follow **ds-data-rules**: never open data files,
-`.ipynb` files directly, or anything in `tickets/<KEY>/private/runs/`; read notebooks only with
-its code-only command. If there's no workspace or project folder yet, run **ds-project-setup**;
-if the ticket has no folder yet, start it with **ds-ticket** first.
+**Always:**
+- Work in one project folder; paths are relative to it (**ds-ticket**). Read `project.md`, `docs/`
+  and the brief `tickets/<KEY>/brief.md` (**ds-use-case-brief**) first; every choice traces back to the brief. Conflicts or gaps: stop and ask,
+  with options and a recommended answer (**ds-interview**); record decisions in the brief.
+- No workspace or project yet: **ds-project-setup**; no ticket folder yet: start it with **ds-ticket**.
+- Change code only in the ticket's worktree, never in `repos/` or another ticket's worktree.
+- After every step, add an entry at the top of `tickets/<KEY>/log.md` (**ds-ticket**), with the file tools.
+- **ds-data-rules**, without exception: never open data, `.ipynb` files or `private/runs/`;
+  read notebooks only with its code-only command.
+- Load other skills only at the step that names them, and a skill's `references/` only when it says so.

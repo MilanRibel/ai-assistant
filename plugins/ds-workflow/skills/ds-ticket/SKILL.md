@@ -12,7 +12,7 @@ stay untouched: no AI files, no `.gitignore` changes.
 ```
 ds-workspace/
   <project>/                 one folder per business project, e.g. churn
-    project.md               what the project is, language, house style, Jira key, identifiers,
+    project.md               what the project is, language, house style, identifiers,
                              minimum group size, deck template
     docs/                    knowledge that outlives tickets
       data-sources.md        tables and files: grain, columns, join keys, quirks, owner
@@ -24,7 +24,7 @@ ds-workspace/
     tickets/
       <KEY>/                 one folder per Jira ticket, e.g. DS-123
         ticket.md            key, title, link, repo, branch, worktree, state
-        log.md               dated work log: what was done, decided, run and found
+        log.md               current state on top, then the dated work log, newest first
         brief.md             use-case brief, built in the interview (ds-use-case-brief)
         plan.md              the plan (ds-analysis-plan / ds-training-plan)
         review.md            review findings
@@ -63,28 +63,40 @@ the ticket folder is `../../tickets/<KEY>/`.
 
 ## The work log (log.md)
 
-The log is the user's own record of the ticket: what was done, why, what ran and what came out,
-day by day. Every agent adds an entry **after every step**; the user can add their own (any agent
-adds one when the user says "log: ...").
+The user's own record of the ticket, and the first thing every agent and the dashboard read. A
+**Current state** block on top, then dated entries, **newest first**, so the top of the file is
+all anyone needs to read.
 
 ```markdown
 # DS-123: <title>
 
-## 2026-12-16
-- **Started** (planner): repo churn-models, branch DS-123-clv-scenarios.
-- **Interview round 3** (planner): agreed D1: gap in churn rate ≥ 5 pp between age groups → A.
-- **Plan approved** (planner): 9 steps, decision points D1 and D2.
+## Current state
+- Stage: Building, checkpoint D2
+- Next: steps 6–7 up to checkpoint D3
+- Waiting on you: confirm the outcome of D2
+- Decisions: D1 B, D2 A?
 
 ## 2026-12-17
 - **Checkpoint D1** (implementer): outcome B (gap 3.1 pp, smallest group 412). User chose step 5b.
 - **Note** (Milan): retention team prefers tenure over age anyway.
+
+## 2026-12-16
+- **Plan approved** (orchestrator): 9 steps, decision points D1 and D2.
+- **Started** (orchestrator): repo churn-models, branch DS-123-clv-scenarios.
 ```
 
-- One heading per date (today's date, from the terminal if needed: `Get-Date -Format yyyy-MM-dd`
-  or `date +%F`), newest at the bottom; one line per entry: **what** (who): the essence.
-- Decisions with their reason, outcomes with their aggregates, links to the plan, MR or deck.
-  No data values, identifiers or code; nothing from `private/runs/`.
-- Never rewrite or delete earlier entries: add a correcting entry instead.
+- **After every step**, every agent adds an entry and rewrites the *Current state* block (stage,
+  next step, what waits on the user or `none`, decisions so far). The user can add their own: any
+  agent adds one when they say "log: ...".
+- Entries go **directly under *Current state***: today's date heading on top (create it if it
+  isn't there; the date from the terminal if needed: `Get-Date -Format yyyy-MM-dd` or `date +%F`),
+  newest entry first. One line each: **what** (who): the essence.
+- Read only *Current state* and the newest entries; older ones only when you need the history.
+- An older log without a *Current state* block (oldest entries first): add the block on top and
+  new entries under it; leave the old entries as they are.
+- Decisions with their reason, outcomes with their aggregates, links to the plan, MR or deck. No
+  data values, identifiers or code; nothing from `private/runs/`. Never rewrite or delete
+  entries: add a correcting one. Only the *Current state* block is rewritten.
 
 ## Jira is read-only
 
@@ -105,6 +117,6 @@ skill's folder and follow it step by step.
 
 ## Continue a ticket
 
-Read `tickets/<KEY>/ticket.md` for the repo, branch and worktree, then the log, the brief and the plan.
+Read `tickets/<KEY>/ticket.md` for the repo, branch and worktree, the top of the log, the brief and the plan.
 Check that the worktree is on the ticket's branch (`git -C wt/<KEY>-<slug> branch --show-current`).
 If it isn't, stop and tell the user.
