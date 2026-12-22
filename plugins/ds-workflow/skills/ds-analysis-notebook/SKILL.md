@@ -27,7 +27,7 @@ business questions decide *what* the story covers; they are not the story's head
    - **Intro** (markdown, 2–5 sentences): why this step, what we look at and how.
    - **Code**: commented, aggregates only.
    - **Figure**: at least one per business question. Choose the chart type with the chooser in
-     **ds-figures** (the plan names it) and start from its example in `chart-guide.md`.
+     **ds-figures** (the plan names it) and start from its example in `chart-guide.md` (only that chart's section).
    - **Checkpoint** (only at a decision point in the plan): a cell tagged `checkpoint` that
      applies the plan's decision rule and prints the outcome (**ds-data-rules**).
    - **Interpretation** (markdown, 2–6 sentences): what we see (numbers as placeholders), what it
@@ -69,16 +69,7 @@ business questions decide *what* the story covers; they are not the story's head
 
 When you draft a new notebook, read `references/template.md` in this skill's folder and follow it.
 
-## How to build it (implementer)
+## How to build it
 
-Build **iteratively, one decision point at a time**, following the plan's decision tree (the
-loop is in the **ds-notebook-implementer** agent):
-1. Draft `../../tickets/<KEY>/private/scratch/<nb>.py`: introduction, sections 1–3, and section 4
-   up to and including the first checkpoint. Convert, run privately, fix errors until it runs
-   with all asserts passing (**ds-data-rules**).
-2. Read the checkpoint readout, report the outcome to the user and wait for their OK.
-3. Add the steps of the confirmed branch, up to the next checkpoint (or the conclusions), with
-   `--update`, and run again. Repeat.
-With `runs_on: sagemaker` the user runs it in SageMaker and reports the outcomes (**ds-data-rules**).
-4. At the end: write the conclusions and key findings for the path taken, with placeholders, check
-   every figure against **ds-figures**, and delete the scratch file.
+One decision point at a time, following the plan's decision tree: the loop is in the
+**ds-notebook-implementer** agent, the commands in **ds-data-rules**.

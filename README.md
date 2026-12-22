@@ -93,8 +93,9 @@ orchestrator reads where the ticket stands from its files and takes the next ste
 | Close | orchestrator | After the merge: removes the worktree, keeps the folder |
 
 Every subagent starts with a fresh context and only reports back, so your orchestrator chat stays
-small; no need for a new chat per checkpoint. Every step adds a dated line to the ticket's
-`log.md`; add your own with *"log: ..."*.
+small; no need for a new chat per checkpoint. The ticket's `log.md` starts with a *Current state*
+block (stage, next step, what's waiting on you), followed by a dated line per step, newest first,
+so agents and the dashboard only read the top. Add your own line with *"log: ..."*.
 
 **Not a notebook?** For an investigation or inventory (e.g. which data sources exist on which
 platforms), the orchestrator uses the task planner and implementer: the plan lists the sources

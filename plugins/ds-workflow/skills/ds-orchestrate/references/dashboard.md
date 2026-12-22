@@ -76,16 +76,14 @@ Field rules:
 - `standup`: written **in Dutch**, short lines, each starting with the ticket key (below).
 - `project`: the project folder whose `tickets/` holds the ticket; `null` when it isn't picked up
   yet (the user picks the project when starting it).
-- `local`: `null` when the ticket has no folder in any project (*not yet picked up*). Otherwise:
+- `local`: `null` when the ticket has no folder in any project (*not in ds-workflow*). Otherwise,
+  mostly from the *Current state* block at the top of `log.md`:
+  - `stage`, `next_step`, `waiting_on_you` (`null` for *none*) and `decisions` (`D1 B` → `{id, outcome}`);
+    `stage` is a short phrase: *Interview*, *Waiting for plan approval*, *Building: checkpoint D2*,
+    *Review round 1*, *Ready for MR*, *MR open*, *Closed*.
+  - `last_log`: the newest entry (the first one under *Current state*) with its date.
   - `type`: the plan's `type`, or `null` before there's a plan.
-  - `stage`: one short phrase for where it stands: *Interview*, *Waiting for plan approval*,
-    *Building: checkpoint D2*, *Review round 1*, *Ready for MR*, *MR open*, *Closed*.
   - `summary`: one or two sentences from the brief's context and decision, in the user's words.
-  - `last_log`: the newest entry in `log.md` (its date heading and text).
-  - `next_step`: what happens next, in a few words.
-  - `waiting_on_you`: what the user must do or decide, in one sentence (a gate, placeholders to
-    fill, a question from a subagent), or `null`.
-  - `decisions`: the decision points recorded in the plan's *Progress* table.
 - Text only from the ticket's files and Jira's title and status: no data values, identifiers or
   numbers from the data, nothing from `private/`.
 - Keep tickets that are only local (no Jira match) with `jira_status: null`.
@@ -101,10 +99,11 @@ Field rules:
      goal, start and end date. `in_sprint` is true for tickets in that sprint.
    If the server isn't available, keep the Jira fields from the existing data file, leave
    `jira_refreshed_at` unchanged and set `jira_error`.
-4. **Local:** for every ticket folder in every project's `tickets/`, fill `local` from `ticket.md`,
-   `brief.md`, `plan.md` (status, type, *Progress* table) and the newest `log.md` entry.
+4. **Local:** for every ticket folder in every project's `tickets/` (skip `state: done` tickets
+   whose Jira ticket isn't in the list), fill `local` from the top of `log.md`, the plan's `type`,
+   and the brief's context (keep last time's `summary` if the brief didn't change).
 5. **Stand-up (in Dutch):** `since` is the previous working day (on Monday: Friday).
-   - `yesterday`: what happened per ticket from `since` until today, from the log entries (one line per
+   - `yesterday`: what happened per ticket from `since` until today, from the newest log entries (one line per
      ticket, the essence: a checkpoint result, a confirmed plan, an MR, a closed ticket).
    - `today`: the next step of each sprint ticket that's waiting on you or in progress, waiting first.
    - `blocked`: what's waiting on someone else, or a log entry that says the work is stuck; not the
@@ -115,6 +114,6 @@ Field rules:
 
 ## Update after a gate
 
-Read the existing data file, replace only this ticket's entry (local fields; keep the Jira fields),
+Read the existing data file, replace only this ticket's local fields from the top of its log (keep the Jira fields),
 set `generated_at`, and write it back. No Jira call. If the data file doesn't exist yet, do a full
 refresh instead.

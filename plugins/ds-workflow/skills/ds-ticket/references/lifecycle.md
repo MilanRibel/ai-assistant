@@ -38,8 +38,8 @@ a chat opened in the project folder (step 7).
      `git -C wt/<folder> log --oneline origin/<default branch>..HEAD` and
      `git -C wt/<folder> diff --stat origin/<default branch>...HEAD`.
    If the project uses uv, run it once for the worktree: `uv sync --directory wt/<folder>`.
-6. **Ticket folder:** create `tickets/<KEY>/` with `log.md` (its first entry: *Started*, or
-   *Started on existing branch `<branch>`* with the commit and file names from step 5), `private/scratch/`,
+6. **Ticket folder:** create `tickets/<KEY>/` with `log.md` (a *Current state* block and the first
+   entry: *Started*, or *Started on existing branch `<branch>`* with the commit and file names from step 5), `private/scratch/`,
    `private/runs/`, and `ticket.md`:
    ```markdown
    ---

@@ -5,11 +5,11 @@ description: "Checklist and report format for reviewing data science notebooks a
 
 # Data science review
 
-For a plan with `type: task`, use only section 0 and the **task** section at the end; the other
-sections are for notebooks.
+For a plan with `type: task`, use section 0, the report format, and `references/task.md` in this
+skill's folder instead of sections 1–7.
 
 Review the plan, the notebook's code and markdown (read with **ds-data-rules**), the checkpoint
-readout and the figure files. Never look at data or at other output in `tickets/<KEY>/private/runs/`.
+readout (on SageMaker: the outcomes the user reported) and the figure files. Never look at data or at other output in `tickets/<KEY>/private/runs/`.
 Every finding has a severity, a location (section or cell), what's wrong, why it matters, and the fix.
 
 Severity: **blocker** (wrong conclusion, leakage, privacy) · **should-fix** (unclear, fragile,
@@ -96,15 +96,3 @@ The reviewer sets the plan to `status: changes-requested` when there are finding
 `status: reviewed` when the verdict is `ready`. The implementer ticks findings off (`[x]`) with
 a short note and sets the plan back to `implemented` for a re-check. The user may mark a finding
 `→ won't fix: <reason>`; respect that.
-
-## Task plans (type: task): the findings report
-- Every question from the plan has an answer, or an explicit "unknown, because ...".
-- Every finding has a source (page link, repo path and commit, input file) and a confidence
-  (*confirmed*, *documented*, *unclear*); nothing rests on an unnamed source (**ds-sources**).
-- Every plan step is done or its skip is explained; every decision point is in the plan's
-  *Progress* table with the user's OK; the stop rule was respected.
-- Conflicts between sources are listed, with what would settle them; open points name who can
-  settle them.
-- No data values, identifiers or long copied passages; nothing was written to Confluence, Jira,
-  GitLab or a platform.
-- The summary at the top answers the goal in a few lines for a reader who reads nothing else.

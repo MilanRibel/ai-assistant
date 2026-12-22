@@ -58,6 +58,9 @@ runs_on: local | sagemaker            # where the notebook runs: where the data 
   - Threshold because: <reason>
 - **D2 (Q2, only after D1 = A)** ...
 
+## Already done (only for a ticket started on an existing branch)
+- <step>: <what's done, and whether it still holds>
+
 ## Scope
 - In scope: <population, period, products, channels, ...>
 - Out of scope: <... and why>
@@ -89,4 +92,7 @@ runs_on: local | sagemaker            # where the notebook runs: where the data 
 - [ ] <question> (blocking: yes/no)
 ```
 
-Keep it factual: the user's words and decisions, no code. Two to three pages is fine.
+**Length:** the brief is read at the start of every step, so keep it tight: one to two pages,
+one line per item, the user's words and decisions, no code and no repetition between sections.
+Leave out a section that has nothing to say (except business questions, decision rules, scope
+and definitions); don't fill it with "n/a". Closed open questions move into the decision log.
