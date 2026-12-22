@@ -92,6 +92,8 @@ all anyone needs to read.
   isn't there; the date from the terminal if needed: `Get-Date -Format yyyy-MM-dd` or `date +%F`),
   newest entry first. One line each: **what** (who): the essence.
 - Read only *Current state* and the newest entries; older ones only when you need the history.
+- An older log without a *Current state* block (oldest entries first): add the block on top and
+  new entries under it; leave the old entries as they are.
 - Decisions with their reason, outcomes with their aggregates, links to the plan, MR or deck. No
   data values, identifiers or code; nothing from `private/runs/`. Never rewrite or delete
   entries: add a correcting one. Only the *Current state* block is rewritten.
