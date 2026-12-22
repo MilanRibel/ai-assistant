@@ -33,6 +33,7 @@ language: nl | en
 understanding: draft | confirmed      # confirmed only after the user's explicit OK (ds-interview)
 confirmed_on: <YYYY-MM-DD>
 plan: tickets/<KEY>/plan.md
+runs_on: local | sagemaker            # where the notebook runs: where the data is reachable
 ---
 # <Title>
 

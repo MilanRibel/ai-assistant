@@ -101,6 +101,15 @@ platforms), the orchestrator uses the task planner and implementer: the plan lis
 (Confluence pages, GitLab repos, what you look up in AWS); the implementer asks you for what it
 can't reach and writes `tickets/<KEY>/findings.md` with a source and confidence for every finding.
 
+**Notebooks on SageMaker:** when the data is only reachable on AWS, the interview records
+`runs_on: sagemaker`. The agents then write the notebook here but never run it. At every
+checkpoint the orchestrator asks your OK to push the branch; you pull it in your SageMaker clone,
+run the notebook there and tell the orchestrator only the outcome (*D1: A*) and whether the asserts
+passed, never numbers. Fill in the placeholders there too, commit and push; the orchestrator pulls
+before every next step. Edit in one place at a time. Once per repo in SageMaker: clone it, and set
+up nbstripout so no outputs get committed (`pip install nbstripout`, then `nbstripout --install`
+in the clone).
+
 **A colleague's MR:** the orchestrator interviews you about the MR, the MR checker drafts the
 comments in `mr-reviews/`, you review them, and only what you approve is posted.
 

@@ -103,6 +103,28 @@ tagged `checkpoint`, nothing else from the run:
 uv run --no-project --with nbformat python -c "import nbformat,sys; nb=nbformat.read(sys.argv[1],4); [print(''.join(o.get('text',''))) for c in nb.cells if 'checkpoint' in c.metadata.get('tags',[]) for o in c.get('outputs',[]) if o.get('output_type')=='stream']" ../../tickets/<KEY>/private/runs/<nb>.ipynb
 ```
 
+## Notebooks that run on SageMaker (`runs_on: sagemaker`)
+
+Some data is only reachable on AWS. Then the plan says `runs_on: sagemaker`: the code is written
+here, in the worktree, and the user runs it in SageMaker's Code Editor, in their own clone of the
+same repository. The code travels through GitLab on the ticket's branch.
+- **Never run the notebook** and never read a checkpoint readout here: there's no run to read.
+  Check the code you can check without data (syntax, imports, the asserts and checkpoint cells
+  are in place) and convert the draft as usual.
+- **Hand over the run:** commit the notebook (and `figures/` changes if any) on the ticket's
+  branch and push it, both only with the user's OK. Then ask the user to: `git pull` in their
+  SageMaker clone (on the ticket's branch), run the whole notebook there, and report per
+  checkpoint **only the outcome label** (`D1: A`, or *inconclusive*) and whether every assert
+  passed. On an error: only the error type and the failing line of code, after checking it holds
+  no data values. Never ask for numbers, tables, outputs or screenshots of results.
+- **Record** the reported outcome in the plan's *Progress* table and the log as the label only.
+- **Before you change anything** (every new chat, and after the user worked in SageMaker): run
+  `git -C <worktree> pull --ff-only`. If it can't fast-forward, stop and ask the user to sort it
+  out; never merge, rebase or force anything yourself. Edit in one place at a time: the user
+  pushes from SageMaker before you continue, and you push before they run.
+- In SageMaker, the user commits notebooks without outputs (nbstripout as a git filter in that
+  clone). Their placeholders are filled in there, then committed and pushed, and pulled here.
+
 ## Checkpoint cells
 
 A checkpoint cell is how the notebook tells the agent what the data says, at a decision point in
